@@ -39,12 +39,15 @@ export default function HotspotPins({
     <group>
       {HOTSPOT_DEFS.map((spot) => {
         const prod = selections[spot.id]
+        const isHdd = /hdd|barracuda|wd.*green/i.test(prod?.name || '')
+        const spotPos = spot.id === 'storage' && isHdd ? [0.35, -0.92, 0.20] : spot.pos
+        const prodLabel = spot.id === 'storage' && isHdd ? 'Ổ Cứng HDD 3.5"' : spot.label
         const isHovered = hoveredId === spot.id
         const isSelected = selectedType === spot.id
-        const isTopPin = spot.pos[1] > 0.4
+        const isTopPin = spotPos[1] > 0.4
 
         return (
-          <group key={spot.id} position={spot.pos}>
+          <group key={spot.id} position={spotPos}>
             {/* Standard Drei Html without distanceFactor to preserve crisp fixed pixel size */}
             <Html center zIndexRange={[25, 0]}>
               <div
@@ -55,11 +58,12 @@ export default function HotspotPins({
                 {/* ── Circular Hotspot Target (VinFast VF3 Style: Sleek Holographic HUD Target) ── */}
                 <button
                   type="button"
+                  onPointerDown={(e) => e.stopPropagation()}
                   onClick={(e) => {
                     e.stopPropagation()
                     onSelectPart?.(spot.id)
                   }}
-                  title={`Xem chi tiết ${spot.label}`}
+                  title={`Xem chi tiết ${prodLabel}`}
                   style={{
                     width: '18px',
                     height: '18px',
@@ -103,11 +107,12 @@ export default function HotspotPins({
                     className={`absolute left-1/2 -translate-x-1/2 w-56 rounded-2xl border border-white/20 bg-slate-950/95 p-3 shadow-2xl backdrop-blur-xl animate-in fade-in zoom-in-95 duration-200 text-left z-50 pointer-events-auto ${
                       isTopPin ? 'top-full mt-3' : 'bottom-full mb-3'
                     }`}
+                    onPointerDown={(e) => e.stopPropagation()}
                     onClick={(e) => e.stopPropagation()}
                   >
                     <div className="flex items-center justify-between gap-1 mb-1">
                       <span className="text-[10px] font-bold uppercase tracking-wider text-cyan-400">
-                        {spot.label}
+                        {prodLabel}
                       </span>
                       {prod && (
                         <span className="text-[10px] font-mono font-bold text-amber-300">
@@ -127,7 +132,11 @@ export default function HotspotPins({
                     <div className="mt-2.5 flex items-center gap-1.5 pt-2 border-t border-white/10">
                       <button
                         type="button"
-                        onClick={() => onChangePart?.(spot.id)}
+                        onPointerDown={(e) => e.stopPropagation()}
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          onChangePart?.(spot.id)
+                        }}
                         className="flex-1 flex items-center justify-center gap-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 py-1 text-[11px] font-bold transition-all"
                       >
                         <RefreshCw className="h-3 w-3" />
@@ -137,7 +146,11 @@ export default function HotspotPins({
                       {prod && onInspectPart && (
                         <button
                           type="button"
-                          onClick={() => onInspectPart(spot.id)}
+                          onPointerDown={(e) => e.stopPropagation()}
+                          onClick={(e) => {
+                            e.stopPropagation()
+                            onInspectPart(spot.id)
+                          }}
                           className="flex items-center justify-center gap-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 px-2 py-1 text-[11px] font-bold transition-all"
                           title="Soi cận cảnh 360°"
                         >

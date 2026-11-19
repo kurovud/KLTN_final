@@ -111,15 +111,15 @@ function RealNZXTCase({
       <primitive object={inner} />
 
       {/* Case Intake Fans (Front Mounted inside chassis bracket, smoothly exploding +X) */}
-      <group position={[0.90 + explode * 0.45, 0.42, 0.0]} rotation={[0, -Math.PI / 2, 0]}>
+      <group position={[0.88 + explode * 0.45, 0.40, -0.05]} rotation={[0, Math.PI / 2, 0]}>
         <CaseFan rgbThemeKey={rgbThemeKey} size={0.44} isWhite={isWhiteEffective} />
       </group>
-      <group position={[0.90 + explode * 0.45, -0.18, 0.0]} rotation={[0, -Math.PI / 2, 0]}>
+      <group position={[0.88 + explode * 0.45, -0.18, -0.05]} rotation={[0, Math.PI / 2, 0]}>
         <CaseFan rgbThemeKey={rgbThemeKey} size={0.44} isWhite={isWhiteEffective} />
       </group>
 
-      {/* Case Exhaust Fan (Rear Honeycomb Grille - Aligned with circular grille at Z=0.35, exploding -X) */}
-      <group position={[-1.02 - explode * 0.40, 0.62, 0.35]} rotation={[0, Math.PI / 2, 0]}>
+      {/* Case Exhaust Fan (Rear Honeycomb Grille - Aligned with circular grille at Z=-0.08, exploding -X) */}
+      <group position={[-0.98 - explode * 0.40, 0.58, -0.08]} rotation={[0, Math.PI / 2, 0]}>
         <CaseFan rgbThemeKey={rgbThemeKey} size={0.42} isWhite={isWhiteEffective} />
       </group>
     </group>
@@ -188,6 +188,8 @@ export default function CaseModel({
 }) {
   const [hovered, setHovered] = useState(false)
   const isWhite = caseColor === 'white'
+  const spec = pickRealSpec('case', data)
+  const isNonNzxtSpec = spec && spec.id !== 'nzxt_h5'
 
   return (
     <group
@@ -197,14 +199,20 @@ export default function CaseModel({
     >
       <CaseBoundary fallback={<ProceduralCaseFallback isWhite={isWhite} showGlass={showGlass} rgbThemeKey={rgbThemeKey} />}>
         <Suspense fallback={<ProceduralCaseFallback isWhite={isWhite} showGlass={showGlass} rgbThemeKey={rgbThemeKey} />}>
-          <RealNZXTCase
-            caseColor={caseColor}
-            isWhite={isWhite}
-            showGlass={showGlass}
-            rgbThemeKey={rgbThemeKey}
-            explode={explode}
-            hovered={hovered}
-          />
+          {isNonNzxtSpec ? (
+            <group position={[0, -0.05, 0]}>
+              <FitGLB spec={spec} hovered={hovered} rgbThemeKey={rgbThemeKey} />
+            </group>
+          ) : (
+            <RealNZXTCase
+              caseColor={caseColor}
+              isWhite={isWhite}
+              showGlass={showGlass}
+              rgbThemeKey={rgbThemeKey}
+              explode={explode}
+              hovered={hovered}
+            />
+          )}
         </Suspense>
       </CaseBoundary>
 
@@ -214,7 +222,7 @@ export default function CaseModel({
       {/* Hover Info Label */}
       {hovered && (
         <PartLabel
-          name={data?.name || 'Vỏ Case NZXT Flow Mid-Tower'}
+          name={spec?.label || data?.name || 'Vỏ Case Gaming'}
           price={data?.price}
           position={[0, 1.35, 0]}
         />
@@ -225,6 +233,9 @@ export default function CaseModel({
 
 try {
   useGLTF.preload('/models/real/nzxt_type_pc_case_fully_functional_and__free.glb')
+  useGLTF.preload('/models/real/dream_computer_setup.glb')
+  useGLTF.preload('/models/real/lain_li_pc_case.glb')
+  useGLTF.preload('/models/real/fractal_design._meshify_c__-__pc_case.glb')
 } catch {
   // ignore in non-browser env
 }

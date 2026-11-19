@@ -125,6 +125,41 @@ const CPUS = {
     url: BASE + 'intel_core_i9_12900k.glb', orient: [['x', 90]],
     fitAxis: 'x', fitSize: 0.225, anchor: 'backCenter',
   },
+  intelI5: {
+    id: 'intel_core_i5', label: 'Intel Core i5 Processor PBR',
+    url: BASE + 'intel_processor_core_i5-661.glb', orient: [['x', 90]],
+    fitAxis: 'x', fitSize: 0.22, anchor: 'backCenter',
+  },
+  intelI7: {
+    id: 'intel_core_i7', label: 'Intel Core i7 LGA2011 Extreme Edition',
+    url: BASE + 'old_intel_core_i7-4820k_lga2011.glb', orient: [['x', 90]],
+    fitAxis: 'x', fitSize: 0.225, anchor: 'backCenter',
+  },
+  intelXeon: {
+    id: 'intel_xeon', label: 'Intel Xeon Scalable Processor',
+    url: BASE + 'old_intel_xeon_silver_4114_lga3647.glb', orient: [['x', 90]],
+    fitAxis: 'x', fitSize: 0.23, anchor: 'backCenter',
+  },
+  intelXeon4870: {
+    id: 'intel_xeon_4870', label: 'Intel Xeon E7-4870 LGA1567 Server Processor',
+    url: BASE + 'old_intel_xeon_e7-4870_lga1567.glb', orient: [['x', 90]],
+    fitAxis: 'x', fitSize: 0.23, anchor: 'backCenter',
+  },
+  intelI7_860: {
+    id: 'intel_i7_860', label: 'Intel Core i7-860 LGA1156 Processor',
+    url: BASE + 'old_intel_core_i7-860_lga1156.glb', orient: [['x', 90]],
+    fitAxis: 'x', fitSize: 0.22, anchor: 'backCenter',
+  },
+  intelPentium4: {
+    id: 'intel_pentium_4', label: 'Intel Pentium 4 PGA478 Extreme Edition',
+    url: BASE + 'old_intel_pentium_4_pga478.glb', orient: [['x', 90]],
+    fitAxis: 'x', fitSize: 0.215, anchor: 'backCenter',
+  },
+  genericCpu: {
+    id: 'generic_cpu', label: 'CPU Multi-Core Processor Standard',
+    url: BASE + 'cpu.glb', orient: [['x', 90]],
+    fitAxis: 'x', fitSize: 0.215, anchor: 'backCenter',
+  },
   am4: {
     id: 'am4_cpu', label: 'AMD Ryzen AM4 Processor (PGA Socket)',
     url: BASE + 'am4_cpu__free.glb', orient: [['x', 90]],
@@ -143,6 +178,31 @@ const COOLERS = {
     id: 'cooler_master_tower', label: 'Tản nhiệt tháp Cooler Master MasterAir 6 ống đồng',
     url: BASE + 'cooler_master_cpu_cooler.glb', orient: [['x', 90]],
     fitAxis: 'y', fitSize: 0.80, anchor: 'baseSlab', offset: [0, 0, 0.02],
+  },
+  coolerRgb: {
+    id: 'cooler_rgb_tower', label: 'Tản nhiệt tháp ARGB Dual Fan Tower Edition',
+    url: BASE + 'cooler_rbg.glb', orient: [['x', 90]],
+    fitAxis: 'y', fitSize: 0.80, anchor: 'baseSlab', offset: [0, 0, 0.02],
+  },
+  pcCooler2: {
+    id: 'pc_cooler_twin', label: 'Tản nhiệt tháp đôi Twin-Tower 6 Heatpipe',
+    url: BASE + 'pc_cooler_2.glb', orient: [['x', 90]],
+    fitAxis: 'y', fitSize: 0.82, anchor: 'baseSlab', offset: [0, 0, 0.02],
+  },
+  liquidCooler: {
+    id: 'liquid_cooler_compact', label: 'Tản nhiệt nước AIO 120 Compact Liquid Cooler',
+    url: BASE + 'liquid-cooler.glb', orient: [['x', 90]],
+    fitAxis: 'y', fitSize: 0.75, anchor: 'baseSlab', offset: [0, 0, 0.02],
+  },
+  pcCoolerMini: {
+    id: 'pc_cooler_mini', label: 'Tản nhiệt khí PC Cooler Standard 4 Heatpipe',
+    url: BASE + 'pc_cooler.glb', orient: [['x', 90]],
+    fitAxis: 'y', fitSize: 0.72, anchor: 'baseSlab', offset: [0, 0, 0.02],
+  },
+  corsairH150i: {
+    id: 'corsair_h150i', label: 'Tản nhiệt nước AIO Corsair iCUE H150i Elite 360mm',
+    url: BASE + 'corsair_h150i_elitie_cpu_liquid_cooler.glb', orient: [['x', 90]],
+    fitAxis: 'x', fitSize: 1.45, anchor: 'center',
   },
 }
 
@@ -241,9 +301,9 @@ const PSUS = {
 /* ───────────────────────────  STORAGE (HDD / SSD)  ───────────────── */
 const HDDS = {
   wd_green: {
-    id: 'wd_green_hdd', label: 'Ổ cứng HDD Western Digital Green 1TB',
+    id: 'wd_green_hdd', label: 'Ổ cứng HDD Western Digital Green 1TB (Khoang đáy 3.5")',
     url: BASE + 'wd_green_1tb_hard_disk_hdd.glb', orient: [['y', 90]],
-    fitAxis: 'x', fitSize: 0.72, anchor: 'bottomCenter',
+    fitAxis: 'x', fitSize: 0.45, anchor: 'center',
   },
 }
 
@@ -287,6 +347,40 @@ const CASES = {
     url: BASE + 'fractal_design._meshify_c__-__pc_case.glb',
     orient: [['x', -90]],
     fitAxis: 'y', fitSize: 2.45, anchor: 'center',
+  },
+  dream_setup: {
+    id: 'dream_setup_pc', label: 'Siêu Case Gaming Dream Setup Custom Watercooling',
+    url: BASE + 'dream_computer_setup.glb',
+    orient: [],
+    fitAxis: 'y', fitSize: 2.45, anchor: 'center',
+  },
+  custom_gaming: {
+    id: 'custom_gaming_showcase', label: 'Vỏ Case Gaming Custom FBX High-End Showcase',
+    url: BASE + 'custom_gaming_pc_fbx_file.glb',
+    orient: [],
+    fitAxis: 'y', fitSize: 2.45, anchor: 'center',
+  },
+  gaming_desktop: {
+    id: 'gaming_desktop_master', label: 'Thùng máy Gaming Desktop PC Master Edition',
+    url: BASE + 'gaming_desktop_pc.glb',
+    orient: [],
+    fitAxis: 'y', fitSize: 2.45, anchor: 'center',
+  },
+}
+
+/* ───────────────────────────  REAL CASE FANS  ────────────────────── */
+export const REAL_FANS = {
+  fanDc12: {
+    id: 'fan_dc_12cm', label: 'Quạt Tản Nhiệt DC 12x12cm Chuẩn Công Nghiệp',
+    url: BASE + 'dc_fan_12x12cm_-_quat_tan_nhiet_12x12cm.glb',
+    orient: [['x', 90]],
+    fitAxis: 'x', fitSize: 0.44, anchor: 'center',
+  },
+  fanPbr: {
+    id: 'fan_cooler_pc', label: 'Quạt Tản Nhiệt Case 120mm PWM PBR',
+    url: BASE + 'computer_cooler_pc_fan.glb',
+    orient: [['x', 90]],
+    fitAxis: 'x', fitSize: 0.44, anchor: 'center',
   },
 }
 
@@ -360,6 +454,9 @@ export function pickRealSpec(type, product, opts = {}) {
 
   switch (type) {
     case 'case': {
+      if (/dream|watercooling|tản nước custom|setup/i.test(h)) return CASES.dream_setup
+      if (/custom|fbx|showcase/i.test(h)) return CASES.custom_gaming
+      if (/desktop|master|gaming desktop/i.test(h)) return CASES.gaming_desktop
       if (/lian\s*li|o11|dual\s*chamber|bể cá|be ca/i.test(h)) return CASES.lian_li
       if (/fractal|meshify/i.test(h)) return CASES.fractal
       return CASES.nzxt
@@ -385,17 +482,28 @@ export function pickRealSpec(type, product, opts = {}) {
     }
 
     case 'cpu':
+      if (/4870|e7-/.test(h)) return CPUS.intelXeon4870
+      if (/xeon|silver|gold|4114/.test(h)) return CPUS.intelXeon
+      if (/4820k|lga2011/.test(h)) return CPUS.intelI7
+      if (/860|lga1156/.test(h)) return CPUS.intelI7_860
+      if (/pentium|pga478|p4/.test(h)) return CPUS.intelPentium4
+      if (/i5|core i5|661/.test(h)) return CPUS.intelI5
       if (/intel|core|i[3579]-|ultra|12900|13900|14900|12400|13400|14400/.test(h)) return CPUS.intel
       if (/5700|5800/.test(h)) return CPUS.amd5700
       if (/5600|5500|3600|am4/.test(h)) return CPUS.am4
       if (/9600|9700|9900|9950|ryzen 5 9/.test(h)) return CPUS.amd9600
-      return CPUS.amd7800
+      if (/amd|ryzen/.test(h)) return CPUS.amd7800
+      return CPUS.genericCpu
 
     case 'cpu_cooler': {
       const isAio = /aio|liquid|nước|nuoc|ryuo|kraken|ryujin|panorama|360|280|240|h150|h100|elite/.test(h)
-      // When AIO, CoolerModel.jsx renders the dual-assembly (pump + hoses + top radiator)
+      // When AIO, CoolerModel.jsx renders the ultra-detailed dual-assembly (pump + hoses + top radiator)
       if (isAio) return null
       if (/hyper|212|spectrum|gammaxx/.test(h)) return COOLERS.hyper212
+      if (/rbg|rgb|dual/i.test(h)) return COOLERS.coolerRgb
+      if (/twin|nh-d15|assassin|peerless|cooler.*2/i.test(h)) return COOLERS.pcCooler2
+      if (/compact|mini|120|liquid-cooler/i.test(h)) return COOLERS.liquidCooler
+      if (/pc.*cooler$|cooler.*mini/i.test(h)) return COOLERS.pcCoolerMini
       return COOLERS.cmTower
     }
 

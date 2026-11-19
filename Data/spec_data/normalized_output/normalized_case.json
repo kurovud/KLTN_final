@@ -258,5 +258,47 @@
     "quat_kem_theo": "Chưa kèm quạt",
     "mat_hong": "Kính cường lực",
     "mau_sac": "Đen"
+  },
+  {
+    "id": 21,
+    "sku": "DREAM-PC-01",
+    "ten_san_pham": "Siêu Case Gaming Dream Setup Custom Watercooling Ultra Detail",
+    "brand": "Custom Studio",
+    "model": "Dream Computer Setup",
+    "loai_case": "Full Tower Bể Cá",
+    "ho_tro_mainboard": "E-ATX, ATX, Micro-ATX",
+    "chieu_cao_tan_cpu_toi_da_mm": 185,
+    "quat_kem_theo": "Kèm tản nước Custom & 6 Quạt ARGB",
+    "mat_hong": "Kính cường lực Panoramic",
+    "mau_sac": "Đen/Trắng",
+    "price": 8900000
+  },
+  {
+    "id": 22,
+    "sku": "CUSTOM-FBX-02",
+    "ten_san_pham": "Vỏ Case Custom Gaming PC FBX Flagship Showcase",
+    "brand": "Showcase Studio",
+    "model": "Custom Gaming PC FBX",
+    "loai_case": "Dual Chamber Showcase",
+    "ho_tro_mainboard": "ATX, Micro-ATX",
+    "chieu_cao_tan_cpu_toi_da_mm": 180,
+    "quat_kem_theo": "Kèm 9 Quạt ARGB",
+    "mat_hong": "Kính cường lực 2 mặt",
+    "mau_sac": "Đen",
+    "price": 6500000
+  },
+  {
+    "id": 23,
+    "sku": "DESKTOP-PC-03",
+    "ten_san_pham": "Thùng máy Gaming Desktop PC Master Edition",
+    "brand": "Master Studio",
+    "model": "Gaming Desktop PC",
+    "loai_case": "Mid Tower",
+    "ho_tro_mainboard": "ATX, Micro-ATX",
+    "chieu_cao_tan_cpu_toi_da_mm": 170,
+    "quat_kem_theo": "Kèm 4 Quạt LED",
+    "mat_hong": "Kính cường lực",
+    "mau_sac": "Đen",
+    "price": 3800000
   }
 ]

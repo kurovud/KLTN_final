@@ -513,11 +513,14 @@ function Scene({
   const ramSticks = [board.ram[1], board.ram[3]]
   const ramMid = [(ramSticks[0][0] + ramSticks[1][0]) / 2, ramSticks[0][1]]
 
+  const caseSpec = pickRealSpec('case', caseData)
+  const isFullBuildCase = caseSpec?.id === 'dream_setup_pc' || caseSpec?.id === 'custom_gaming_showcase' || caseSpec?.id === 'gaming_desktop_master'
+
   return (
     <group>
       {showAirflow && <AirflowVectors />}
 
-      {/* ── Case shell ─────────────────────────────────────── */}
+      {/* ── Case shell (renders complete PC build when isFullBuildCase is true, or modular chassis) ── */}
       <PartShell {...shellProps('case')} dropVec={[0, 0, 0]} explode={0}>
         <CaseModel
           data={caseData}
@@ -529,7 +532,10 @@ function Scene({
         />
       </PartShell>
 
-      {/* ── PSU ────────────────────────────────────────────── */}
+      {/* When a complete showcase PC (e.g. Dream Setup) is loaded, internal parts are already modeled */}
+      {!isFullBuildCase && (
+        <>
+          {/* ── PSU ────────────────────────────────────────────── */}
       {psuData ? (
         <PartShell {...shellProps('psu')} position={PSU_POS} dropVec={[0, 0.9, 0]}>
           <PsuModel data={psuData} onClick={pick('psu')} />
@@ -580,18 +586,33 @@ function Scene({
         <EmptySlot type="ram" label="RAM" position={at(ramMid[0], ramMid[1], 0.14)} size={[0.2, 0.68, 0.24]} onClick={onChangePart} />
       )}
 
-      {/* ── Storage ────────────────────────────────────────── */}
-      {storageData ? (
-        <PartShell
-          {...shellProps('storage')}
-          position={storageSpec ? [0.55, -0.74, 0.02] : m2Pos}
-          dropVec={storageSpec ? [0, 0.8, 0] : [0, 0, 0.6]}
-        >
-          <StorageModel data={storageData} onClick={pick('storage')} />
-        </PartShell>
-      ) : (
-        <EmptySlot type="storage" label="Ổ cứng" position={m2Pos} size={[0.5, 0.15, 0.05]} onClick={onChangePart} />
-      )}
+      {/* ── Storage (Anatomical 3D placement: M.2 on motherboard, 2.5" on shroud tray, 3.5" HDD in cage) ── */}
+      {(() => {
+        const isM2 = !storageSpec || storageSpec?.id === 'samsung_ssd_kit'
+        const isHdd = storageSpec?.id === 'wd_green_hdd'
+        const storagePos = isM2
+          ? m2Pos
+          : isHdd
+          ? [0.35, -0.96, 0.0]
+          : [-0.05, -0.63, 0.18]
+        const storageDrop = isM2
+          ? [0, 0, 0.6]
+          : isHdd
+          ? [0.25, 0, 0.45]
+          : [0, 0.35, 0.35]
+
+        return storageData ? (
+          <PartShell
+            {...shellProps('storage')}
+            position={storagePos}
+            dropVec={storageDrop}
+          >
+            <StorageModel data={storageData} onClick={pick('storage')} />
+          </PartShell>
+        ) : (
+          <EmptySlot type="storage" label="Ổ cứng" position={m2Pos} size={[0.5, 0.15, 0.05]} onClick={onChangePart} />
+        )
+      })()}
 
       {/* ── GPU ────────────────────────────────────────────── */}
       {gpuData ? (
@@ -615,6 +636,8 @@ function Scene({
           hasGpu={Boolean(gpuData)}
           isWhite={Boolean(caseData?.name?.toLowerCase().includes('white'))}
         />
+      )}
+        </>
       )}
     </group>
   )
@@ -671,6 +694,8 @@ export default function PC3DViewer({
   onSelectedTypeChange,
   inspectedType: inspectedProp,
   onInspectedTypeChange,
+  onApplyPreset,
+  activePreset: activeBuildPreset,
   isModalOpen = false,
   debugInit = null,       // test hook: { vertical, explode, xray, glass, select, camera:{pos,target}, hidden:[] }
 }) {
@@ -929,7 +954,7 @@ export default function PC3DViewer({
       {/* ── Top HUD: Balanced & Symmetrical (Hidden during 360 Inspect) ──── */}
       {!inspectedPart && (
         <div className="pc3d-hud-top flex items-center justify-between pointer-events-none">
-          {/* Left: Studio Environment & Case Paint Toggle */}
+          {/* Left: Studio Environment & Case Paint Toggle & Dream Setup */}
           <div className="flex items-center gap-1.5 pointer-events-auto">
             {/* Showroom Sáng vs Dark Studio Toggle */}
             <button
@@ -967,6 +992,21 @@ export default function PC3DViewer({
                 }}
               />
               <span>Case: {effectiveCaseColor === 'white' ? 'Trắng' : effectiveCaseColor === 'black' ? 'Đen' : effectiveCaseColor}</span>
+            </button>
+
+            {/* Dream Setup 3D Quick-Action Button */}
+            <button
+              type="button"
+              onClick={() => onApplyPreset?.('dream_pc')}
+              title="Kích hoạt ngay Siêu PC Dream Setup Custom Watercooling 3D"
+              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-black transition-all shadow-lg select-none cursor-pointer ${
+                activeBuildPreset === 'dream_pc'
+                  ? 'bg-gradient-to-r from-purple-600 via-pink-600 to-indigo-600 text-white ring-2 ring-purple-300 shadow-purple-500/50 scale-105'
+                  : 'bg-gradient-to-r from-purple-950/90 to-indigo-950/90 text-purple-200 border border-purple-500/50 hover:border-purple-400 hover:scale-102 hover:shadow-purple-500/30'
+              }`}
+            >
+              <Sparkles className="h-3.5 w-3.5 text-purple-300 animate-pulse" />
+              <span>Dream Setup 3D</span>
             </button>
           </div>
 
@@ -1113,8 +1153,8 @@ export default function PC3DViewer({
             }`}
           >
             <span className={`h-2 w-2 rounded-full shrink-0 ${showHotspots ? 'bg-cyan-400 animate-ping' : 'bg-slate-500'}`} />
-            <span className="hidden md:inline">Điểm chạm 3D</span>
-            <span className="md:hidden">Điểm 3D</span>
+            <span className="hidden 2xl:inline">Điểm chạm 3D</span>
+            <span className="2xl:hidden">Điểm 3D</span>
           </button>
 
           {/* RGB Palette Button */}
@@ -1152,40 +1192,39 @@ export default function PC3DViewer({
           </div>
         </div>
 
-        {/* Center: VinFast Carousel Angle Switcher (< • • • Trước 3/4 >) */}
-        <div className="flex items-center gap-1 sm:gap-2 bg-slate-950/85 border border-white/15 px-2 sm:px-3 py-1.5 rounded-full shadow-2xl backdrop-blur-xl pointer-events-auto shrink-0 select-none">
+        {/* Center: VinFast Carousel Angle Switcher (< • • • • • • >) */}
+        <div className="flex items-center gap-1 sm:gap-1.5 bg-slate-950/85 border border-white/15 px-1.5 sm:px-2.5 py-1.5 rounded-full shadow-2xl backdrop-blur-xl pointer-events-auto shrink-0 select-none">
           <button
             type="button"
             onClick={handlePrevPreset}
             title="Góc nhìn trước (‹)"
-            className="flex h-6 w-6 items-center justify-center rounded-full text-slate-300 hover:text-white hover:bg-white/10 transition-colors"
+            className="flex h-5 w-5 sm:h-6 sm:w-6 items-center justify-center rounded-full text-slate-300 hover:text-white hover:bg-white/10 transition-colors"
           >
             <ChevronLeft className="h-3.5 w-3.5" />
           </button>
 
-          <div className="flex items-center gap-1.5 px-0.5">
-            <div className="flex items-center gap-1">
-              {CAMERA_PRESETS.map((p, idx) => (
-                <span
-                  key={p.id}
-                  onClick={() => handleSelectPreset(p)}
-                  title={p.name}
-                  className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                    idx === safePresetIndex ? 'w-3.5 sm:w-5 bg-cyan-400' : 'w-1.5 bg-white/30 hover:bg-white/60'
-                  }`}
-                />
-              ))}
-            </div>
-            <span className="text-[11px] sm:text-xs font-bold text-white tracking-wide whitespace-nowrap hidden lg:inline">
-              {CAMERA_PRESETS[safePresetIndex]?.name}
-            </span>
+          <span className="text-[10px] sm:text-xs font-bold text-slate-200 px-1 truncate max-w-[70px] sm:max-w-none">
+            {CAMERA_PRESETS[safePresetIndex]?.name}
+          </span>
+
+          <div className="hidden lg:flex items-center gap-1 px-0.5">
+            {CAMERA_PRESETS.map((p, idx) => (
+              <span
+                key={p.id}
+                onClick={() => handleSelectPreset(p)}
+                title={p.name}
+                className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                  idx === safePresetIndex ? 'w-3.5 sm:w-4.5 bg-cyan-400' : 'w-1.5 bg-white/30 hover:bg-white/60'
+                }`}
+              />
+            ))}
           </div>
 
           <button
             type="button"
             onClick={handleNextPreset}
             title="Góc nhìn tiếp theo (›)"
-            className="flex h-6 w-6 items-center justify-center rounded-full text-slate-300 hover:text-white hover:bg-white/10 transition-colors"
+            className="flex h-5 w-5 sm:h-6 sm:w-6 items-center justify-center rounded-full text-slate-300 hover:text-white hover:bg-white/10 transition-colors"
           >
             <ChevronRight className="h-3.5 w-3.5" />
           </button>
@@ -1194,9 +1233,9 @@ export default function PC3DViewer({
         {/* Right: Explode Slider & Airflow Toggle */}
         <div className="flex items-center gap-1 sm:gap-1.5 pointer-events-auto shrink-0">
           {/* Explode Slider */}
-          <div className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-full text-xs font-bold bg-slate-950/80 text-slate-200 border border-white/15 shadow-lg shrink-0 whitespace-nowrap select-none">
+          <div className="flex items-center gap-1 sm:gap-1.5 px-1.5 sm:px-2.5 py-1.5 rounded-full text-xs font-bold bg-slate-950/80 text-slate-200 border border-white/15 shadow-lg shrink-0 whitespace-nowrap select-none">
             <Move3d className="h-3.5 w-3.5 text-cyan-400 shrink-0" />
-            <span className="hidden xl:inline text-[11px]">Bóc tách:</span>
+            <span className="hidden 2xl:inline text-[11px]">Bóc tách:</span>
             <input
               type="range"
               min="0"
@@ -1204,7 +1243,7 @@ export default function PC3DViewer({
               step="0.01"
               value={explode}
               onChange={(e) => setExplode(Number(e.target.value))}
-              className="w-12 sm:w-16 md:w-20 h-1 cursor-pointer accent-cyan-400"
+              className="w-8 sm:w-12 md:w-14 h-1 cursor-pointer accent-cyan-400"
               title="Kéo để bóc tách các linh kiện ra xa nhau"
             />
             <span className="text-[10px] font-mono text-cyan-300 w-5 sm:w-6 text-right">
@@ -1217,14 +1256,14 @@ export default function PC3DViewer({
             type="button"
             onClick={() => setShowAirflow((a) => !a)}
             title="Mô phỏng luồng gió tản nhiệt khí động học"
-            className={`flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-full text-xs font-bold transition-all shadow-lg shrink-0 whitespace-nowrap select-none ${
+            className={`flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-full text-xs font-bold transition-all shadow-lg shrink-0 whitespace-nowrap select-none ${
               showAirflow
                 ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40 ring-1 ring-amber-400/30'
                 : 'bg-slate-950/80 text-slate-300 border border-white/15 hover:bg-slate-900'
             }`}
           >
             <Wind className="h-3.5 w-3.5 text-amber-400 shrink-0" />
-            <span className="text-[11px] sm:text-xs">Luồng Khí</span>
+            <span className="text-[10px] sm:text-xs">Luồng Khí</span>
           </button>
         </div>
       </div>

@@ -97,7 +97,7 @@ export default function PCBuilder() {
     // 1. Pick CPU first
     const cpuPool = grp.cpu || []
     let pickedCpu = null
-    if (presetKey === 'flagship') {
+    if (presetKey === 'flagship' || presetKey === 'dream_pc') {
       pickedCpu = cpuPool.find(p => /13900|14900/i.test(p.name)) || cpuPool[0]
     } else if (presetKey === 'esport') {
       pickedCpu = cpuPool.find(p => /7700|7600|7800x3d/i.test(p.name)) || cpuPool[0]
@@ -114,7 +114,7 @@ export default function PCBuilder() {
       if (step.componentType === 'cpu') {
         picked = pickedCpu
       } else if (step.componentType === 'motherboard') {
-        if (presetKey === 'flagship') {
+        if (presetKey === 'flagship' || presetKey === 'dream_pc') {
           // Must match CPU socket (LGA1700 => Z790/B760)
           picked = pool.find(p => (p.specs?.socket || '').toUpperCase() === cpuSocket && /z790.*hero|z790.*steel|z790/i.test(p.name))
                 || pool.find(p => (p.specs?.socket || '').toUpperCase() === cpuSocket)
@@ -127,27 +127,31 @@ export default function PCBuilder() {
                 || pool.find(p => (p.specs?.socket || '').toUpperCase() === cpuSocket)
         }
       } else if (step.componentType === 'gpu') {
-        if (presetKey === 'flagship') picked = pool.find(p => /4090/i.test(p.name)) || pool.find(p => /4080/i.test(p.name))
+        if (presetKey === 'flagship' || presetKey === 'dream_pc') picked = pool.find(p => /4090/i.test(p.name)) || pool.find(p => /4080/i.test(p.name))
         else if (presetKey === 'esport') picked = pool.find(p => /4070|7800\s*xt/i.test(p.name))
         else if (presetKey === 'creator') picked = pool.find(p => /4090|4080/i.test(p.name))
       } else if (step.componentType === 'cpu_cooler') {
-        if (presetKey === 'flagship') picked = pool.find(p => /360|ryujin|kraken/i.test(p.name))
+        if (presetKey === 'flagship' || presetKey === 'dream_pc') picked = pool.find(p => /360|ryujin|kraken|h150/i.test(p.name))
         else if (presetKey === 'esport') picked = pool.find(p => /240|hyper|spectrum/i.test(p.name))
         else if (presetKey === 'creator') picked = pool.find(p => /360|ryujin/i.test(p.name))
       } else if (step.componentType === 'ram') {
-        if (presetKey === 'flagship') picked = pool.find(p => /dominator|ddr5.*32gb/i.test(p.name)) || pool.find(p => /32gb/i.test(p.name))
+        if (presetKey === 'flagship' || presetKey === 'dream_pc') picked = pool.find(p => /dominator|ddr5.*32gb/i.test(p.name)) || pool.find(p => /32gb/i.test(p.name))
         else if (presetKey === 'esport') picked = pool.find(p => /32gb|16gb/i.test(p.name))
         else if (presetKey === 'creator') picked = pool.find(p => /64gb|32gb/i.test(p.name))
       } else if (step.componentType === 'psu') {
-        if (presetKey === 'flagship') picked = pool.find(p => /1000|1200/i.test(p.name) || (p.specs?.wattage >= 1000))
+        if (presetKey === 'flagship' || presetKey === 'dream_pc') picked = pool.find(p => /1000|1200/i.test(p.name) || (p.specs?.wattage >= 1000))
         else if (presetKey === 'esport') picked = pool.find(p => /850|750/i.test(p.name) || (p.specs?.wattage >= 750))
         else if (presetKey === 'creator') picked = pool.find(p => /1000|1200/i.test(p.name) || (p.specs?.wattage >= 1000))
       } else if (step.componentType === 'storage') {
-        if (presetKey === 'flagship') picked = pool.find(p => /2tb|1tb|990|980/i.test(p.name))
+        if (presetKey === 'flagship' || presetKey === 'dream_pc') picked = pool.find(p => /2tb|1tb|990|980/i.test(p.name))
         else if (presetKey === 'esport') picked = pool.find(p => /1tb|500gb/i.test(p.name))
         else if (presetKey === 'creator') picked = pool.find(p => /2tb|4tb/i.test(p.name))
       } else if (step.componentType === 'case') {
-        picked = pool.find(p => /gt502|nzxt|h5|h7|o11/i.test(p.name))
+        if (presetKey === 'dream_pc') {
+          picked = pool.find(p => /dream/i.test(p.name) || /dream/i.test(p.id)) || pool.find(p => /o11|bể cá/i.test(p.name)) || pool[0]
+        } else {
+          picked = pool.find(p => /gt502|nzxt|h5|h7|o11/i.test(p.name))
+        }
       }
 
       rec[step.key] = (picked || pool[0]).id
@@ -423,6 +427,8 @@ export default function PCBuilder() {
             onSelectedTypeChange={setViewSelected}
             inspectedType={viewInspected}
             onInspectedTypeChange={setViewInspected}
+            onApplyPreset={applyPreset}
+            activePreset={activePreset}
             isModalOpen={Boolean(activeDrawerStep || showGuideModal)}
             onPartClick={(compType) => {
               const step = STEP_CONFIG.find(s => s.componentType === compType)
@@ -496,27 +502,33 @@ export default function PCBuilder() {
                 <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">
                   Gói cấu hình đề xuất (Presets):
                 </span>
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   {[
                     { key: 'flagship', label: 'Cực Phẩm 4K', sub: 'RTX 4090 • i9' },
+                    { key: 'dream_pc', label: '✨ Dream Setup', sub: 'Custom Loop • 4090' },
                     { key: 'esport',   label: 'Gaming Esport', sub: 'RTX 4070 • i7' },
                     { key: 'creator',  label: 'AI & 3D Creator', sub: '64GB • 2TB' },
                   ].map((p) => {
                     const isCur = activePreset === p.key
+                    const isDream = p.key === 'dream_pc'
                     return (
                       <button
                         key={p.key}
                         type="button"
                         onClick={() => applyPreset(p.key)}
                         className={`text-left p-2 sm:p-2.5 rounded-2xl border transition-all ${
-                          isCur
+                          isCur && isDream
+                            ? 'border-purple-500 bg-purple-500/15 shadow-purple-500/20 shadow-md ring-1 ring-purple-400'
+                            : isCur
                             ? 'border-indigo-600 dark:border-cyan-500 bg-indigo-50/70 dark:bg-cyan-500/10 shadow-xs'
+                            : isDream
+                            ? 'border-purple-300 dark:border-purple-800/60 bg-purple-50/40 dark:bg-purple-950/20 hover:border-purple-400'
                             : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 bg-slate-50/60 dark:bg-slate-950/40'
                         }`}
                       >
                         <div className="flex items-center justify-between">
                           <span className="text-[11px] font-bold text-slate-900 dark:text-white truncate">{p.label}</span>
-                          {isCur && <span className="h-1.5 w-1.5 rounded-full bg-cyan-500 shrink-0" />}
+                          {isCur && <span className={`h-1.5 w-1.5 rounded-full shrink-0 ${isDream ? 'bg-purple-400' : 'bg-cyan-500'}`} />}
                         </div>
                         <span className="block text-[9px] text-slate-500 dark:text-slate-400 truncate mt-0.5">{p.sub}</span>
                       </button>

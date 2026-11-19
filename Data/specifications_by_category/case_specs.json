@@ -838,5 +838,20 @@
     "spec_Thương_hiệu": "Xigmatek",
     "spec_Tên_của_case": "Vỏ máy tính / Case Xigmatek Gaming X 3FX (EN46188) kèm 3 fan LED",
     "spec_Đèn_LED": "Không LED"
+  },
+  {
+    "sku": "DREAM-PC-01",
+    "name": "Siêu Case Gaming Dream Setup Custom Watercooling Ultra Detail",
+    "price": "8.900.000₫"
+  },
+  {
+    "sku": "CUSTOM-FBX-02",
+    "name": "Vỏ Case Custom Gaming PC FBX Flagship Showcase",
+    "price": "6.500.000₫"
+  },
+  {
+    "sku": "DESKTOP-PC-03",
+    "name": "Thùng máy Gaming Desktop PC Master Edition",
+    "price": "3.800.000₫"
   }
 ]
