@@ -1,0 +1,470 @@
+/**
+ * realModels.js — Registry of REAL photogrammetry & BuildCores CAD parts
+ * (optimized copies live in /public/models/real and /public/models/real/buildcores).
+ *
+ * Coordinate convention inside the case (same as pc3dConfig.js):
+ *   +X = front of case, -X = rear (I/O side)
+ *   +Y = up
+ *   +Z = towards the tempered-glass side panel (viewer), motherboard face looks at +Z
+ *   1 world unit ≈ 203 mm  (an ATX board 305 mm tall = 1.5 units)
+ *
+ * Every model is described by:
+ *   orient  : ordered list of [axis, degrees] world rotations applied to the raw GLB
+ *   fitAxis : axis (after orient) that is scaled to `fitSize`
+ *   anchor  : which point of the oriented bounding box is placed on the mount point
+ *               center | backCenter (min Z) | bottomCenter (min Y) | baseSlab (lowest 6 % in Z)
+ */
+import { MB_DIMS } from './pc3dConfig.js'
+
+const BASE = '/models/real/'
+const BC_BASE = '/models/real/buildcores/'
+
+/* ──────────────────────────  MOTHERBOARDS  ────────────────────────── */
+const MOTHERBOARDS = {
+  x570_prime: {
+    id: 'x570_prime',
+    label: 'Mainboard ATX (ASUS Prime X570-Pro PBR)',
+    url: BASE + 'x570_prime_motherboard_hq_pbr.glb',
+    orient: [],
+    fitAxis: 'y',
+    fitSize: 1.50,
+    anchor: 'backCenter',
+    native: { size: [2.601, 3.2314, 0.4992] },
+    slots: {
+      cpu: [0.52, 0.315],
+      ram: [[0.805, 0.2], [0.855, 0.2], [0.905, 0.2], [0.955, 0.2]],
+      pcie: [0.42, 0.665],
+      m2: [0.52, 0.52],
+    },
+  },
+  msi_b550: {
+    id: 'msi_b550',
+    label: 'Mainboard MSI MPG B550 GAMING PLUS',
+    url: BASE + 'msi_b550_gaming_plus.glb',
+    orient: [['x', 90]],
+    fitAxis: 'y',
+    fitSize: 1.50,
+    anchor: 'backCenter',
+    native: { size: [4.0247, 2.7276, 3.9531] },
+    slots: {
+      cpu: [0.52, 0.315],
+      ram: [[0.805, 0.2], [0.855, 0.2], [0.905, 0.2], [0.955, 0.2]],
+      pcie: [0.42, 0.665],
+      m2: [0.52, 0.52],
+    },
+  },
+  msi_b450: {
+    id: 'msi_b450',
+    label: 'Mainboard MSI B450 TOMAHAWK MAX',
+    url: BASE + 'msi_b450_tomahawk_max.glb',
+    orient: [['x', 90]],
+    fitAxis: 'y',
+    fitSize: 1.50,
+    anchor: 'backCenter',
+    native: { size: [0.2453, 0.3064, 0.1577] },
+    slots: {
+      cpu: [0.52, 0.315],
+      ram: [[0.805, 0.2], [0.855, 0.2], [0.905, 0.2], [0.955, 0.2]],
+      pcie: [0.42, 0.665],
+      m2: [0.52, 0.52],
+    },
+  },
+  buildcores_atx: {
+    id: 'buildcores_atx',
+    label: 'Mainboard ATX BuildCores Official CAD PBR',
+    url: BC_BASE + 'atx_ghost_mobo.glb',
+    orient: [['x', 90]],
+    fitAxis: 'y',
+    fitSize: 1.50,
+    anchor: 'backCenter',
+    native: { size: [327.98, 304.8, 363.96] },
+    slots: {
+      cpu: [0.52, 0.315],
+      ram: [[0.805, 0.2], [0.855, 0.2], [0.905, 0.2], [0.955, 0.2]],
+      pcie: [0.42, 0.665],
+      m2: [0.52, 0.52],
+    },
+  },
+  pro_components: {
+    id: 'mb_pro_components',
+    label: 'Mainboard Gaming Pro Ultra Components PBR',
+    url: BASE + 'motherboard__components.glb',
+    orient: [['x', 90]],
+    fitAxis: 'y',
+    fitSize: 1.50,
+    anchor: 'backCenter',
+    native: { size: [31.45, 56.52, 10.91] },
+    slots: {
+      cpu: [0.52, 0.315],
+      ram: [[0.805, 0.2], [0.855, 0.2], [0.905, 0.2], [0.955, 0.2]],
+      pcie: [0.42, 0.665],
+      m2: [0.52, 0.52],
+    },
+  },
+}
+
+/* ──────────────────────────────  CPUS  ────────────────────────────── */
+const CPUS = {
+  amd7800: {
+    id: 'amd_7800x3d', label: 'AMD Ryzen 7 7800X3D (AM5)',
+    url: BASE + 'amd_ryzen_7_7800x3d.glb', orient: [['x', 90]],
+    fitAxis: 'x', fitSize: 0.215, anchor: 'backCenter',
+  },
+  amd5700: {
+    id: 'amd_5700x3d', label: 'AMD Ryzen 7 5700X3D (AM4)',
+    url: BASE + 'amd_ryzen_7_5700x3d.glb', orient: [['x', 90]],
+    fitAxis: 'x', fitSize: 0.215, anchor: 'backCenter',
+  },
+  amd9600: {
+    id: 'amd_9600x', label: 'AMD Ryzen 5 9600X (AM5)',
+    url: BASE + 'amd_9600x_cpu_-_low_poly.glb', orient: [['x', 90]],
+    fitAxis: 'x', fitSize: 0.215, anchor: 'backCenter',
+  },
+  intel: {
+    id: 'intel_12900k', label: 'Intel Core i9-12900K (LGA1700)',
+    url: BASE + 'intel_core_i9_12900k.glb', orient: [['x', 90]],
+    fitAxis: 'x', fitSize: 0.225, anchor: 'backCenter',
+  },
+  am4: {
+    id: 'am4_cpu', label: 'AMD Ryzen AM4 Processor (PGA Socket)',
+    url: BASE + 'am4_cpu__free.glb', orient: [['x', 90]],
+    fitAxis: 'x', fitSize: 0.215, anchor: 'backCenter',
+  },
+}
+
+/* ───────────────────────────  CPU COOLERS  ────────────────────────── */
+const COOLERS = {
+  hyper212: {
+    id: 'hyper_212', label: 'Tản nhiệt khí Cooler Master Hyper 212 Spectrum ARGB',
+    url: BASE + 'hyper_212_spectrum.glb', orient: [['x', 90]],
+    fitAxis: 'y', fitSize: 0.78, anchor: 'baseSlab', offset: [0, 0, 0.02],
+  },
+  cmTower: {
+    id: 'cooler_master_tower', label: 'Tản nhiệt tháp Cooler Master MasterAir 6 ống đồng',
+    url: BASE + 'cooler_master_cpu_cooler.glb', orient: [['x', 90]],
+    fitAxis: 'y', fitSize: 0.80, anchor: 'baseSlab', offset: [0, 0, 0.02],
+  },
+}
+
+/* ──────────────────────────────  RAMS  ────────────────────────────── */
+const RAMS = {
+  dominator: {
+    id: 'corsair_dominator', label: 'Corsair Dominator Platinum RGB DDR5',
+    url: BASE + 'corsair_dominator_rgb_ram.glb', orient: [['x', -90]],
+    fitAxis: 'y', fitSize: 0.66, anchor: 'backCenter',
+  },
+  gradient: {
+    id: 'gradient_rgb', label: 'G.Skill TridentZ RGB DDR5',
+    url: BASE + 'ram_g-radient_totally_not_tridentz.glb', orient: [],
+    fitAxis: 'y', fitSize: 0.66, anchor: 'backCenter',
+  },
+  xpg: {
+    id: 'xpg_d41', label: 'ADATA XPG SPECTRIX D41 RGB',
+    url: BASE + 'xpg_d41_dual_kit_ram.glb', orient: [['z', 90]],
+    fitAxis: 'y', fitSize: 0.66, anchor: 'backCenter',
+  },
+  crucial: {
+    id: 'crucial_ddr4', label: 'Crucial DDR4 16GB (PCB trần)',
+    url: BASE + 'ram_crucial_ddr4_16gb.glb', orient: [['y', 90]],
+    fitAxis: 'y', fitSize: 0.66, anchor: 'backCenter',
+  },
+  buildcores_ddr5: {
+    id: 'buildcores_ddr5', label: 'RAM DDR5 BuildCores Heatspreader Edition',
+    url: BC_BASE + 'ghost_ddr5.glb', orient: [['z', 90]],
+    fitAxis: 'y', fitSize: 0.66, anchor: 'backCenter',
+  },
+}
+
+/* ──────────────────────────────  GPUS  ────────────────────────────── */
+const GPUS = {
+  asus4090: {
+    id: 'asus_rog_4090', label: 'ASUS ROG Strix GeForce RTX 4090 24GB OC',
+    url: BASE + 'asus_rog_geforce_rtx_4090_v2.0.glb',
+    orient: [['x', -90]], orientV: [],
+    fitAxis: 'x', fitSize: 1.62, anchor: 'backCenter',
+  },
+  buildcores_2slot: {
+    id: 'buildcores_2slot', label: 'Card VGA 2-Slot BuildCores Official CAD',
+    url: BC_BASE + 'two_slot_ghost_gpu.glb',
+    orient: [['y', 90]], orientV: [['x', -90]],
+    fitAxis: 'x', fitSize: 1.35, anchor: 'backCenter',
+  },
+  rx480: {
+    id: 'sapphire_nitro', label: 'Sapphire Nitro+ Radeon RX 480 8GB',
+    url: BASE + 'rx_480_gpu.glb',
+    orient: [['y', 90], ['z', 0]],
+    orientV: null,
+    fitAxis: 'x', fitSize: 1.45, anchor: 'backCenter',
+  },
+  radeon_vii: {
+    id: 'radeon_vii', label: 'AMD Radeon VII / RX 7900 Triple-Fan Gaming OC',
+    url: BASE + 'radeon_xvii_-_non_existing_fanmade_gpu_model.glb',
+    orient: [['x', 90]], orientV: [],
+    fitAxis: 'x', fitSize: 1.58, anchor: 'backCenter',
+  },
+  rtx5070: {
+    id: 'asus_rog_rtx5070', label: 'ASUS ROG Strix GeForce RTX 5070 12GB OC GDDR7',
+    url: BASE + 'asus_rog_rtx_5070_oc__pbr.glb',
+    orient: [['x', -90]], orientV: [],
+    fitAxis: 'x', fitSize: 1.55, anchor: 'backCenter',
+  },
+  msi5070: {
+    id: 'msi_rtx5070_ventus', label: 'MSI GeForce RTX 5070 VENTUS 3X OC 12GB GDDR7',
+    url: BASE + 'msi_geforce_rtx_5070_ventus_3x_oc.glb',
+    orient: [['x', -90]], orientV: [],
+    fitAxis: 'x', fitSize: 1.55, anchor: 'backCenter',
+  },
+  gold_gpu: {
+    id: 'gold_gpu_flagship', label: 'NVIDIA GeForce Gold Edition Extreme GPU',
+    url: BASE + 'gold_graphics_card.glb',
+    orient: [['x', -90]], orientV: [],
+    fitAxis: 'x', fitSize: 1.60, anchor: 'backCenter',
+  },
+}
+
+/* ──────────────────────────────  PSU  ────────────────────────────── */
+const PSUS = {
+  hx1000: {
+    id: 'corsair_hx1000', label: 'Corsair HX1000 Platinum 1000W Modular',
+    url: BASE + 'm1000_inspired_by_corsair_hx1000_free.glb',
+    orient: [['y', -90]],
+    fitAxis: 'y', fitSize: 0.42, anchor: 'center',
+  },
+  buildcores_psu: {
+    id: 'buildcores_psu', label: 'Nguồn ATX BuildCores Official 850W/1000W Modular',
+    url: BC_BASE + 'atx_ghost_psu.glb',
+    orient: [['y', 90], ['x', 90]],
+    fitAxis: 'y', fitSize: 0.42, anchor: 'center',
+  },
+}
+
+/* ───────────────────────────  STORAGE (HDD / SSD)  ───────────────── */
+const HDDS = {
+  wd_green: {
+    id: 'wd_green_hdd', label: 'Ổ cứng HDD Western Digital Green 1TB',
+    url: BASE + 'wd_green_1tb_hard_disk_hdd.glb', orient: [['y', 90]],
+    fitAxis: 'x', fitSize: 0.72, anchor: 'bottomCenter',
+  },
+}
+
+const SSDS = {
+  samsung_evo: {
+    id: 'samsung_evo_860',
+    label: 'Ổ cứng SSD Samsung 860 EVO & M.2 SuperSpeed',
+    url: BASE + 'storage_ssd_hdd_m.2.glb',
+    orient: [['x', 90]],
+    fitAxis: 'x',
+    fitSize: 0.55,
+    anchor: 'backCenter',
+  },
+  samsung_kit: {
+    id: 'samsung_ssd_kit',
+    label: 'SSD Samsung 990 PRO M.2 NVMe PCIe 4.0 Heatsink',
+    url: BASE + 'ssd_kit_-_samsung.glb',
+    orient: [['x', 90]],
+    fitAxis: 'x',
+    fitSize: 0.48,
+    anchor: 'backCenter',
+  },
+}
+
+/* ──────────────────────────────  CASES  ──────────────────────────── */
+const CASES = {
+  nzxt: {
+    id: 'nzxt_h5', label: 'Vỏ Case Gaming NZXT Flow Mid-Tower',
+    url: BASE + 'nzxt_type_pc_case_fully_functional_and__free.glb',
+    orient: [['y', 180]],
+    fitAxis: 'y', fitSize: 2.45, anchor: 'center',
+  },
+  lian_li: {
+    id: 'lian_li_o11', label: 'Vỏ Case Bể Cá Lian Li O11 Dynamic EVO (Dual Chamber)',
+    url: BASE + 'lain_li_pc_case.glb',
+    orient: [['x', -90], ['y', 180]],
+    fitAxis: 'y', fitSize: 2.45, anchor: 'center',
+  },
+  fractal: {
+    id: 'fractal_meshify', label: 'Vỏ Case Gaming Fractal Design Meshify C Dark',
+    url: BASE + 'fractal_design._meshify_c__-__pc_case.glb',
+    orient: [['x', -90]],
+    fitAxis: 'y', fitSize: 2.45, anchor: 'center',
+  },
+}
+
+/* ────────────────────────  BUILDCORES STANDARDS  ────────────────── */
+export const BUILDCORES_MODELS = {
+  rad360: {
+    id: 'buildcores_rad360',
+    label: 'Radiator 360mm BuildCores Official Fin Array',
+    url: BC_BASE + 'ghost_radiator_360.glb',
+    orient: [['x', 90]],
+    fitAxis: 'x',
+    fitSize: 1.45,
+    anchor: 'center',
+  },
+  rad240: {
+    id: 'buildcores_rad240',
+    label: 'Radiator 240mm BuildCores Official Fin Array',
+    url: BC_BASE + 'ghost_radiator_240.glb',
+    orient: [['x', 90]],
+    fitAxis: 'x',
+    fitSize: 1.05,
+    anchor: 'center',
+  },
+  cpuBlock: {
+    id: 'buildcores_cpu_block',
+    label: 'Đầu tản nhiệt nước CPU AIO BuildCores Water Block',
+    url: BC_BASE + 'ghost_cpu_block.glb',
+    orient: [['y', 90]],
+    fitAxis: 'x',
+    fitSize: 0.32,
+    anchor: 'baseSlab',
+  },
+  fan120: {
+    id: 'buildcores_fan120',
+    label: 'Quạt 120mm BuildCores Official',
+    url: BC_BASE + 'ghost_120_fan.glb',
+    orient: [],
+    fitAxis: 'x',
+    fitSize: 0.42,
+    anchor: 'center',
+  },
+}
+
+const lower = (s) => String(s || '').toLowerCase()
+const haystack = (p) =>
+  lower([p?.name, p?.brand, p?.model, p?.sku, p?.specs?.coolerType, p?.specs?.type, p?.specs?.radiatorMm].join(' '))
+
+export const REAL_PART_LABELS = {
+  motherboard: 'Mainboard', cpu: 'CPU', cpu_cooler: 'Tản nhiệt', ram: 'RAM',
+  gpu: 'Card VGA', psu: 'Nguồn PSU', storage: 'Ổ cứng', case: 'Vỏ Case',
+}
+
+/** Resolve a custom model attached to the product (admin can upload a .glb) */
+function customSpec(type, product) {
+  const url = product?.model3dUrl || product?.specs?.model3dUrl
+  if (!url) return null
+  const fitMap = {
+    cpu: ['x', 0.215], cpu_cooler: ['z', 0.78], ram: ['y', 0.66],
+    gpu: ['x', 1.62], psu: ['x', 0.72], storage: ['x', 0.5], motherboard: ['y', 1.5],
+    case: ['y', 2.45],
+  }
+  const [fitAxis, fitSize] = fitMap[type] || ['y', 1]
+  return { id: 'custom', label: product?.name, url, orient: [], fitAxis, fitSize, anchor: 'center' }
+}
+
+export function pickRealSpec(type, product, opts = {}) {
+  if (!product) return null
+  const custom = customSpec(type, product)
+  if (custom) return custom
+  const h = haystack(product)
+
+  switch (type) {
+    case 'case': {
+      if (/lian\s*li|o11|dual\s*chamber|bể cá|be ca/i.test(h)) return CASES.lian_li
+      if (/fractal|meshify/i.test(h)) return CASES.fractal
+      return CASES.nzxt
+    }
+
+    case 'motherboard': {
+      if (/b550|gaming plus/.test(h)) {
+        const mb = MOTHERBOARDS.msi_b550
+        return { ...mb, label: product?.name || mb.label }
+      }
+      if (/b450|tomahawk/.test(h)) {
+        const mb = MOTHERBOARDS.msi_b450
+        return { ...mb, label: product?.name || mb.label }
+      }
+      if (/buildcores|cad|ghost/.test(h)) {
+        const mb = MOTHERBOARDS.buildcores_atx
+        return { ...mb, label: product?.name || mb.label }
+      }
+      const base = MOTHERBOARDS.x570_prime
+      const ff = product?.specs?.formFactor || 'ATX'
+      const dims = MB_DIMS[ff] || MB_DIMS.default
+      return { ...base, label: product?.name || base.label, fitSize: dims.h }
+    }
+
+    case 'cpu':
+      if (/intel|core|i[3579]-|ultra|12900|13900|14900|12400|13400|14400/.test(h)) return CPUS.intel
+      if (/5700|5800/.test(h)) return CPUS.amd5700
+      if (/5600|5500|3600|am4/.test(h)) return CPUS.am4
+      if (/9600|9700|9900|9950|ryzen 5 9/.test(h)) return CPUS.amd9600
+      return CPUS.amd7800
+
+    case 'cpu_cooler': {
+      const isAio = /aio|liquid|nước|nuoc|ryuo|kraken|ryujin|panorama|360|280|240|h150|h100|elite/.test(h)
+      // When AIO, CoolerModel.jsx renders the dual-assembly (pump + hoses + top radiator)
+      if (isAio) return null
+      if (/hyper|212|spectrum|gammaxx/.test(h)) return COOLERS.hyper212
+      return COOLERS.cmTower
+    }
+
+    case 'ram': {
+      if (/crucial/.test(h)) return RAMS.crucial
+      if (/xpg|d41/.test(h)) return RAMS.xpg
+      if (/dominator|corsair|white|trắng|trang/.test(h)) return RAMS.dominator
+      if (/buildcores|ghost|ddr5/.test(h)) return RAMS.buildcores_ddr5
+      return RAMS.gradient
+    }
+
+    case 'gpu': {
+      if (/5070|5080|5090/i.test(h)) {
+        if (/msi|ventus/i.test(h)) return GPUS.msi5070
+        return GPUS.rtx5070
+      }
+      if (/gold|mạ vàng|hoàng kim/i.test(h)) {
+        return GPUS.gold_gpu
+      }
+      if (/4060|7600|dual|2x|twin|ventus 2x|compact/i.test(h)) {
+        return GPUS.buildcores_2slot
+      }
+      if (/7800|7900|6800|6900|radeon\s*vii|nitro\+|xtx/i.test(h)) {
+        return GPUS.radeon_vii
+      }
+      if (/radeon|\brx\b|sapphire|xfx|powercolor|amd|6700|6600|580|570/.test(h) && !opts.vertical) {
+        return GPUS.rx480
+      }
+      return GPUS.asus4090
+    }
+
+    case 'psu':
+      if (/buildcores|850w|750w/i.test(h)) return PSUS.buildcores_psu
+      return PSUS.hx1000
+
+    case 'storage': {
+      if (/samsung|990|980|evo|pro|heatsink/i.test(h)) {
+        return SSDS.samsung_kit
+      }
+      if (/sata|860|2\.5|ssd\s*kit/i.test(h)) {
+        return SSDS.samsung_evo
+      }
+      if (/hdd|barracuda|ironwolf|wd blue|wd green|skyhawk|toshiba|7200|5400|3\.5/.test(h)) {
+        return HDDS.wd_green
+      }
+      return null // M.2 SSD uses dedicated M.2 NVMe model on motherboard slot
+    }
+
+    default:
+      return null
+  }
+}
+
+/** Orientation list → quaternion-ready axis/angle list (degrees → radians) */
+export function orientList(spec, vertical = false) {
+  if (vertical && spec?.orientV !== undefined) return spec.orientV || spec.orient
+  return spec?.orient || []
+}
+
+/** Local coordinates of the motherboard slots, based on the real board model (or procedural fallback) */
+export function getRealBoardSlots(mbProduct) {
+  const spec = pickRealSpec('motherboard', mbProduct) || MOTHERBOARDS.x570_prime
+  const [nx, ny] = spec.native.size
+  const H = spec.fitSize || 1.5
+  const W = (nx / ny) * H
+  const toLocal = ([fx, fy]) => [(fx - 0.5) * W, (0.5 - fy) * H]
+  const [cx, cy] = toLocal(spec.slots.cpu)
+  const ram = spec.slots.ram.map(toLocal)
+  const [px, py] = toLocal(spec.slots.pcie)
+  const [mx, my] = toLocal(spec.slots.m2)
+  return { W, H, cpu: [cx, cy], ram, pcie: [px, py], m2: [mx, my] }
+}

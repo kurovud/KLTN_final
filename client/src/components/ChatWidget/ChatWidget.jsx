@@ -1,0 +1,303 @@
+import { useEffect, useRef, useState } from 'react'
+import { useLocation } from 'react-router-dom'
+import { motion, AnimatePresence } from 'framer-motion'
+import { Bot, X, SendHorizontal, Sparkles, RefreshCw, MessageSquare } from 'lucide-react'
+import { streamChatbot } from '../../services/chatbot.service.js'
+import { chatWindowVariants, chatBubble, staggerContainer } from '../../utils/motion.js'
+
+/* ── 3-dot typing indicator ── */
+function TypingIndicator() {
+  return (
+    <div className="flex items-center gap-1.5 px-4 py-3 rounded-2xl bg-surface-100 w-fit">
+      <span className="h-2 w-2 rounded-full bg-ink-faint animate-dot1 inline-block" />
+      <span className="h-2 w-2 rounded-full bg-ink-faint animate-dot2 inline-block" />
+      <span className="h-2 w-2 rounded-full bg-ink-faint animate-dot3 inline-block" />
+    </div>
+  )
+}
+
+/* ── Message bubble ── */
+function MessageBubble({ message, isLast, isLoading }) {
+  const isUser = message.role === 'user'
+  return (
+    <motion.div
+      variants={chatBubble}
+      initial="hidden"
+      animate="show"
+      className={`flex ${isUser ? 'justify-end' : 'justify-start'}`}
+    >
+      {!isUser && (
+        <div className="h-7 w-7 flex-shrink-0 flex items-center justify-center rounded-full bg-brand mr-2 mt-auto">
+          <Sparkles className="h-3.5 w-3.5 text-white" />
+        </div>
+      )}
+      <div
+        className={`max-w-[82%] rounded-2xl px-4 py-3 text-sm leading-relaxed
+          ${isUser
+            ? 'bg-brand text-white rounded-br-sm'
+            : 'bg-surface-100 text-ink rounded-bl-sm'
+          }`}
+      >
+        {isLast && isLoading && !message.text
+          ? <TypingIndicator />
+          : <span className="whitespace-pre-wrap">{message.text}</span>
+        }
+      </div>
+    </motion.div>
+  )
+}
+
+const QUICK_PROMPTS = [
+  'Laptop văn phòng dưới 15 triệu',
+  'Build PC gaming 20 triệu',
+  'So sánh i5 vs Ryzen 5',
+]
+
+export default function ChatWidget() {
+  const location = useLocation()
+  const [open,     setOpen]     = useState(false)
+  const [question, setQuestion] = useState('')
+  const [messages, setMessages] = useState([
+    { role: 'bot', text: 'Xin chào! Tôi là trợ lý AI của LAPTOPAI 👋\nBạn cần tư vấn laptop, build PC hay linh kiện nào?' }
+  ])
+  const [loading, setLoading] = useState(false)
+
+  const bottomRef   = useRef(null)
+  const inputRef    = useRef(null)
+  const scrollRef   = useRef(null)
+
+  // Ẩn popup chat widget khi người dùng đang ở trang chatbot toàn màn hình
+  if (location.pathname === '/chatbot') {
+    return null
+  }
+
+  /* ── Smooth auto-scroll on new message ── */
+  useEffect(() => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollTo({
+        top:      scrollRef.current.scrollHeight,
+        behavior: 'smooth',
+      })
+    }
+  }, [messages])
+
+  /* ── Focus input when opened ── */
+  useEffect(() => {
+    if (open) setTimeout(() => inputRef.current?.focus(), 350)
+  }, [open])
+
+  /* ── Listen to external trigger ── */
+  useEffect(() => {
+    const handleOpenChat = () => setOpen(true)
+    window.addEventListener('open-chat-widget', handleOpenChat)
+    return () => window.removeEventListener('open-chat-widget', handleOpenChat)
+  }, [])
+
+  const handleSend = async (text) => {
+    const content = (text || question).trim()
+    if (!content) return
+    setQuestion('')
+    setMessages((prev) => [
+      ...prev,
+      { role: 'user', text: content },
+      { role: 'bot', text: '' },
+    ])
+    setLoading(true)
+
+    let responseText = ''
+    try {
+      await streamChatbot(content, (chunk) => {
+        responseText += chunk
+        setMessages((prev) => {
+          const copy = [...prev]
+          copy[copy.length - 1] = { role: 'bot', text: responseText }
+          return copy
+        })
+      })
+    } catch {
+      setMessages((prev) => {
+        const copy = [...prev]
+        copy[copy.length - 1] = {
+          role: 'bot',
+          text: 'Hiện không thể kết nối chatbot. Vui lòng thử lại sau.',
+        }
+        return copy
+      })
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleReset = () => {
+    setMessages([{ role: 'bot', text: 'Xin chào! Tôi là trợ lý AI của LAPTOPAI 👋\nBạn cần tư vấn laptop, build PC hay linh kiện nào?' }])
+  }
+
+  return (
+    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
+
+      {/* ── Chat Window ── */}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            key="chat-window"
+            variants={chatWindowVariants}
+            initial="hidden"
+            animate="show"
+            exit="exit"
+            className="w-[min(92vw,380px)] overflow-hidden rounded-2xl bg-white
+                       border border-surface-200 shadow-card-hover flex flex-col"
+            style={{ height: '520px', transformOrigin: 'bottom right' }}
+          >
+            {/* Header */}
+            <div className="flex items-center justify-between px-4 py-3.5 border-b border-surface-100">
+              <div className="flex items-center gap-2.5">
+                <div className="relative">
+                  <div className="h-9 w-9 flex items-center justify-center rounded-xl bg-brand shadow-brand-md">
+                    <Bot className="h-4.5 w-4.5 text-white" />
+                  </div>
+                  <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-positive-500 border-2 border-white" />
+                </div>
+                <div>
+                  <p className="text-sm font-semibold text-ink">LAPTOPAI Assistant</p>
+                  <p className="text-[11px] text-ink-faint">AI tư vấn phần cứng · Đang trực tuyến</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-1">
+                <button
+                  onClick={handleReset}
+                  className="p-1.5 rounded-lg text-ink-faint hover:bg-surface-100 hover:text-ink transition-colors"
+                  title="Cuộc trò chuyện mới"
+                >
+                  <RefreshCw className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  onClick={() => setOpen(false)}
+                  className="p-1.5 rounded-lg text-ink-faint hover:bg-surface-100 hover:text-ink transition-colors"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+
+            {/* Messages */}
+            <div
+              ref={scrollRef}
+              className="flex-1 overflow-y-auto px-4 py-4 space-y-3 scroll-smooth"
+            >
+              {messages.map((msg, i) => (
+                <MessageBubble
+                  key={i}
+                  message={msg}
+                  isLast={i === messages.length - 1}
+                  isLoading={loading}
+                />
+              ))}
+              <div ref={bottomRef} />
+            </div>
+
+            {/* Quick prompts (shown only at start) */}
+            {messages.length <= 1 && (
+              <div className="px-4 pb-2 flex flex-wrap gap-1.5">
+                {QUICK_PROMPTS.map((p) => (
+                  <button
+                    key={p}
+                    onClick={() => handleSend(p)}
+                    className="text-[11px] px-2.5 py-1 rounded-full bg-brand-50 text-brand
+                               border border-brand-100 hover:bg-brand-100 transition-colors"
+                  >
+                    {p}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {/* Input */}
+            <form
+              onSubmit={(e) => { e.preventDefault(); handleSend() }}
+              className="border-t border-surface-100 p-3"
+            >
+              <div className="flex items-center gap-2 rounded-xl border border-surface-200
+                              bg-surface-50 px-3 py-2 focus-within:border-brand focus-within:ring-2
+                              focus-within:ring-brand-100 transition-all duration-200">
+                <input
+                  ref={inputRef}
+                  className="min-w-0 flex-1 bg-transparent text-sm text-ink outline-none
+                             placeholder:text-ink-faint"
+                  value={question}
+                  onChange={(e) => setQuestion(e.target.value)}
+                  placeholder="VD: Laptop gaming dưới 25 triệu..."
+                  disabled={loading}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' && !e.shiftKey) {
+                      e.preventDefault()
+                      handleSend()
+                    }
+                  }}
+                />
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{  scale: 0.95 }}
+                  type="submit"
+                  disabled={loading || !question.trim()}
+                  className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand
+                             text-white transition-all disabled:opacity-40 disabled:cursor-not-allowed
+                             hover:bg-brand-700 flex-shrink-0"
+                >
+                  <SendHorizontal className="h-3.5 w-3.5" />
+                </motion.button>
+              </div>
+            </form>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* ── Launcher Button ── */}
+      <div className="relative group">
+        {/* Breathing pulse ring */}
+        {!open && (
+          <motion.div
+            animate={{ scale: [1, 1.25, 1.25], opacity: [0.4, 0, 0] }}
+            transition={{ duration: 2.5, repeat: Infinity, ease: 'easeOut' }}
+            className="absolute inset-0 rounded-full bg-brand"
+          />
+        )}
+        <motion.button
+          onClick={() => setOpen((v) => !v)}
+          animate={!open ? { scale: [1, 1.03, 1] } : { scale: 1 }}
+          transition={!open
+            ? { duration: 3, repeat: Infinity, ease: 'easeInOut' }
+            : { duration: 0.2 }
+          }
+          whileHover={{ scale: 1.06 }}
+          whileTap={{ scale: 0.95 }}
+          className="relative z-10 flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-full
+                     bg-brand text-white shadow-brand-md transition-colors hover:bg-brand-700"
+          title="Tư vấn AI tức thì"
+          aria-label="Mở chat AI"
+        >
+          <AnimatePresence mode="wait">
+            {open ? (
+              <motion.span key="x"
+                initial={{ rotate: -90, opacity: 0 }}
+                animate={{ rotate: 0,   opacity: 1 }}
+                exit={{    rotate: 90,  opacity: 0 }}
+                transition={{ duration: 0.2 }}
+              >
+                <X className="h-5 w-5" />
+              </motion.span>
+            ) : (
+              <motion.span key="bot"
+                initial={{ rotate: 90, opacity: 0 }}
+                animate={{ rotate: 0,  opacity: 1 }}
+                exit={{    rotate: -90, opacity: 0 }}
+                transition={{ duration: 0.2 }}
+              >
+                <Bot className="h-5 w-5" />
+              </motion.span>
+            )}
+          </AnimatePresence>
+        </motion.button>
+      </div>
+    </div>
+  )
+}

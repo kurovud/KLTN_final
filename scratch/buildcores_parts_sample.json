@@ -1,0 +1,1318 @@
+{
+  "result": {
+    "data": {
+      "data": [
+        {
+          "buildcores_id": "rsz6noisi",
+          "community_id": "66569a45160becec989a3bd7",
+          "part_category": "PCCase",
+          "name": "HYTE Y70 CS-HYTE-Y70-WW Dual Chamber Mid-Tower ATX Case with PCIe 4.0 Express Riser Cable Included, Snow White",
+          "image": "https://static.buildcores.com/part-images/66569a45160becec989a3bd7_main",
+          "asin": "B0CX57KQRY",
+          "community_price": 0,
+          "community_links": [],
+          "pricing": {
+            "status": "available",
+            "offers": [
+              {
+                "observationId": "af110992-060a-4c1d-ba41-340dba5699aa",
+                "source": "newegg",
+                "channel": "us",
+                "sourceProductId": "N82E16811737014",
+                "sourceOfferId": "N82E16811737014",
+                "observedAt": "2026-11-18T02:27:04.014Z",
+                "itemPrice": 219.99,
+                "shipping": null,
+                "currency": "USD",
+                "availability": "OutOfStock",
+                "rawAvailability": "Out of Stock",
+                "condition": "New",
+                "purchaseUrl": "https://click.linksynergy.com/deeplink?id=ZoXDlCrTuis&mid=44583&murl=https%3A%2F%2Fwww.newegg.com%2Fatx-mid-tower-abs-steel-tempered-glass-computer-case-snow-white-cs-hyte-y70-ww%2Fp%2FN82E16811737014%3Fitem%3DN82E16811737014",
+                "retailerProductName": "HYTE Y70 CS-HYTE-Y70-WW Dual Chamber Mid-Tower ATX Case with PCIe...",
+                "lookupIdentifierType": "unknown",
+                "rawDataJson": "{}",
+                "evidenceRef": "s3://staticbuildcores/pricing-evidence/sha256/82f6ac959698d604e3bbebac5df9f679816057bd4beaf4624fb69ee0f37d17be#locator=candidate%3A50874",
+                "retailerKey": "Newegg"
+              },
+              {
+                "observationId": "02dd38d4-5f7d-4691-8c2b-470d24909d07",
+                "source": "walmart",
+                "channel": "us",
+                "sourceProductId": "5478274601",
+                "sourceOfferId": "63B32D04B7443C4FB94427AFCF583379",
+                "observedAt": "2026-11-18T06:46:00.577Z",
+                "itemPrice": 219.99,
+                "shipping": null,
+                "currency": "USD",
+                "availability": "InStock",
+                "rawAvailability": "Available",
+                "condition": "New",
+                "purchaseUrl": "https://goto.walmart.com/c/2299452/568844/9383?veh=aff&sourceid=imp_000011112222333344&u=https%3A%2F%2Fwww.walmart.com%2Fip%2F5478274601",
+                "retailerProductName": "HYTE Y70 CS-HYTE-Y70-WW Dual Chamber Mid-Tower ATX Case with PCIe 4.0 Express Riser Cable Included, Snow White",
+                "lookupIdentifierType": "unknown",
+                "rawDataJson": "{}",
+                "evidenceRef": "s3://staticbuildcores/pricing-evidence/sha256/9fce980fe57a05f68adc14868ccfdadfda40f18eebf3ec8f2453ac4e1dfc3d71#locator=listing%3A5478274601",
+                "retailerKey": "Walmart"
+              },
+              {
+                "observationId": "39329302-ae92-47ae-b3dd-e92771644963",
+                "source": "amazon",
+                "channel": "us",
+                "sourceProductId": "B0CX57KQRY",
+                "sourceOfferId": "B0CX57KQRY",
+                "observedAt": "2026-11-18T06:58:00.179Z",
+                "itemPrice": 219.99,
+                "shipping": null,
+                "currency": "USD",
+                "availability": "InStock",
+                "rawAvailability": "IN_STOCK_SCARCE",
+                "condition": "New",
+                "purchaseUrl": "https://www.amazon.com/dp/B0CX57KQRY?tag=buildcoresx-20&linkCode=ogi&th=1&psc=1",
+                "retailerProductName": "Hyte Y70 Modern Aesthetic Gaming PC Case - Panoramic Glass | High-Airflow Design | Cable Management | Dual Chamber ATX Mid-Tower Chassis | 10 Fan Capacity | Luxury PCIe 4.0 Riser Cable - Snow White",
+                "lookupIdentifierType": "unknown",
+                "rawDataJson": "{}",
+                "evidenceRef": "s3://staticbuildcores/pricing-evidence/sha256/2925b1821ebba569fd07d33f3d5a5127d94b1705d4855e1179477c35352f7329#locator=frame%3A19%2Fitem%3A5",
+                "retailerKey": "Amazon",
+                "fulfillment": {
+                  "availabilityMessage": "Only 19 left in stock - order soon."
+                }
+              },
+              {
+                "observationId": "00968418-dfb3-43c7-a016-e7eb46dcc63d",
+                "source": "ibuypower",
+                "channel": "us",
+                "sourceProductId": "32581",
+                "sourceOfferId": "32581",
+                "observedAt": "2026-11-18T19:02:02.199Z",
+                "itemPrice": 199.99,
+                "shipping": 0,
+                "currency": "USD",
+                "availability": "OutOfStock",
+                "rawAvailability": "N",
+                "condition": "New",
+                "purchaseUrl": "https://ibuypower.sjv.io/c/2299452/1878485/14818?prodsku=32581&u=https%3A%2F%2Fwww.ibuypower.com%2Fgear-store%2Fpc-cases%2Fhyte-y70-gaming-case-snow-white-%5B%2Bfree-4x-ibuypower-gen-9-deluxe-120mm-case-fans%5D&intsrc=CATF_15205",
+                "retailerProductName": "HYTE Y70 Gaming Case - Snow White [+Free 4x iBUYPOWER Gen 9 Deluxe 120mm Case Fans]",
+                "lookupIdentifierType": "unknown",
+                "rawDataJson": "{}",
+                "evidenceRef": "s3://staticbuildcores/pricing-evidence/sha256/e0fdfdd6ace7ea845dfce531e5d82f261842af547a1e2a7799b33e280d8a4697#locator=candidate%3A204",
+                "retailerKey": "iBUYPOWER"
+              },
+              {
+                "observationId": "a3b72e72-c0c7-48a8-9205-067b18340f5d",
+                "source": "hyte",
+                "channel": "us",
+                "sourceProductId": "CS-HYTE-Y70-WW",
+                "sourceOfferId": "CS-HYTE-Y70-WW",
+                "observedAt": "2026-11-19T02:08:01.763Z",
+                "itemPrice": 199.99,
+                "shipping": 0,
+                "currency": "USD",
+                "availability": "InStock",
+                "rawAvailability": "Y",
+                "condition": "New",
+                "purchaseUrl": "https://hyte.pxf.io/c/2299452/2019957/14816?prodsku=CS-HYTE-Y70-WW&u=https%3A%2F%2Fhyte.com%2Fstore%2Fy70%2FCS-HYTE-Y70-WW&intsrc=CATF_17053",
+                "retailerProductName": "Y70 - Snow White",
+                "lookupIdentifierType": "unknown",
+                "rawDataJson": "{}",
+                "evidenceRef": "s3://staticbuildcores/pricing-evidence/sha256/22adb51575d5ebba47e744f58649af158af66eb575cbf3123257b180e9d2bff8#locator=candidate%3A9",
+                "retailerKey": "HYTE"
+              }
+            ],
+            "lowestPrice": 199.99,
+            "inStock": true
+          },
+          "v2_lowest_prices": {
+            "US": 199.99,
+            "CA": 413.28,
+            "UK": 187.99,
+            "AU": 535.28,
+            "FR": 352.27,
+            "SG": 538.75
+          },
+          "v2_in_stock_status": {
+            "US": true,
+            "CA": true,
+            "UK": true,
+            "BZ": false,
+            "IN": false,
+            "EU": false,
+            "AU": true,
+            "DE": false,
+            "ES": false,
+            "IT": false,
+            "FR": true,
+            "JP": false,
+            "SG": true,
+            "NL": false,
+            "SE": false,
+            "PL": false,
+            "BE": false,
+            "IE": false,
+            "PT": false,
+            "FI": false
+          },
+          "v2_amazon_us": {
+            "price": 219.99,
+            "link": "https://www.amazon.com/dp/B0CX57KQRY?tag=buildcoresx-20&linkCode=ogi&th=1&psc=1",
+            "availability": "IN_STOCK_SCARCE",
+            "structured_availability": {
+              "type": "Now",
+              "message": "IN_STOCK_SCARCE"
+            },
+            "lastUpdated": "2026-11-18T06:58:00.179Z",
+            "shippingCost": null
+          },
+          "v2_newegg_us": {
+            "price": 219.99,
+            "link": "https://click.linksynergy.com/deeplink?id=ZoXDlCrTuis&mid=44583&murl=https%3A%2F%2Fwww.newegg.com%2Fatx-mid-tower-abs-steel-tempered-glass-computer-case-snow-white-cs-hyte-y70-ww%2Fp%2FN82E16811737014%3Fitem%3DN82E16811737014",
+            "availability": "Out of Stock",
+            "structured_availability": {
+              "type": "OutOfStock",
+              "message": "Out of Stock"
+            },
+            "lastUpdated": "2026-11-18T02:27:04.014Z",
+            "shippingCost": null
+          },
+          "v2_walmart_us": {
+            "price": 219.99,
+            "link": "https://goto.walmart.com/c/2299452/568844/9383?veh=aff&sourceid=imp_000011112222333344&u=https%3A%2F%2Fwww.walmart.com%2Fip%2F5478274601",
+            "availability": "Available",
+            "structured_availability": {
+              "type": "Now",
+              "message": "Available"
+            },
+            "lastUpdated": "2026-11-18T06:46:00.577Z",
+            "shippingCost": null
+          },
+          "v2_ibuypower_us": {
+            "price": 199.99,
+            "link": "https://ibuypower.sjv.io/c/2299452/1878485/14818?prodsku=32581&u=https%3A%2F%2Fwww.ibuypower.com%2Fgear-store%2Fpc-cases%2Fhyte-y70-gaming-case-snow-white-%5B%2Bfree-4x-ibuypower-gen-9-deluxe-120mm-case-fans%5D&intsrc=CATF_15205",
+            "availability": "N",
+            "structured_availability": {
+              "type": "OutOfStock",
+              "message": "N"
+            },
+            "lastUpdated": "2026-11-18T19:02:02.199Z",
+            "shippingCost": 0
+          },
+          "v2_hyte_us": {
+            "price": 199.99,
+            "link": "https://hyte.pxf.io/c/2299452/2019957/14816?prodsku=CS-HYTE-Y70-WW&u=https%3A%2F%2Fhyte.com%2Fstore%2Fy70%2FCS-HYTE-Y70-WW&intsrc=CATF_17053",
+            "availability": "Y",
+            "structured_availability": {
+              "type": "Now",
+              "message": "Y"
+            },
+            "lastUpdated": "2026-11-19T02:08:01.763Z",
+            "shippingCost": 0
+          },
+          "interactive_metadata": {
+            "enabled": true,
+            "last_updated": "2026-03-02T03:13:23.533Z",
+            "interactive_model_url": "https://static.buildcores.com/3d-assets/compressed-parts/66569a45160becec989a3bd7_low.glb.br",
+            "model_version": 2,
+            "model_source": "cad",
+            "tri_count": 245043
+          },
+          "isFree3D": false,
+          "v2Fields": {
+            "metadata": {
+              "name": "HYTE Y70 CS-HYTE-Y70-WW Dual Chamber Mid-Tower ATX Case with PCIe 4.0 Express Riser Cable Included, Snow White",
+              "manufacturer": "HYTE",
+              "part_numbers": [
+                "CS-HYTE-Y70-WW"
+              ],
+              "series": "Y70"
+            },
+            "form_factor": "ATX Mid Tower",
+            "side_panel": "Tempered Glass",
+            "max_video_card_length": 422
+          }
+        },
+        {
+          "buildcores_id": "uyxyk9c2k",
+          "community_id": "673e926e515e13731358c2ac",
+          "part_category": "PCCase",
+          "name": "HYTE Y70 ATX Mid Tower Pitch Black with Tempered Glass Side Panel and USB 3.2 Gen 2 Type-C, USB 3.2 Gen 1 Type-A",
+          "image": "https://static.buildcores.com/part-images/673e926e515e13731358c2ac_main",
+          "asin": "B0CX595GDJ",
+          "community_price": 0,
+          "community_links": [],
+          "pricing": {
+            "status": "available",
+            "offers": [
+              {
+                "observationId": "86fe28ae-ee4b-476c-8bc5-8ffa4723c22e",
+                "source": "bhphoto",
+                "channel": "us",
+                "sourceProductId": "HYCS70B",
+                "sourceOfferId": "HYCS70B",
+                "observedAt": "2026-11-17T11:54:00.162Z",
+                "itemPrice": 196.99,
+                "shipping": 0,
+                "currency": "USD",
+                "availability": "Unavailable",
+                "rawAvailability": "Discontinued",
+                "condition": "New",
+                "purchaseUrl": "https://www.bhphotovideo.com/c/product/1816329-REG/hyte_cs_hyte_y70_b_y70_mid_tower_case_black.html/BI/23735/KBID/29199/DFF/d10-v21-t1-x1446236/SID/DFF",
+                "retailerProductName": null,
+                "lookupIdentifierType": "unknown",
+                "rawDataJson": "{}",
+                "evidenceRef": "s3://staticbuildcores/pricing-evidence/sha256/b2f0a12a1923a69cca1ef9cd0c41fd56f4a35f8b9d2609b9c1dab10292fe2672#locator=listing%3AHYCS70B",
+                "retailerKey": "B&H Photo"
+              },
+              {
+                "observationId": "1eb1eb6a-65cd-457c-b06e-167f68365380",
+                "source": "walmart",
+                "channel": "us",
+                "sourceProductId": "5468601202",
+                "sourceOfferId": "6577AE92A13532BEA2D2D1955B5F766E",
+                "observedAt": "2026-11-18T06:46:00.577Z",
+                "itemPrice": 219.99,
+                "shipping": null,
+                "currency": "USD",
+                "availability": "Unavailable",
+                "rawAvailability": "Not available",
+                "condition": "New",
+                "purchaseUrl": "https://goto.walmart.com/c/2299452/568844/9383?veh=aff&sourceid=imp_000011112222333344&u=https%3A%2F%2Fwww.walmart.com%2Fip%2F5468601202",
+                "retailerProductName": "HYTE Y70 CS-HYTE-Y70-B Dual Chamber Mid-Tower ATX Case with PCIe 4.0 Express Riser Cable Included, Black",
+                "lookupIdentifierType": "unknown",
+                "rawDataJson": "{}",
+                "evidenceRef": "s3://staticbuildcores/pricing-evidence/sha256/9fce980fe57a05f68adc14868ccfdadfda40f18eebf3ec8f2453ac4e1dfc3d71#locator=listing%3A5482580808",
+                "retailerKey": "Walmart"
+              },
+              {
+                "observationId": "f1e796fc-ef8f-4094-a0e2-a1b11033204e",
+                "source": "amazon",
+                "channel": "us",
+                "sourceProductId": "B0CX595GDJ",
+                "sourceOfferId": "B0CX595GDJ",
+                "observedAt": "2026-11-18T06:58:00.179Z",
+                "itemPrice": null,
+                "shipping": null,
+                "currency": "USD",
+                "availability": "Unavailable",
+                "rawAvailability": "",
+                "condition": "New",
+                "purchaseUrl": "https://www.amazon.com/dp/B0CX595GDJ?tag=buildcoresx-20&linkCode=ogi&th=1&psc=1",
+                "retailerProductName": "Hyte Y70 Modern Aesthetic Gaming PC Case - Panoramic Glass | High-Airflow Design | Cable Management | Dual Chamber ATX Mid-Tower Chassis | 10 Fan Capacity | Luxury PCIe 4.0 Riser Cable - Pitch Black",
+                "lookupIdentifierType": "unknown",
+                "rawDataJson": "{}",
+                "evidenceRef": "s3://staticbuildcores/pricing-evidence/sha256/2925b1821ebba569fd07d33f3d5a5127d94b1705d4855e1179477c35352f7329#locator=frame%3A21%2Fitem%3A1",
+                "retailerKey": "Amazon"
+              },
+              {
+                "observationId": "75d1a598-2098-4f54-99df-b017d4274ee2",
+                "source": "ibuypower",
+                "channel": "us",
+                "sourceProductId": "32539",
+                "sourceOfferId": "32539",
+                "observedAt": "2026-11-18T19:02:02.199Z",
+                "itemPrice": 189.99,
+                "shipping": 0,
+                "currency": "USD",
+                "availability": "OutOfStock",
+                "rawAvailability": "N",
+                "condition": "New",
+                "purchaseUrl": "https://ibuypower.sjv.io/c/2299452/1878485/14818?prodsku=32539&u=https%3A%2F%2Fwww.ibuypower.com%2Fgear-store%2Fpc-cases%2Fhyte-y70-gaming-case-pitch-black-%5B%2Bfree-4x-ibuypower-gen-9-deluxe-120mm-case-fans%5D&intsrc=CATF_15205",
+                "retailerProductName": "HYTE Y70 Gaming Case - Pitch Black [+Free 4x iBUYPOWER Gen 9 Deluxe 120mm Case Fans]",
+                "lookupIdentifierType": "unknown",
+                "rawDataJson": "{}",
+                "evidenceRef": "s3://staticbuildcores/pricing-evidence/sha256/e0fdfdd6ace7ea845dfce531e5d82f261842af547a1e2a7799b33e280d8a4697#locator=candidate%3A202",
+                "retailerKey": "iBUYPOWER"
+              },
+              {
+                "observationId": "0afad59a-b504-4c53-bce6-f718676eec94",
+                "source": "hyte",
+                "channel": "us",
+                "sourceProductId": "CS-HYTE-Y70-B",
+                "sourceOfferId": "CS-HYTE-Y70-B",
+                "observedAt": "2026-11-19T02:08:01.763Z",
+                "itemPrice": 199.99,
+                "shipping": 0,
+                "currency": "USD",
+                "availability": "InStock",
+                "rawAvailability": "Y",
+                "condition": "New",
+                "purchaseUrl": "https://hyte.pxf.io/c/2299452/2019957/14816?prodsku=CS-HYTE-Y70-B&u=https%3A%2F%2Fhyte.com%2Fstore%2Fy70%2FCS-HYTE-Y70-B&intsrc=CATF_17053",
+                "retailerProductName": "Y70 - Pitch Black",
+                "lookupIdentifierType": "unknown",
+                "rawDataJson": "{}",
+                "evidenceRef": "s3://staticbuildcores/pricing-evidence/sha256/22adb51575d5ebba47e744f58649af158af66eb575cbf3123257b180e9d2bff8#locator=candidate%3A11",
+                "retailerKey": "HYTE"
+              }
+            ],
+            "lowestPrice": 199.99,
+            "inStock": true
+          },
+          "v2_lowest_prices": {
+            "US": 199.99,
+            "UK": 180
+          },
+          "v2_in_stock_status": {
+            "US": true,
+            "CA": false,
+            "UK": true,
+            "BZ": false,
+            "IN": false,
+            "EU": false,
+            "AU": false,
+            "DE": false,
+            "ES": false,
+            "IT": false,
+            "FR": false,
+            "JP": false,
+            "SG": false,
+            "NL": false,
+            "SE": false,
+            "PL": false,
+            "BE": false,
+            "IE": false,
+            "PT": false,
+            "FI": false
+          },
+          "v2_amazon_us": {
+            "price": null,
+            "link": "https://www.amazon.com/dp/B0CX595GDJ?tag=buildcoresx-20&linkCode=ogi&th=1&psc=1",
+            "availability": "Unavailable",
+            "structured_availability": {
+              "type": "Unavailable"
+            },
+            "lastUpdated": "2026-11-18T06:58:00.179Z",
+            "shippingCost": null
+          },
+          "v2_walmart_us": {
+            "price": 219.99,
+            "link": "https://goto.walmart.com/c/2299452/568844/9383?veh=aff&sourceid=imp_000011112222333344&u=https%3A%2F%2Fwww.walmart.com%2Fip%2F5468601202",
+            "availability": "Not available",
+            "structured_availability": {
+              "type": "Unavailable",
+              "message": "Not available"
+            },
+            "lastUpdated": "2026-11-18T06:46:00.577Z",
+            "shippingCost": null
+          },
+          "v2_bhphoto_us": {
+            "price": 196.99,
+            "link": "https://www.bhphotovideo.com/c/product/1816329-REG/hyte_cs_hyte_y70_b_y70_mid_tower_case_black.html/BI/23735/KBID/29199/DFF/d10-v21-t1-x1446236/SID/DFF",
+            "availability": "Discontinued",
+            "structured_availability": {
+              "type": "Unavailable",
+              "message": "Discontinued"
+            },
+            "lastUpdated": "2026-11-17T11:54:00.162Z",
+            "shippingCost": 0
+          },
+          "v2_ibuypower_us": {
+            "price": 189.99,
+            "link": "https://ibuypower.sjv.io/c/2299452/1878485/14818?prodsku=32539&u=https%3A%2F%2Fwww.ibuypower.com%2Fgear-store%2Fpc-cases%2Fhyte-y70-gaming-case-pitch-black-%5B%2Bfree-4x-ibuypower-gen-9-deluxe-120mm-case-fans%5D&intsrc=CATF_15205",
+            "availability": "N",
+            "structured_availability": {
+              "type": "OutOfStock",
+              "message": "N"
+            },
+            "lastUpdated": "2026-11-18T19:02:02.199Z",
+            "shippingCost": 0
+          },
+          "v2_hyte_us": {
+            "price": 199.99,
+            "link": "https://hyte.pxf.io/c/2299452/2019957/14816?prodsku=CS-HYTE-Y70-B&u=https%3A%2F%2Fhyte.com%2Fstore%2Fy70%2FCS-HYTE-Y70-B&intsrc=CATF_17053",
+            "availability": "Y",
+            "structured_availability": {
+              "type": "Now",
+              "message": "Y"
+            },
+            "lastUpdated": "2026-11-19T02:08:01.763Z",
+            "shippingCost": 0
+          },
+          "interactive_metadata": {
+            "enabled": true,
+            "last_updated": "2025-12-18T00:05:26.595Z",
+            "interactive_model_url": "https://static.buildcores.com/3d-assets/compressed-parts/673e926e515e13731358c2ac_low.glb.br",
+            "model_source": "cad",
+            "model_version": 2,
+            "tri_count": 245003
+          },
+          "isFree3D": true,
+          "v2Fields": {
+            "metadata": {
+              "name": "HYTE Y70 ATX Mid Tower Pitch Black with Tempered Glass Side Panel and USB 3.2 Gen 2 Type-C, USB 3.2 Gen 1 Type-A",
+              "manufacturer": "HYTE",
+              "part_numbers": [
+                "CS-HYTE-Y70-B"
+              ],
+              "series": "Y70",
+              "variant": ""
+            },
+            "form_factor": "ATX Mid Tower",
+            "side_panel": "Tempered Glass",
+            "max_video_card_length": 422
+          }
+        },
+        {
+          "buildcores_id": "d7balvove",
+          "community_id": "69ca0bdbf6f55acff188922b",
+          "part_category": "PCCase",
+          "name": "Corsair 3200D RS ARGB Black",
+          "image": "https://static.buildcores.com/part-images/69ca0bdbf6f55acff188922b_1787533315956_amazon-main.avif",
+          "asin": "B0GBXXB5L3",
+          "community_price": 0,
+          "community_links": [],
+          "pricing": {
+            "status": "available",
+            "offers": [
+              {
+                "observationId": "7b162030-c3dc-4508-9602-06fe1590f0b0",
+                "source": "walmart",
+                "channel": "us",
+                "sourceProductId": "20316850420",
+                "sourceOfferId": "D3D4538F3C6235059820C10977FB06F3",
+                "observedAt": "2026-11-18T06:46:00.577Z",
+                "itemPrice": 64.99,
+                "shipping": 0,
+                "currency": "USD",
+                "availability": "InStock",
+                "rawAvailability": "Available",
+                "condition": "New",
+                "purchaseUrl": "https://goto.walmart.com/c/2299452/568844/9383?veh=aff&sourceid=imp_000011112222333344&u=https%3A%2F%2Fwww.walmart.com%2Fip%2F20316850420",
+                "retailerProductName": "The CORSAIR 3200D RS ARGB is a spacious and fully-loaded mid-tower chassis with 3x RS120 ARGB fans and useful DIY features for an easy build with powerful cooling. Black.",
+                "lookupIdentifierType": "unknown",
+                "rawDataJson": "{}",
+                "evidenceRef": "s3://staticbuildcores/pricing-evidence/sha256/b7c8fc36234f882091eebad5ca1be8fc6c0dc9be39a3332335d80188320ceda2#locator=listing%3A20316850420",
+                "retailerKey": "Walmart"
+              },
+              {
+                "observationId": "6efbf2bb-9956-4a3e-8430-354d3c6ef721",
+                "source": "amazon",
+                "channel": "us",
+                "sourceProductId": "B0GBXXB5L3",
+                "sourceOfferId": "B0GBXXB5L3",
+                "observedAt": "2026-11-18T06:58:00.179Z",
+                "itemPrice": 64.99,
+                "shipping": null,
+                "currency": "USD",
+                "availability": "InStock",
+                "rawAvailability": "IN_STOCK",
+                "condition": "New",
+                "purchaseUrl": "https://www.amazon.com/dp/B0GBXXB5L3?tag=buildcoresx-20&linkCode=ogi&th=1&psc=1",
+                "retailerProductName": "CORSAIR 3200D RS ARGB Mid-Tower PC Case \u2013 Black | 3x RS120 ARGB PWM Fans Included, GPU Anti-sag Stabilization Arm, ASUS BTF, MSI Project Zero, Gigabyte Project Stealth",
+                "lookupIdentifierType": "unknown",
+                "rawDataJson": "{}",
+                "evidenceRef": "s3://staticbuildcores/pricing-evidence/sha256/9ecffabf1fea5a7763b24f3169cd2923c72b866527e4c81e1f24b8e5a54232ee#locator=frame%3A10%2Fitem%3A7",
+                "retailerKey": "Amazon",
+                "fulfillment": {
+                  "availabilityMessage": "In Stock"
+                }
+              },
+              {
+                "observationId": "d4982883-245b-47e0-88c1-6fc9f0654821",
+                "source": "newegg",
+                "channel": "us",
+                "sourceProductId": "N82E16811139255",
+                "sourceOfferId": "N82E16811139255",
+                "observedAt": "2026-11-19T02:27:03.646Z",
+                "itemPrice": 64.99,
+                "shipping": 0,
+                "currency": "USD",
+                "availability": "InStock",
+                "rawAvailability": "In Stock",
+                "condition": "New",
+                "purchaseUrl": "https://click.linksynergy.com/deeplink?id=ZoXDlCrTuis&mid=44583&murl=https%3A%2F%2Fwww.newegg.com%2Fp%2FN82E16811139255%3Fitem%3DN82E16811139255",
+                "retailerProductName": "The CORSAIR 3200D RS ARGB is a spacious and fully-loaded mid-tower...",
+                "lookupIdentifierType": "unknown",
+                "rawDataJson": "{}",
+                "evidenceRef": "s3://staticbuildcores/pricing-evidence/sha256/0864032ec003080a24ed10d07bbeb807db0bd745ddf396bbe7277f347436cbfc#locator=candidate%3A42417",
+                "retailerKey": "Newegg"
+              },
+              {
+                "observationId": "1c94a339-31ca-45d4-a03f-212ca78c10ea",
+                "source": "corsair",
+                "channel": "us",
+                "sourceProductId": "CC-9011344-WW",
+                "sourceOfferId": "CC-9011344-WW",
+                "observedAt": "2026-11-19T03:26:09.255Z",
+                "itemPrice": 64.99,
+                "shipping": 0,
+                "currency": "USD",
+                "availability": "InStock",
+                "rawAvailability": "Y",
+                "condition": "New",
+                "purchaseUrl": "https://go.corsair.com/c/2299452/497986/8513?prodsku=CC-9011344-WW&u=https%3A%2F%2Fwww.corsair.com%2Fus%2Fen%2Fp%2Fpc-cases%2FCC-9011344-WW%2F3200d-rs-argb-mid-tower-pc-case-cc-9011344-ww&intsrc=CATF_3903",
+                "retailerProductName": "CORSAIR 3200D RS ARGB Mid-Tower PC Case",
+                "lookupIdentifierType": "unknown",
+                "rawDataJson": "{}",
+                "evidenceRef": "s3://staticbuildcores/pricing-evidence/sha256/94cf8356737156b078acff634cb65e4addae93d233b914c9233a9c5b4188ad9f#locator=candidate%3A205",
+                "retailerKey": "Corsair US"
+              }
+            ],
+            "lowestPrice": 64.99,
+            "inStock": true
+          },
+          "v2_lowest_prices": {
+            "US": 64.99,
+            "CA": 89.99,
+            "UK": 64.99,
+            "AU": 115,
+            "DE": 66.9,
+            "ES": 67.68,
+            "IT": 66.99,
+            "FR": 66.99,
+            "SG": 103.2,
+            "NL": 80.77,
+            "PL": 319,
+            "IE": 77.99,
+            "PT": 67.68,
+            "FI": 66.9
+          },
+          "v2_in_stock_status": {
+            "US": true,
+            "CA": true,
+            "UK": true,
+            "BZ": false,
+            "IN": false,
+            "EU": false,
+            "AU": true,
+            "DE": true,
+            "ES": true,
+            "IT": true,
+            "FR": true,
+            "JP": false,
+            "SG": true,
+            "NL": true,
+            "SE": false,
+            "PL": true,
+            "BE": false,
+            "IE": true,
+            "PT": true,
+            "FI": true
+          },
+          "v2_amazon_us": {
+            "price": 64.99,
+            "link": "https://www.amazon.com/dp/B0GBXXB5L3?tag=buildcoresx-20&linkCode=ogi&th=1&psc=1",
+            "availability": "IN_STOCK",
+            "structured_availability": {
+              "type": "Now",
+              "message": "IN_STOCK"
+            },
+            "lastUpdated": "2026-11-18T06:58:00.179Z",
+            "shippingCost": null
+          },
+          "v2_corsair_us": {
+            "price": 64.99,
+            "link": "https://go.corsair.com/c/2299452/497986/8513?prodsku=CC-9011344-WW&u=https%3A%2F%2Fwww.corsair.com%2Fus%2Fen%2Fp%2Fpc-cases%2FCC-9011344-WW%2F3200d-rs-argb-mid-tower-pc-case-cc-9011344-ww&intsrc=CATF_3903",
+            "availability": "Y",
+            "structured_availability": {
+              "type": "Now",
+              "message": "Y"
+            },
+            "lastUpdated": "2026-11-19T03:26:09.255Z",
+            "shippingCost": 0
+          },
+          "v2_newegg_us": {
+            "price": 64.99,
+            "link": "https://click.linksynergy.com/deeplink?id=ZoXDlCrTuis&mid=44583&murl=https%3A%2F%2Fwww.newegg.com%2Fp%2FN82E16811139255%3Fitem%3DN82E16811139255",
+            "availability": "In Stock",
+            "structured_availability": {
+              "type": "Now",
+              "message": "In Stock"
+            },
+            "lastUpdated": "2026-11-19T02:27:03.646Z",
+            "shippingCost": 0
+          },
+          "v2_walmart_us": {
+            "price": 64.99,
+            "link": "https://goto.walmart.com/c/2299452/568844/9383?veh=aff&sourceid=imp_000011112222333344&u=https%3A%2F%2Fwww.walmart.com%2Fip%2F20316850420",
+            "availability": "Available",
+            "structured_availability": {
+              "type": "Now",
+              "message": "Available"
+            },
+            "lastUpdated": "2026-11-18T06:46:00.577Z",
+            "shippingCost": 0
+          },
+          "interactive_metadata": {
+            "enabled": true,
+            "interactive_model_url": "https://static.buildcores.com/3d-assets/compressed-parts/69ca0bdbf6f55acff188922b_low.glb.br",
+            "last_updated": "2026-08-18T21:09:40.075Z",
+            "model_version": 2,
+            "model_source": "cad",
+            "model_attribution": "Original CAD by manufacturer",
+            "tri_count": 76176,
+            "interactive_model_group_id": "6a84bde279fae60057880b7e",
+            "model_contract_version": 2
+          },
+          "isFree3D": true,
+          "v2Fields": {
+            "metadata": {
+              "name": "Corsair 3200D RS ARGB Black",
+              "manufacturer": "Corsair",
+              "series": "3200D",
+              "releaseYear": 2026,
+              "variant": "ARGB",
+              "part_numbers": []
+            },
+            "form_factor": "ATX Mid Tower",
+            "side_panel": "Tempered Glass",
+            "max_video_card_length": 400
+          }
+        },
+        {
+          "buildcores_id": "lwy8ko1ee",
+          "community_id": "6a87dfd641fd9709fddeeacc",
+          "part_category": "PCCase",
+          "name": "MSI MEG MAESTRO 900R",
+          "image": "https://static.buildcores.com/part-images/6a87dfd641fd9709fddeeacc_1787289559601_main",
+          "community_price": 0,
+          "community_links": [],
+          "pricing": {
+            "status": "available",
+            "offers": [
+              {
+                "observationId": "33739b76-25d4-4e46-bd5f-7c22ad78a954",
+                "source": "msi",
+                "channel": "us",
+                "sourceProductId": "3127",
+                "sourceOfferId": "3127",
+                "observedAt": "2026-11-18T19:45:02.153Z",
+                "itemPrice": 1399.99,
+                "shipping": 0,
+                "currency": "USD",
+                "availability": "InStock",
+                "rawAvailability": "Y",
+                "condition": "New",
+                "purchaseUrl": "https://msi.pxf.io/c/2299452/1986809/23099?prodsku=3127&u=https%3A%2F%2Fus-store.msi.com%2FPC-Components%2FComputer-Chassis%2FMEG-MAESTRO-900R-PSU&intsrc=CATF_16410",
+                "retailerProductName": "MEG MAESTRO 900R Gaming Case + Ai1600T PSU Combo",
+                "lookupIdentifierType": "unknown",
+                "rawDataJson": "{}",
+                "evidenceRef": "s3://staticbuildcores/pricing-evidence/sha256/d84bcd0f0fd4b5c03822c30639baff3f3ee9c80aedb70592ccf6a52ef23f81c6#locator=candidate%3A378",
+                "retailerKey": "MSI US"
+              },
+              {
+                "observationId": "42d1483f-80c0-4137-9402-a910101e8c55",
+                "source": "newegg",
+                "channel": "us",
+                "sourceProductId": "N82E16811320079",
+                "sourceOfferId": "N82E16811320079",
+                "observedAt": "2026-11-19T02:27:03.646Z",
+                "itemPrice": 699.99,
+                "shipping": 0,
+                "currency": "USD",
+                "availability": "InStock",
+                "rawAvailability": "In Stock",
+                "condition": "New",
+                "purchaseUrl": "https://click.linksynergy.com/deeplink?id=ZoXDlCrTuis&mid=44583&murl=https%3A%2F%2Fwww.newegg.com%2Fmsi-atx-full-tower-computer-case-meg-maestro-900r%2Fp%2FN82E16811320079%3Fitem%3DN82E16811320079",
+                "retailerProductName": "MSI MEG MAESTRO 900R - Full Tower E-ATX PC Case, Triple-Sided...",
+                "lookupIdentifierType": "unknown",
+                "rawDataJson": "{}",
+                "evidenceRef": "s3://staticbuildcores/pricing-evidence/sha256/0864032ec003080a24ed10d07bbeb807db0bd745ddf396bbe7277f347436cbfc#locator=candidate%3A16670",
+                "retailerKey": "Newegg"
+              }
+            ],
+            "lowestPrice": 699.99,
+            "inStock": true
+          },
+          "v2_lowest_prices": {
+            "US": 699.99
+          },
+          "v2_in_stock_status": {
+            "US": true,
+            "CA": false,
+            "UK": false,
+            "BZ": false,
+            "IN": false,
+            "EU": false,
+            "AU": false,
+            "DE": false,
+            "ES": false,
+            "IT": false,
+            "FR": false,
+            "JP": false,
+            "SG": false,
+            "NL": false,
+            "SE": false,
+            "PL": false,
+            "BE": false,
+            "IE": false,
+            "PT": false,
+            "FI": false
+          },
+          "v2_newegg_us": {
+            "price": 699.99,
+            "link": "https://click.linksynergy.com/deeplink?id=ZoXDlCrTuis&mid=44583&murl=https%3A%2F%2Fwww.newegg.com%2Fmsi-atx-full-tower-computer-case-meg-maestro-900r%2Fp%2FN82E16811320079%3Fitem%3DN82E16811320079",
+            "availability": "In Stock",
+            "structured_availability": {
+              "type": "Now",
+              "message": "In Stock"
+            },
+            "lastUpdated": "2026-11-19T02:27:03.646Z",
+            "shippingCost": 0
+          },
+          "v2_msi_us": {
+            "price": 1399.99,
+            "link": "https://msi.pxf.io/c/2299452/1986809/23099?prodsku=3127&u=https%3A%2F%2Fus-store.msi.com%2FPC-Components%2FComputer-Chassis%2FMEG-MAESTRO-900R-PSU&intsrc=CATF_16410",
+            "availability": "Y",
+            "structured_availability": {
+              "type": "Now",
+              "message": "Y"
+            },
+            "lastUpdated": "2026-11-18T19:45:02.153Z",
+            "shippingCost": 0
+          },
+          "interactive_metadata": {
+            "enabled": true,
+            "interactive_model_group_id": "6a9cf8968d6ac3d9c5800139",
+            "interactive_model_url": "https://static.buildcores.com/3d-assets/compressed-parts/6a87dfd641fd9709fddeeacc_low.glb.br",
+            "last_updated": "2026-10-10T21:52:12.984Z",
+            "tri_count": 195853,
+            "modularity_graph": {
+              "version": 1,
+              "rootPath": "ROOT",
+              "nodes": [
+                {
+                  "path": "ROOT/MSI_MEG_MAESTRO_900R/LAYOUTS/LAYOUT_0_Normal",
+                  "kind": "layout",
+                  "label": "Normal",
+                  "bbox_orientations": {
+                    "PSU": {
+                      "x": 0.7071067811865476,
+                      "y": -0.7071067811865476,
+                      "z": 4.329780281177467e-17,
+                      "w": 4.329780281177467e-17
+                    }
+                  }
+                },
+                {
+                  "path": "ROOT/MSI_MEG_MAESTRO_900R/LAYOUTS/LAYOUT_1_Left",
+                  "kind": "layout",
+                  "label": "Left",
+                  "bbox_orientations": {
+                    "PSU": {
+                      "x": 0.5000000000000001,
+                      "y": -0.5000000000000001,
+                      "z": 0.5000000000000001,
+                      "w": 0.5000000000000001
+                    },
+                    "MOTHERBOARD": {
+                      "x": 0.7071067811865476,
+                      "y": 0,
+                      "z": 0,
+                      "w": -0.7071067811865475
+                    }
+                  }
+                },
+                {
+                  "path": "ROOT/MSI_MEG_MAESTRO_900R/LAYOUTS/LAYOUT_2_Down",
+                  "kind": "layout",
+                  "label": "Down",
+                  "bbox_orientations": {
+                    "MOTHERBOARD": {
+                      "x": 1,
+                      "y": 0,
+                      "z": 0,
+                      "w": 6.123233995736766e-17
+                    },
+                    "PSU": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0.7071067811865476,
+                      "w": 0.7071067811865476
+                    }
+                  }
+                },
+                {
+                  "path": "ROOT/MSI_MEG_MAESTRO_900R/LAYOUTS/LAYOUT_3_Right",
+                  "kind": "layout",
+                  "label": "Right",
+                  "bbox_orientations": {
+                    "MOTHERBOARD": {
+                      "x": 0.7071067811865476,
+                      "y": 0,
+                      "z": 0,
+                      "w": 0.7071067811865476
+                    },
+                    "PSU": {
+                      "x": 0.5000000000000001,
+                      "y": -0.5000000000000001,
+                      "z": -0.5,
+                      "w": -0.5
+                    }
+                  }
+                },
+                {
+                  "path": "ROOT/MSI_MEG_MAESTRO_900R/LAYOUTS/LAYOUT_0_Normal/SUBLAYOUT_0_GPU_RISER_NORMAL_ENABLED",
+                  "kind": "sublayout",
+                  "label": "Gpu Riser Normal Enabled",
+                  "bbox_orientations": {
+                    "GPU_RISER": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0.7071067811865476,
+                      "w": -0.7071067811865475
+                    }
+                  }
+                },
+                {
+                  "path": "ROOT/MSI_MEG_MAESTRO_900R/LAYOUTS/LAYOUT_1_Left/SUBLAYOUT_0_GPU_RISER_LEFT_ENABLED",
+                  "kind": "sublayout",
+                  "label": "Gpu Riser Left Enabled",
+                  "bbox_orientations": {
+                    "GPU_RISER": {
+                      "x": 0.5,
+                      "y": 0.5000000000000001,
+                      "z": 0.5000000000000001,
+                      "w": -0.5
+                    }
+                  }
+                },
+                {
+                  "path": "ROOT/MSI_MEG_MAESTRO_900R/LAYOUTS/LAYOUT_2_Down/SUBLAYOUT_0_GPU_RISER_DOWN_ENABLED",
+                  "kind": "sublayout",
+                  "label": "Gpu Riser Down Enabled",
+                  "bbox_orientations": {
+                    "GPU_RISER": {
+                      "x": 0.7071067811865476,
+                      "y": 0.7071067811865476,
+                      "z": -4.329780281177467e-17,
+                      "w": 4.329780281177467e-17
+                    }
+                  }
+                },
+                {
+                  "path": "ROOT/MSI_MEG_MAESTRO_900R/LAYOUTS/LAYOUT_3_Right/SUBLAYOUT_0_GPU_RISER_RIGHT_ENABLED",
+                  "kind": "sublayout",
+                  "label": "Gpu Riser Right Enabled",
+                  "bbox_orientations": {
+                    "GPU_RISER": {
+                      "x": -0.5,
+                      "y": -0.5000000000000001,
+                      "z": 0.5000000000000001,
+                      "w": -0.5
+                    }
+                  }
+                },
+                {
+                  "path": "ROOT/MSI_MEG_MAESTRO_900R/LAYOUTS/LAYOUT_0_Normal/SUBLAYOUT_1_GPU_RISER_NORMAL_DISABLED",
+                  "kind": "sublayout",
+                  "label": "Gpu Riser Normal Disabled"
+                },
+                {
+                  "path": "ROOT/MSI_MEG_MAESTRO_900R/LAYOUTS/LAYOUT_1_Left/SUBLAYOUT_1_GPU_RISER_LEFT_DISABLED",
+                  "kind": "sublayout",
+                  "label": "Gpu Riser Left Disabled"
+                },
+                {
+                  "path": "ROOT/MSI_MEG_MAESTRO_900R/LAYOUTS/LAYOUT_2_Down/SUBLAYOUT_1_GPU_RISER_DOWN_DISABLED",
+                  "kind": "sublayout",
+                  "label": "Gpu Riser Down Disabled"
+                },
+                {
+                  "path": "ROOT/MSI_MEG_MAESTRO_900R/LAYOUTS/LAYOUT_3_Right/SUBLAYOUT_1_GPU_RISER_RIGHT_DISABLED",
+                  "kind": "sublayout",
+                  "label": "Gpu Riser Right Disabled"
+                }
+              ]
+            },
+            "model_attribution": "TriDiMen + MSI",
+            "model_contract_version": 3,
+            "model_source": "cad",
+            "model_version": 2,
+            "material_variant_catalog": {
+              "primary": []
+            },
+            "bbox_orientations": {
+              "PSU": {
+                "x": -0.7071067811865475,
+                "y": -0.7071067811865476,
+                "z": 4.329780281177467e-17,
+                "w": -4.329780281177466e-17
+              }
+            },
+            "model_lifecycle_events": [
+              {
+                "id": "b95f19dc-f703-4ad6-b251-2a484aebbd36",
+                "type": "update",
+                "date": "2026-09-25",
+                "summary": "VGPU made default",
+                "modeler_user_id": "68cca4effc89a9f1458c2ebe"
+              }
+            ],
+            "derived_scene_metadata": {
+              "version": 1,
+              "asset_revision": "d346a0fa-b073-42b8-b8f4-9c2dbc613a8a",
+              "models": {
+                "primary": {
+                  "fan_slot_bindings": [
+                    {
+                      "slot_id": "BOTTOM",
+                      "path": "ROOT/MSI MEG MAESTRO 900R/STATIC_CHASSIS/CASE_FAN_BOTTOM",
+                      "modularity_owner_path": null
+                    },
+                    {
+                      "slot_id": "SIDE_01",
+                      "path": "ROOT/MSI MEG MAESTRO 900R/STATIC_CHASSIS/CASE_FAN_SIDE_01",
+                      "modularity_owner_path": null
+                    },
+                    {
+                      "slot_id": "SIDE_02",
+                      "path": "ROOT/MSI MEG MAESTRO 900R/STATIC_CHASSIS/CASE_FAN_SIDE_02",
+                      "modularity_owner_path": null
+                    },
+                    {
+                      "slot_id": "TOP",
+                      "path": "ROOT/MSI MEG MAESTRO 900R/STATIC_CHASSIS/CASE_FAN_TOP",
+                      "modularity_owner_path": null
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "isFree3D": true,
+          "v2Fields": {
+            "form_factor": "ATX Full Tower",
+            "side_panel": "Tempered Glass",
+            "max_video_card_length": 440,
+            "metadata": {
+              "name": "MSI MEG MAESTRO 900R",
+              "manufacturer": "MSI",
+              "series": "MEG MAESTRO 900R",
+              "releaseYear": 2026,
+              "part_numbers": []
+            }
+          }
+        },
+        {
+          "buildcores_id": "o1id0wtd7",
+          "community_id": "688ec56a3ebf909c29b6cf5d",
+          "part_category": "PCCase",
+          "name": "Lian Li O11 Dynamic Mini V2 ATX Mini Tower Black with Tempered Glass Side Panel and USB 3.2 Gen 2 Type-C, USB 3.2 Gen 1 Type-A",
+          "image": "https://static.buildcores.com/part-images/688ec56a3ebf909c29b6cf5d_main",
+          "asin": "B0F8HLTV22",
+          "community_price": 0,
+          "community_links": [],
+          "pricing": {
+            "status": "available",
+            "offers": [
+              {
+                "observationId": "572cb5f6-a875-48aa-8ab7-c40360e3d0e5",
+                "source": "walmart",
+                "channel": "us",
+                "sourceProductId": "17511272462",
+                "sourceOfferId": "790FC0A66B583F8B8155FCA1E0827722",
+                "observedAt": "2026-11-18T06:46:00.577Z",
+                "itemPrice": 89.99,
+                "shipping": 0,
+                "currency": "USD",
+                "availability": "Unavailable",
+                "rawAvailability": "Not available",
+                "condition": "New",
+                "purchaseUrl": "https://goto.walmart.com/c/2299452/568844/9383?veh=aff&sourceid=imp_000011112222333344&u=https%3A%2F%2Fwww.walmart.com%2Fip%2F17511272462",
+                "retailerProductName": "Lian-Li O11 Dynamic Mini V2 Tempered Glass ATX Mid Tower Computer, Black, Case",
+                "lookupIdentifierType": "unknown",
+                "rawDataJson": "{}",
+                "evidenceRef": "s3://staticbuildcores/pricing-evidence/sha256/9ec42fdff76b984a794e73f564ce6d668771da3613f0c003a3504dfc84b9e829#locator=listing%3A17511272462",
+                "retailerKey": "Walmart"
+              },
+              {
+                "observationId": "88dd2da5-d55d-4932-83e0-3a8087068e64",
+                "source": "amazon",
+                "channel": "us",
+                "sourceProductId": "B0F8HLTV22",
+                "sourceOfferId": "B0F8HLTV22",
+                "observedAt": "2026-11-18T06:58:00.179Z",
+                "itemPrice": 89.99,
+                "shipping": null,
+                "currency": "USD",
+                "availability": "InStock",
+                "rawAvailability": "IN_STOCK",
+                "condition": "New",
+                "purchaseUrl": "https://www.amazon.com/dp/B0F8HLTV22?tag=buildcoresx-20&linkCode=ogi&th=1&psc=1",
+                "retailerProductName": "Lian Li O11D Mini V2 Compact ATX Mid-Tower PC Case, Black, No Fans | Panoramic ATX case with pillar-free glass, ventilated airflow, adjustable I/O and clean cable management. Fans not included.",
+                "lookupIdentifierType": "unknown",
+                "rawDataJson": "{}",
+                "evidenceRef": "s3://staticbuildcores/pricing-evidence/sha256/4ad77fedf5a4d6363725f28c0c31f6b1ec5e73f731df937f0fb486f9f82feec7#locator=frame%3A17%2Fitem%3A2",
+                "retailerKey": "Amazon",
+                "fulfillment": {
+                  "availabilityMessage": "In Stock"
+                }
+              },
+              {
+                "observationId": "e9200c14-6822-41e2-9c80-f17e3bb67b2b",
+                "source": "bhphoto",
+                "channel": "us",
+                "sourceProductId": "LIO11DMIV2X",
+                "sourceOfferId": "LIO11DMIV2X",
+                "observedAt": "2026-11-18T11:54:00.168Z",
+                "itemPrice": 89.99,
+                "shipping": 0,
+                "currency": "USD",
+                "availability": "OutOfStock",
+                "rawAvailability": "Out of Stock",
+                "condition": "New",
+                "purchaseUrl": "https://www.bhphotovideo.com/c/product/1933283-REG/lian_li_o11dmiv2x_o11d_mini_v2_compact.html/BI/23735/KBID/29199/DFF/d10-v21-t1-x1952445/SID/DFF",
+                "retailerProductName": null,
+                "lookupIdentifierType": "unknown",
+                "rawDataJson": "{}",
+                "evidenceRef": "s3://staticbuildcores/pricing-evidence/sha256/eb6add93f811105063a00f9462c59ba4863500db4787945eb8d9d78b299ee04b#locator=listing%3ALIO11DMIV2X",
+                "retailerKey": "B&H Photo"
+              }
+            ],
+            "lowestPrice": 89.99,
+            "inStock": true
+          },
+          "v2_lowest_prices": {
+            "US": 89.99,
+            "CA": 114.99,
+            "UK": 69.98,
+            "AU": 179,
+            "DE": 74.9,
+            "ES": 55.89,
+            "FR": 99.99,
+            "SG": 128.63,
+            "NL": 89.9,
+            "IE": 92.99,
+            "PT": 89.9,
+            "FI": 89.9
+          },
+          "v2_in_stock_status": {
+            "US": true,
+            "CA": true,
+            "UK": true,
+            "BZ": false,
+            "IN": false,
+            "EU": false,
+            "AU": true,
+            "DE": true,
+            "ES": true,
+            "IT": false,
+            "FR": true,
+            "JP": false,
+            "SG": true,
+            "NL": true,
+            "SE": false,
+            "PL": false,
+            "BE": false,
+            "IE": true,
+            "PT": true,
+            "FI": true
+          },
+          "v2_amazon_us": {
+            "price": 89.99,
+            "link": "https://www.amazon.com/dp/B0F8HLTV22?tag=buildcoresx-20&linkCode=ogi&th=1&psc=1",
+            "availability": "IN_STOCK",
+            "structured_availability": {
+              "type": "Now",
+              "message": "IN_STOCK"
+            },
+            "lastUpdated": "2026-11-18T06:58:00.179Z",
+            "shippingCost": null
+          },
+          "v2_walmart_us": {
+            "price": 89.99,
+            "link": "https://goto.walmart.com/c/2299452/568844/9383?veh=aff&sourceid=imp_000011112222333344&u=https%3A%2F%2Fwww.walmart.com%2Fip%2F17511272462",
+            "availability": "Not available",
+            "structured_availability": {
+              "type": "Unavailable",
+              "message": "Not available"
+            },
+            "lastUpdated": "2026-11-18T06:46:00.577Z",
+            "shippingCost": 0
+          },
+          "v2_bhphoto_us": {
+            "price": 89.99,
+            "link": "https://www.bhphotovideo.com/c/product/1933283-REG/lian_li_o11dmiv2x_o11d_mini_v2_compact.html/BI/23735/KBID/29199/DFF/d10-v21-t1-x1952445/SID/DFF",
+            "availability": "Out of Stock",
+            "structured_availability": {
+              "type": "OutOfStock",
+              "message": "Out of Stock"
+            },
+            "lastUpdated": "2026-11-18T11:54:00.168Z",
+            "shippingCost": 0
+          },
+          "interactive_metadata": {
+            "interactive_model_url": "https://static.buildcores.com/3d-assets/compressed-parts/688ec5d73ebf909c29b6fd3c_low.glb.br",
+            "model_version": 2,
+            "enabled": true,
+            "last_updated": "2026-08-07T15:12:08.725Z",
+            "model_source": "hand_modeled",
+            "model_attribution": "Vu",
+            "model_notes": "Typical ATX motherboards with an NVMe M.2 between the CPU and first PCIe slot are generally compatible as they will line up with PCIe slot 2. The O11D Mini V2 has only 5 PCIe slots due to a compact design, so motherboards with the PCIe slot directly under the CPU will need to use the included vertical GPU mount for installation, and a 200mm riser cable (sold separately).  All m-ATX and ITX motherboards are compatible, as the standoffs can be moved down by one PCIe slot.",
+            "interactive_model_group_id": "6a26ffdb5d32ffa92b4fcb93",
+            "model_contract_version": 3,
+            "tri_count": 252531,
+            "model_lifecycle_events": [
+              {
+                "id": "6e9c5f50-8ea5-4e60-b6b9-d984780fadaf",
+                "type": "model_launch",
+                "date": "2026-07-13",
+                "summary": "Updated to V3 Spec",
+                "modeler_user_id": "6758ea20c40b882630f6dfd6"
+              },
+              {
+                "id": "f0a0c03d-f657-4326-b89b-8a79d4f2b270",
+                "type": "bug_fix",
+                "date": "2026-08-04",
+                "summary": "glass fix",
+                "modeler_user_id": "68cca4effc89a9f1458c2ebe"
+              },
+              {
+                "id": "cfdbcbb7-c0c5-4f2a-b423-f430ded639dd",
+                "type": "model_launch",
+                "date": "2026-08-07",
+                "summary": "Initial model launch",
+                "modeler_user_id": "6758ea20c40b882630f6dfd6"
+              }
+            ],
+            "modularity_graph": {
+              "version": 1,
+              "rootPath": "ROOT",
+              "nodes": [
+                {
+                  "path": "ROOT/LAYOUTS/LAYOUT_0_RISER_DISABLED",
+                  "kind": "layout",
+                  "label": "Riser Disabled"
+                },
+                {
+                  "path": "ROOT/LAYOUTS/LAYOUT_1_RISER_ENABLED",
+                  "kind": "layout",
+                  "label": "Riser Enabled"
+                },
+                {
+                  "path": "ROOT/MODULES/MODULE_Sceen_Side",
+                  "kind": "module",
+                  "label": "Sceen Side"
+                },
+                {
+                  "path": "ROOT/MODULES/MODULE_Screen_Front",
+                  "kind": "module",
+                  "label": "Screen Front"
+                },
+                {
+                  "path": "ROOT/MODULES/MODULE_Sceen_Side/SUBLAYOUT_0_SCREEN_SIDE_25mm",
+                  "kind": "sublayout",
+                  "label": "Screen Side 25mm"
+                },
+                {
+                  "path": "ROOT/MODULES/MODULE_Screen_Front/SUBLAYOUT_0_SCREEN_FRONT_25mm",
+                  "kind": "sublayout",
+                  "label": "Screen Front 25mm"
+                },
+                {
+                  "path": "ROOT/MODULES/MODULE_Sceen_Side/SUBLAYOUT_1_SCREEN_SIDE_27mm",
+                  "kind": "sublayout",
+                  "label": "Screen Side 27mm"
+                },
+                {
+                  "path": "ROOT/MODULES/MODULE_Screen_Front/SUBLAYOUT_1_SCREEN_FRONT_27mm",
+                  "kind": "sublayout",
+                  "label": "Screen Front 27mm"
+                },
+                {
+                  "path": "ROOT/MODULES/MODULE_Sceen_Side/SUBLAYOUT_2_SCREEN_SIDE_30mm",
+                  "kind": "sublayout",
+                  "label": "Screen Side 30mm"
+                },
+                {
+                  "path": "ROOT/MODULES/MODULE_Screen_Front/SUBLAYOUT_2_SCREEN_FRONT_30mm",
+                  "kind": "sublayout",
+                  "label": "Screen Front 30mm"
+                }
+              ],
+              "defaultSelection": {
+                "modules": {
+                  "ROOT/MODULES/MODULE_Sceen_Side": false,
+                  "ROOT/MODULES/MODULE_Screen_Front": false
+                }
+              }
+            },
+            "mounts": [
+              {
+                "id": "motherboard:MOTHERBOARD",
+                "label": "MOTHERBOARD",
+                "kind": "motherboard",
+                "accepts": [
+                  "Motherboard"
+                ],
+                "node": {
+                  "name": "MOTHERBOARD",
+                  "path": "STATIC_CHASSIS/MOTHERBOARD"
+                }
+              },
+              {
+                "id": "psu:PSU",
+                "label": "PSU",
+                "kind": "psu",
+                "accepts": [
+                  "PSU"
+                ],
+                "node": {
+                  "name": "PSU",
+                  "path": "STATIC_CHASSIS/PSU"
+                }
+              },
+              {
+                "id": "gpu_riser:GPU_RISER",
+                "label": "GPU_RISER",
+                "kind": "gpu_riser",
+                "accepts": [
+                  "GPU"
+                ],
+                "node": {
+                  "name": "GPU_RISER"
+                }
+              }
+            ],
+            "bbox_orientations": {
+              "GPU_RISER": {
+                "x": 0,
+                "y": 0,
+                "z": -0.7071067811865475,
+                "w": 0.7071067811865476
+              },
+              "PSU": {
+                "x": 0.7071067811865476,
+                "y": 0.7071067811865475,
+                "z": -4.329780281177466e-17,
+                "w": 4.329780281177467e-17
+              }
+            }
+          },
+          "isFree3D": true,
+          "v2Fields": {
+            "metadata": {
+              "name": "Lian Li O11 Dynamic Mini V2 ATX Mini Tower Black with Tempered Glass Side Panel and USB 3.2 Gen 2 Type-C, USB 3.2 Gen 1 Type-A",
+              "manufacturer": "Lian Li",
+              "series": "O11 Dynamic Mini V2",
+              "variant": "",
+              "releaseYear": 2025,
+              "part_numbers": []
+            },
+            "form_factor": "ATX Mini Tower",
+            "side_panel": "Tempered Glass",
+            "max_video_card_length": 400
+          }
+        }
+      ],
+      "totalParts": 3817,
+      "filteredParts": 3802,
+      "minPrice": 30.32,
+      "maxPrice": 999.99,
+      "sponsoredPartIds": [
+        "rsz6noisi",
+        "uyxyk9c2k"
+      ],
+      "sponsoredPartAttributions": [
+        {
+          "buildcores_id": "rsz6noisi",
+          "part_category": "PCCase",
+          "campaign_id": "hyte-2h2026"
+        },
+        {
+          "buildcores_id": "uyxyk9c2k",
+          "part_category": "PCCase",
+          "campaign_id": "hyte-2h2026"
+        }
+      ]
+    }
+  }
+}

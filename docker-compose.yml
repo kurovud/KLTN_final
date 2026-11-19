@@ -1,0 +1,52 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: techshop
+      POSTGRES_USER: techshop
+      POSTGRES_PASSWORD: techshop
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  backend:
+    build:
+      context: ./server
+    restart: unless-stopped
+    environment:
+      - POSTGRES_URL=postgresql+asyncpg://techshop:techshop@postgres:5432/techshop
+      - MONGO_URL=mongodb://mongo:27017/techshop
+      - JWT_SECRET=change-me
+      - CORS_ORIGINS=http://localhost:5173,http://localhost:8080,http://localhost:3000
+      - REPO_ROOT=/workspace
+    volumes:
+      - ./database:/workspace/database
+      - ./Data:/workspace/Data:ro
+    ports:
+      - "5000:5000"
+    depends_on:
+      - postgres
+      - mongo
+
+  frontend:
+    build:
+      context: ./client
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
+  mongo_data:

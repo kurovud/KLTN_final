@@ -1,0 +1,6 @@
+.warranty-page { max-width: 800px; margin: 0 auto; padding: 40px 20px; text-align: center; }
+.warranty-form { display: flex; justify-content: center; margin: 20px 0; gap: 10px; }
+.warranty-form input { padding: 10px; width: 300px; border: 1px solid #ccc; border-radius: 4px; }
+.warranty-form button { padding: 10px 20px; background: #0056b3; color: white; border: none; border-radius: 4px; cursor: pointer; }
+.warranty-result { margin-top: 30px; text-align: left; border: 1px solid #eee; padding: 20px; border-radius: 8px; background: #f9f9f9; }
+.status-badge { color: green; font-weight: bold; }

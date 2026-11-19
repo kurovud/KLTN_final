@@ -1,0 +1,140 @@
+from fastapi import APIRouter, Depends, HTTPException
+from pydantic import BaseModel
+
+from app.api.routes.auth import get_current_user
+from app.services.data_store import OrderItem, store
+
+router = APIRouter()
+
+
+from typing import Any, Optional
+
+from pydantic import Field
+
+class OrderItemRequest(BaseModel):
+    productId: int
+    qty: int = Field(gt=0, le=1000)
+
+
+class OrderRequest(BaseModel):
+    phone: str = Field(min_length=8, max_length=15)
+    shippingAddress: str = Field(min_length=1)
+    items: list[OrderItemRequest] = Field(min_length=1)
+    paymentMethod: str = 'cod'
+    note: str = ''
+    notes: Optional[str] = None
+    usePoints: Any = 0
+    couponCode: Optional[str] = None
+
+
+
+def serialize_order(order, products_map: dict | None = None):
+    items_out = []
+    for i in order.items:
+        item_data = {
+            "productId": i.product_id,
+            "qty": i.qty,
+            "productName": i.product_name,
+            "unitPrice": i.unit_price,
+            "subtotal": i.unit_price * i.qty,
+        }
+        items_out.append(item_data)
+
+    return {
+        "id": order.id,
+        "phone": order.phone,
+        "shippingAddress": order.shipping_address,
+        "status": order.status,
+        "totalPrice": order.total_price,
+        "paymentMethod": order.payment_method,
+        "createdAt": order.created_at,
+        "note": getattr(order, 'note', ''),
+        "couponCode": getattr(order, 'coupon_code', ''),
+        "discountAmount": getattr(order, 'discount_amount', 0),
+        "pointsUsed": getattr(order, 'points_used', 0),
+        "pointsEarned": getattr(order, 'points_earned', 0),
+        "items": items_out,
+    }
+
+
+@router.post("")
+async def create_order(payload: OrderRequest, current_user=Depends(get_current_user)):
+    # Kiểm tra mã giảm giá (nếu có) trước khi đụng tới tồn kho
+    coupon = None
+    if payload.couponCode and payload.couponCode.strip():
+        coupon = store.get_coupon(payload.couponCode.strip())
+        if not coupon:
+            raise HTTPException(status_code=400, detail='Mã giảm giá không tồn tại')
+        if not coupon.is_active:
+            raise HTTPException(status_code=400, detail='Mã giảm giá đã hết hạn')
+    # Gộp các dòng trùng sản phẩm để không lách được kiểm tra tồn kho
+    merged: dict[int, int] = {}
+    for item in payload.items:
+        merged[item.productId] = merged.get(item.productId, 0) + item.qty
+
+    # Bước 1: kiểm tra toàn bộ trước khi trừ kho (tránh trừ kho dở dang)
+    for product_id, qty in merged.items():
+        product = store.get_product(product_id)
+        if not product:
+            raise HTTPException(status_code=400, detail=f"Sản phẩm {product_id} không tồn tại")
+        if product.stock < qty:
+            raise HTTPException(status_code=400, detail=f"Sản phẩm '{product.name}' không đủ tồn kho")
+
+    if coupon:
+        subtotal = sum(store.get_product(pid).price * qty for pid, qty in merged.items())
+        if subtotal < coupon.min_order:
+            raise HTTPException(status_code=400, detail=f"Đơn hàng tối thiểu {int(coupon.min_order):,}đ để dùng mã này")
+
+    # Bước 2: trừ kho và tạo dòng đơn hàng
+    items = []
+    for product_id, qty in merged.items():
+        product = store.get_product(product_id)
+        product.stock -= qty
+        items.append(OrderItem(
+            product_id=product_id,
+            qty=qty,
+            product_name=product.name,
+            unit_price=product.price,
+        ))
+
+    final_note = payload.note or payload.notes or ""
+    points_to_use = 0
+    if isinstance(payload.usePoints, bool):
+        points_to_use = getattr(current_user, 'points', 0) if payload.usePoints else 0
+    elif isinstance(payload.usePoints, (int, float)):
+        points_to_use = int(payload.usePoints)
+
+    order = store.create_order(
+        current_user.id, 
+        payload.phone, 
+        payload.shippingAddress, 
+        items, 
+        payment_method=payload.paymentMethod,
+        note=final_note,
+        use_points=max(0, points_to_use),
+        coupon=coupon,
+    )
+    return serialize_order(order)
+
+
+@router.put("/{order_id}/cancel")
+async def cancel_order(order_id: int, current_user=Depends(get_current_user)):
+    order = store.get_order(order_id)
+    if not order:
+        raise HTTPException(status_code=404, detail='Không tìm thấy đơn hàng')
+    if order.user_id != current_user.id:
+        raise HTTPException(status_code=403, detail='Bạn không có quyền hủy đơn này')
+    if order.status not in ('pending', 'processing'):
+        raise HTTPException(status_code=400, detail='Chỉ có thể hủy đơn đang chờ xử lý hoặc đang xử lý')
+    updated = store.update_order_status(order_id, 'cancelled')
+    return serialize_order(updated)
+
+
+@router.get("/my")
+async def list_my_orders(current_user=Depends(get_current_user)):
+    orders = store.list_orders_for_user(current_user.id)
+    return [serialize_order(o) for o in orders]
+
+@router.get("/warranty/search")
+async def search_warranty(q: str):
+    return store.search_warranty(q)

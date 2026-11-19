@@ -1,0 +1,358 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base Reset & Typography ─────────────────────────────────────── */
+:root {
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.6;
+  color: #0F172A;
+  background-color: #F8FAFC;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+}
+
+html.dark,
+:root.dark {
+  color-scheme: dark;
+  background-color: #0B0F19 !important;
+  color: #F8FAFC !important;
+}
+
+html.dark body,
+:root.dark body {
+  background-color: #0B0F19 !important;
+  color: #F8FAFC !important;
+}
+
+html.dark .app-shell,
+:root.dark .app-shell,
+.dark .app-shell {
+  background-color: #0B0F19 !important;
+  color: #F8FAFC !important;
+}
+
+html.dark .card,
+.dark .card,
+html.dark .product-card,
+.dark .product-card,
+html.dark .feature-card,
+.dark .feature-card,
+html.dark .stat-card,
+.dark .stat-card {
+  background-color: #111827 !important;
+  border-color: #1F2937 !important;
+  color: #F8FAFC !important;
+}
+
+html.dark .navbar,
+.dark .navbar,
+html.dark .navbar-scrolled,
+.dark .navbar-scrolled,
+html.dark .navbar-top,
+.dark .navbar-top {
+  background-color: rgba(17, 24, 39, 0.95) !important;
+  border-color: rgba(31, 41, 55, 0.8) !important;
+  color: #F8FAFC !important;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #F8FAFC;
+  color: #0F172A;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+* { box-sizing: border-box; }
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Smooth scrolling */
+html { scroll-behavior: smooth; }
+
+/* ─── Shimmer Skeleton Utility ────────────────────────────────────── */
+.shimmer {
+  background: linear-gradient(
+    100deg,
+    #F1F5F9 40%,
+    #E2E8F0 50%,
+    #F1F5F9 60%
+  );
+  background-size: 400px 100%;
+  animation: shimmer 1.5s linear infinite;
+}
+
+html.dark .shimmer {
+  background: linear-gradient(
+    100deg,
+    #1E293B 40%,
+    #334155 50%,
+    #1E293B 60%
+  );
+  background-size: 400px 100%;
+}
+
+/* ─── Scrollbar ───────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #F8FAFC; }
+html.dark ::-webkit-scrollbar-track { background: #0B0F19; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
+html.dark ::-webkit-scrollbar-thumb { background: #334155; }
+::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+html.dark ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+/* ─── Component Layer ─────────────────────────────────────────────── */
+@layer components {
+
+  /* ── Layout ────── */
+  .app-shell {
+    @apply min-h-screen bg-slate-50 dark:bg-[#0B0F19] text-slate-900 dark:text-slate-100 transition-colors duration-200;
+  }
+
+  .page-container {
+    @apply max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* ── Navigation ────── */
+  .nav-link {
+    @apply relative inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium
+           text-slate-600 dark:text-slate-300 rounded-xl transition-all duration-200
+           hover:text-indigo-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 whitespace-nowrap flex-shrink-0;
+  }
+
+  .nav-icon-btn {
+    @apply relative flex h-10 w-10 items-center justify-center rounded-xl
+           text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80
+           transition-all duration-200 flex-shrink-0 cursor-pointer;
+  }
+
+  .nav-link-active {
+    @apply text-indigo-600 dark:text-indigo-400 font-bold bg-indigo-50/80 dark:bg-indigo-950/40;
+  }
+
+  /* ── Buttons ────── */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 sm:px-5 py-2.5
+           text-sm font-semibold transition-all duration-200 ease-out
+           select-none cursor-pointer outline-none active:scale-[0.98];
+  }
+
+  .btn-primary {
+    @apply bg-indigo-600 text-white shadow-md shadow-indigo-500/20
+           hover:bg-indigo-700 hover:shadow-lg hover:shadow-indigo-500/25
+           dark:bg-indigo-600 dark:hover:bg-indigo-500;
+  }
+
+  .btn-secondary {
+    @apply bg-indigo-50 text-indigo-700 border border-indigo-100
+           hover:bg-indigo-100 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800/80 dark:hover:bg-indigo-900/60;
+  }
+
+  .btn-outline {
+    @apply bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700/80
+           hover:bg-slate-50 dark:hover:bg-slate-800 hover:border-slate-300 dark:hover:border-slate-600
+           shadow-sm;
+  }
+
+  .btn-ghost {
+    @apply text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800;
+  }
+
+  .btn-danger {
+    @apply bg-rose-50 text-rose-700 border border-rose-200
+           hover:bg-rose-100 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-900;
+  }
+
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs rounded-lg;
+  }
+
+  .btn-lg {
+    @apply px-6 py-3.5 text-base rounded-2xl;
+  }
+
+  /* ── Inputs ────── */
+  .input {
+    @apply w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-2.5 sm:py-3
+           text-sm text-slate-900 dark:text-slate-100 outline-none transition duration-200
+           placeholder:text-slate-400 dark:placeholder:text-slate-500
+           focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 dark:focus:ring-indigo-950/50;
+  }
+
+  .input-label {
+    @apply block text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5;
+  }
+
+  /* ── Cards ────── */
+  .card {
+    @apply bg-white dark:bg-slate-900/90 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm
+           transition-colors duration-200;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 ease-out
+           hover:shadow-md dark:hover:shadow-slate-950/50 hover:-translate-y-1 hover:border-indigo-200 dark:hover:border-indigo-800/80;
+  }
+
+  .glass-panel {
+    @apply bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl rounded-2xl border border-slate-200/60 dark:border-slate-800/80
+           shadow-sm;
+  }
+
+  /* ── Product Card ────── */
+  .product-card {
+    @apply bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm
+           overflow-hidden flex flex-col transition-all duration-200 hover:shadow-md hover:border-slate-300 dark:hover:border-slate-700;
+  }
+
+  .product-card-img {
+    @apply relative overflow-hidden bg-slate-50 dark:bg-slate-800/40 flex items-center justify-center;
+    height: 200px;
+  }
+
+  /* ── Badges ────── */
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5
+           text-xs font-semibold;
+  }
+
+  .badge-brand {
+    @apply bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-800/60;
+  }
+
+  .badge-success {
+    @apply bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-100 dark:border-emerald-800/60;
+  }
+
+  .badge-warning {
+    @apply bg-amber-50 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300 border border-amber-100 dark:border-amber-800/60;
+  }
+
+  .badge-danger {
+    @apply bg-rose-50 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 border border-rose-100 dark:border-rose-800/60;
+  }
+
+  .badge-neutral {
+    @apply bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700;
+  }
+
+  /* ── Icon Badges ────── */
+  .icon-badge {
+    @apply inline-flex h-11 w-11 items-center justify-center rounded-2xl
+           bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 border border-indigo-100 dark:border-indigo-800/50 flex-shrink-0;
+  }
+
+  .icon-badge-sm {
+    @apply h-8 w-8 rounded-xl;
+  }
+
+  .icon-badge-lg {
+    @apply h-14 w-14 rounded-3xl;
+  }
+
+  /* ── Section Label ────── */
+  .section-eyebrow {
+    @apply text-xs font-bold uppercase tracking-[0.2em] text-indigo-600 dark:text-indigo-400;
+  }
+
+  .section-title {
+    @apply text-2xl sm:text-3xl font-black text-slate-900 dark:text-white leading-tight tracking-tight;
+  }
+
+  /* ── Dividers & Separators ────── */
+  .divider {
+    @apply border-t border-slate-200 dark:border-slate-800;
+  }
+
+  /* ── Stat Card ────── */
+  .stat-card {
+    @apply bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-5;
+  }
+
+  /* ── Feature Card ────── */
+  .feature-card {
+    @apply bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-6
+           transition-all duration-300 ease-out
+           hover:shadow-md hover:-translate-y-1 hover:border-indigo-200 dark:hover:border-indigo-800;
+  }
+
+  /* ── Category Pill ────── */
+  .category-pill {
+    @apply flex items-center justify-between rounded-xl border border-slate-200/90 dark:border-slate-800
+           bg-white dark:bg-slate-900 px-4 py-3 text-sm font-semibold text-slate-800 dark:text-slate-200 shadow-sm
+           transition-all duration-200 ease-out
+           hover:border-indigo-200 dark:hover:border-indigo-700 hover:bg-indigo-50/50 dark:hover:bg-indigo-950/40 hover:text-indigo-600 dark:hover:text-indigo-300;
+  }
+
+  /* ── Alert Banners ────── */
+  .alert-warning {
+    @apply flex items-start gap-3 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/80
+           px-4 py-3 text-xs sm:text-sm text-amber-800 dark:text-amber-300;
+  }
+
+  .alert-danger {
+    @apply flex items-start gap-3 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/80
+           px-4 py-3 text-xs sm:text-sm text-rose-800 dark:text-rose-300;
+  }
+
+  .alert-success {
+    @apply flex items-start gap-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/80
+           px-4 py-3 text-xs sm:text-sm text-emerald-800 dark:text-emerald-300;
+  }
+
+  /* ── Table ────── */
+  .data-table {
+    @apply w-full text-sm;
+  }
+
+  .data-table th {
+    @apply text-left px-4 py-3 text-xs font-semibold uppercase tracking-wide
+           text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800;
+  }
+
+  .data-table td {
+    @apply px-4 py-3.5 border-b border-slate-100 dark:border-slate-800/70 text-slate-700 dark:text-slate-300;
+  }
+
+  .data-table tr:hover td {
+    @apply bg-slate-50 dark:bg-slate-800/50;
+  }
+
+  /* ── Skeleton ────── */
+  .skeleton {
+    @apply shimmer rounded-xl;
+  }
+
+  /* ── Navbar ────── */
+  .navbar {
+    @apply fixed top-0 inset-x-0 z-50 transition-all duration-200;
+  }
+
+  .navbar-scrolled {
+    @apply bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 shadow-sm;
+  }
+
+  .navbar-top {
+    @apply bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/60 dark:border-slate-800/80;
+  }
+
+  /* ── Page Hero ────── */
+  .hero-tag {
+    @apply inline-flex items-center gap-2 rounded-full border border-indigo-200 dark:border-indigo-800/80
+           bg-indigo-50 dark:bg-indigo-950/60 px-3.5 py-1.5 text-xs font-bold text-indigo-700 dark:text-indigo-300
+           tracking-wide;
+  }
+
+  /* ── Form label xs ────── */
+  .label-xs {
+    @apply block text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400;
+  }
+}
