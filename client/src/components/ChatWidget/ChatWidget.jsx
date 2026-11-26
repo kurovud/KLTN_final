@@ -133,20 +133,21 @@ export default function ChatWidget() {
   }
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
+    <div className="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-3 sm:bottom-7 sm:right-7">
 
       {/* ── Chat Window ── */}
       <AnimatePresence>
         {open && (
           <motion.div
             key="chat-window"
+            id="chat-widget-window"
             variants={chatWindowVariants}
             initial="hidden"
             animate="show"
             exit="exit"
-            className="w-[min(92vw,380px)] overflow-hidden rounded-2xl bg-white dark:bg-slate-900
+            className="h-[min(520px,calc(100dvh-8rem))] w-[min(calc(100vw-2rem),380px)] overflow-hidden rounded-2xl bg-white dark:bg-slate-900
                        border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col"
-            style={{ height: '520px', transformOrigin: 'bottom right' }}
+            style={{ transformOrigin: 'bottom right' }}
           >
             {/* Header */}
             <div className="flex items-center justify-between px-4 py-3.5 border-b border-slate-100 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 backdrop-blur-sm">
@@ -262,6 +263,7 @@ export default function ChatWidget() {
           />
         )}
         <motion.button
+          type="button"
           onClick={() => setOpen((v) => !v)}
           animate={!open ? { scale: [1, 1.03, 1] } : { scale: 1 }}
           transition={!open
@@ -270,10 +272,12 @@ export default function ChatWidget() {
           }
           whileHover={{ scale: 1.06 }}
           whileTap={{ scale: 0.95 }}
-          className="relative z-10 flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-full
+          className="relative z-10 flex h-14 w-14 items-center justify-center rounded-full sm:h-[72px] sm:w-[72px]
                      bg-brand text-white shadow-brand-md transition-colors hover:bg-brand-700"
-          title="Tư vấn AI tức thì"
-          aria-label="Mở chat AI"
+          title={open ? 'Đóng chat AI' : 'Tư vấn AI'}
+          aria-label={open ? 'Đóng chat AI' : 'Mở chat AI'}
+          aria-expanded={open}
+          aria-controls={open ? 'chat-widget-window' : undefined}
         >
           <AnimatePresence mode="wait">
             {open ? (
@@ -283,7 +287,7 @@ export default function ChatWidget() {
                 exit={{    rotate: 90,  opacity: 0 }}
                 transition={{ duration: 0.2 }}
               >
-                <X className="h-5 w-5" />
+                <X aria-hidden="true" className="h-6 w-6 sm:h-8 sm:w-8" />
               </motion.span>
             ) : (
               <motion.span key="bot"
@@ -292,7 +296,7 @@ export default function ChatWidget() {
                 exit={{    rotate: -90, opacity: 0 }}
                 transition={{ duration: 0.2 }}
               >
-                <Bot className="h-5 w-5" />
+                <Bot aria-hidden="true" className="h-6 w-6 sm:h-8 sm:w-8" />
               </motion.span>
             )}
           </AnimatePresence>

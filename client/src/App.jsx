@@ -1,4 +1,4 @@
-import React, { useState, useEffect, Suspense, lazy } from 'react'
+import React, { useState, useEffect, useLayoutEffect, Suspense, lazy } from 'react'
 import { useLocation, Routes, Route, Navigate } from 'react-router-dom'
 import Header from './components/Header/Header.jsx'
 import Footer from './components/Footer/Footer.jsx'
@@ -78,6 +78,17 @@ function NotFound() {
 
 function AppRoutes() {
   const location = useLocation()
+
+  useLayoutEffect(() => {
+    const previous = window.history.scrollRestoration
+    window.history.scrollRestoration = 'manual'
+    return () => { window.history.scrollRestoration = previous }
+  }, [])
+
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+  }, [location.pathname])
+
   return (
     <Routes location={location} key={location.pathname}>
       <Route path="/" element={<AnimatedPage><Home /></AnimatedPage>} />

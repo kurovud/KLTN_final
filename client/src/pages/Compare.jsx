@@ -195,7 +195,7 @@ export default function Compare() {
             className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-2 text-xs font-bold transition-colors cursor-pointer shadow-xs ${
               onlyDiff
                 ? 'bg-amber-500 text-slate-950'
-                : 'bg-[#0066a1] hover:bg-[#005485] text-white'
+                : 'bg-brand hover:bg-brand-700 text-white'
             }`}
           >
             {onlyDiff ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
@@ -294,7 +294,7 @@ export default function Compare() {
                           className={`inline-flex items-center justify-center gap-1.5 rounded px-5 py-2.5 text-xs font-bold text-white shadow-xs transition-all cursor-pointer disabled:opacity-40 ${
                             isAdding
                               ? 'bg-emerald-600'
-                              : 'bg-[#e30613] hover:bg-[#c20510]'
+                              : 'bg-brand hover:bg-brand-700'
                           }`}
                         >
                           <ShoppingCart className="h-3.5 w-3.5" />

@@ -3,7 +3,7 @@ import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { ShoppingCart, Eye, CheckCircle2, Package, Heart, Star, ShieldCheck } from 'lucide-react'
 import { formatPrice } from '../../utils/formatPrice.js'
-import { cardHoverProps, cardImageHoverProps, fadeSlideUp } from '../../utils/motion.js'
+import { fadeSlideUp } from '../../utils/motion.js'
 import { useCart } from '../../context/CartContext.jsx'
 import { useWishlist } from '../../context/WishlistContext.jsx'
 import { useToast } from '../../context/ToastContext.jsx'
@@ -106,35 +106,26 @@ export default function ProductCard({ p }) {
   return (
     <motion.div
       variants={fadeSlideUp}
-      {...cardHoverProps}
       className="product-card group relative"
-      style={{ willChange: 'transform, box-shadow' }}
     >
       {/* ── Top Image Container (Clean Light/Dark Contrast - Image 2 & 6 Reference) ── */}
       <Link
         to={`/products/${p.id}`}
         className="product-card-img relative overflow-hidden bg-slate-50/90 dark:bg-[#182234] border-b border-slate-100 dark:border-slate-800/80 transition-colors duration-200"
       >
-        <motion.img
+        <img
           src={imageUrl}
           alt={p.name || meta.label}
-          {...cardImageHoverProps}
           onError={(e) => {
             if (e.currentTarget.src !== meta.img) e.currentTarget.src = meta.img
           }}
-          className="h-full w-full object-contain p-5 transition-transform duration-300 group-hover:scale-105"
-          style={{ willChange: 'transform' }}
+          className="h-full w-full object-contain p-5 motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105"
           loading="lazy"
           draggable={false}
         />
 
-        {/* Top-left discount & warranty tags */}
+        {/* Top-left brand tag */}
         <div className="absolute top-2.5 left-2.5 flex flex-col gap-1 z-10">
-          {discountPct > 0 && (
-            <span className="inline-flex items-center rounded-md bg-rose-600 px-2 py-0.5 font-mono text-[11px] font-extrabold text-white shadow-sm">
-              -{discountPct}%
-            </span>
-          )}
           {p.brand && (
             <span className="inline-flex items-center rounded-md bg-white/95 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-700 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-200 shadow-xs">
               {p.brand}
@@ -172,8 +163,8 @@ export default function ProductCard({ p }) {
             }}
             className={`flex h-8 w-8 items-center justify-center rounded-lg border shadow-xs transition-all duration-200 ${
               isCompared
-                ? 'bg-indigo-600 border-indigo-600 text-white'
-                : 'bg-white/95 dark:bg-slate-900/90 border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400'
+                ? 'bg-brand border-brand text-white'
+                : 'bg-white/95 dark:bg-slate-900/90 border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-brand-700 dark:hover:text-brand-300'
             }`}
             title="Đối chiếu so sánh cấu hình"
             aria-label={`So sánh ${p.name}`}
@@ -226,22 +217,26 @@ export default function ProductCard({ p }) {
         </Link>
 
         {/* Technical specs strip */}
-        {specHighlights.length > 0 && (
-          <div className="text-[11px] font-mono text-slate-600 dark:text-slate-300 truncate bg-slate-50 dark:bg-slate-800/80 px-2.5 py-1 rounded-lg border border-slate-200/70 dark:border-slate-700/70">
-            {specHighlights.slice(0, 3).join(' • ')}
-          </div>
-        )}
-
-        {/* Price & Strikethrough Original Price (Image 2 Layout) */}
-        <div className="pt-1 flex items-baseline justify-between gap-2">
-          <div>
-            <div className="text-lg font-mono font-black text-slate-900 dark:text-white tracking-tight">
-              {formatPrice(p.price)}
+        <div className="min-h-7">
+          {specHighlights.length > 0 && (
+            <div className="truncate rounded-lg border border-slate-200/70 bg-slate-50 px-2.5 py-1 font-mono text-[11px] leading-4 text-slate-600 dark:border-slate-700/70 dark:bg-slate-800/80 dark:text-slate-300">
+              {specHighlights.slice(0, 3).join(' • ')}
             </div>
+          )}
+        </div>
+
+        <div className="grid min-w-0 gap-0.5 pt-1 [container-type:inline-size] [overflow-wrap:anywhere]">
+          <div className="font-mono text-[clamp(0.75rem,8.33cqw,1.125rem)] font-black leading-tight tracking-tight text-slate-900 dark:text-white">
+            {formatPrice(p.price).replace(' ', '\u00a0')}
+          </div>
+          <div className="flex min-h-5 min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-xs text-slate-500 dark:text-slate-400">
             {originalPrice > Number(p.price || 0) && (
-              <div className="text-xs font-mono text-slate-400 dark:text-slate-500 line-through">
-                {formatPrice(originalPrice)}
-              </div>
+              <del className="min-w-0">{formatPrice(originalPrice).replace(' ', '\u00a0')}</del>
+            )}
+            {discountPct > 0 && (
+              <span className="shrink-0 rounded-md bg-rose-600 px-2 py-0.5 text-xs font-extrabold text-white">
+                -{discountPct}%
+              </span>
             )}
           </div>
 
@@ -275,7 +270,7 @@ export default function ProductCard({ p }) {
             className={`flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-extrabold uppercase tracking-wide transition-all cursor-pointer disabled:opacity-40 ${
               added
                 ? 'bg-emerald-600 text-white'
-                : 'bg-indigo-600 hover:bg-indigo-700 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-950 shadow-xs'
+                : 'bg-brand hover:bg-brand-700 text-white shadow-xs'
             }`}
           >
             <ShoppingCart className="h-3.5 w-3.5" />

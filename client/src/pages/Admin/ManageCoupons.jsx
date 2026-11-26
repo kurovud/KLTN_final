@@ -12,6 +12,7 @@ import {
   updateSpinPrize,
 } from '../../services/coupon.service'
 import { formatPrice as formatCurrency } from '../../utils/formatPrice'
+import { AdminLayout } from './Dashboard.jsx'
 
 const DEFAULT_PRIZE_FORM = {
   type: 'coupon',
@@ -311,7 +312,7 @@ function ManageCoupons() {
     }
   }
 
-  return (
+  const couponContent = (
     <div className="space-y-6">
       {/* Header & Spin Limit Configuration Card */}
       <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 p-6 shadow-sm">
@@ -1065,6 +1066,8 @@ function ManageCoupons() {
       )}
     </div>
   )
+
+  return <AdminLayout>{couponContent}</AdminLayout>
 }
 
 export default ManageCoupons

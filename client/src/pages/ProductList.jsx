@@ -36,7 +36,7 @@ const ACCESSORY_COMPONENT_SET = new Set([
   'software',
 ])
 
-const PAGE_SIZE = 12
+const PAGE_SIZES = [12, 24, 36, 48]
 
 const MAIN_CATEGORIES = [
   { value: '', label: 'Tất cả sản phẩm', icon: LayoutGrid },
@@ -101,6 +101,7 @@ export default function ProductList() {
   const [sort, setSort] = useState('')
   const [loading, setLoading] = useState(true)
   const [page, setPage] = useState(1)
+  const [pageSize, setPageSize] = useState(PAGE_SIZES[0])
   const [priceMin, setPriceMin] = useState(0)
   const [priceMax, setPriceMax] = useState(0)
   const [brand, setBrand] = useState('')
@@ -221,8 +222,24 @@ export default function ProductList() {
     return copy
   }, [allItems, type, subType, sort, priceMin, priceMax, brand, selectedTheme, inStockOnly])
 
-  const totalPages = Math.max(1, Math.ceil(items.length / PAGE_SIZE))
-  const paginated = items.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
+  const totalPages = Math.max(1, Math.ceil(items.length / pageSize))
+  const currentPage = Math.min(page, totalPages)
+  const firstVisiblePage = Math.max(1, Math.min(currentPage - 1, totalPages - 3))
+  const visiblePages = Array.from({ length: Math.min(4, totalPages) }, (_, index) => firstVisiblePage + index)
+  const pageButtons = [
+    ...(firstVisiblePage > 1 ? [1] : []),
+    ...(firstVisiblePage > 2 ? ['earlier'] : []),
+    ...visiblePages,
+    ...(visiblePages.at(-1) < totalPages - 1 ? ['later'] : []),
+    ...(visiblePages.at(-1) < totalPages ? [totalPages] : []),
+  ]
+  const firstItem = (currentPage - 1) * pageSize
+  const paginated = items.slice(firstItem, firstItem + pageSize)
+
+  function changePage(nextPage) {
+    setPage(nextPage)
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }
 
   const clearFilters = () => {
     setQ('')
@@ -252,7 +269,7 @@ export default function ProductList() {
   }, [type, subType])
 
   return (
-    <div className="page-container py-8">
+    <div className="catalog-page page-container py-8">
       {/* ── Breadcrumb & Category Title Header (Image 2 ŽŽUK Standard) ── */}
       <div className="mb-6 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-4">
         <div>
@@ -276,7 +293,7 @@ export default function ProductList() {
         {/* Mobile Filter Toggle Button */}
         <button
           onClick={() => setMobileFilterOpen(true)}
-          className="lg:hidden flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 self-start"
+          className="lg:hidden flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 self-start"
         >
           <Filter className="h-4 w-4 text-indigo-500" />
           <span>Bộ lọc ({hasActiveFilter ? 'Đang lọc' : 'Tùy chỉnh'})</span>
@@ -292,7 +309,7 @@ export default function ProductList() {
 
             {/* Header in mobile modal */}
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
-              <span className="text-xs font-black uppercase tracking-wider text-slate-900 dark:text-white flex items-center gap-2">
+              <span className="text-base font-black uppercase tracking-wider text-slate-900 dark:text-white flex items-center gap-2">
                 <Filter className="h-4 w-4 text-indigo-600 dark:text-cyan-400" />
                 Bộ lọc sản phẩm
               </span>
@@ -300,7 +317,7 @@ export default function ProductList() {
                 <button
                   type="button"
                   onClick={clearFilters}
-                  className="text-[11px] text-rose-500 hover:underline font-bold"
+                  className="text-xs text-rose-500 hover:underline font-bold"
                 >
                   Xóa lọc
                 </button>
@@ -318,7 +335,7 @@ export default function ProductList() {
 
             {/* Filter Section 1: Main Category Quick Switch */}
             <div className="space-y-2">
-              <span className="text-xs font-bold text-slate-700 dark:text-slate-300 block uppercase tracking-wider text-[11px]">
+              <span className="text-sm font-bold text-slate-700 dark:text-slate-300 block uppercase tracking-wider">
                 Ngành hàng chính
               </span>
               <div className="space-y-1">
@@ -329,8 +346,8 @@ export default function ProductList() {
                       setType(cat.value)
                       setSubType('')
                     }}
-                    className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${type === cat.value
-                        ? 'bg-indigo-600 text-white shadow-xs'
+                    className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer ${type === cat.value
+                        ? 'bg-brand-100 text-ink dark:bg-brand-800 dark:text-white shadow-xs'
                         : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60'
                       }`}
                   >
@@ -347,7 +364,7 @@ export default function ProductList() {
             {/* Filter Section 1B: Sub-category Filter for PC Build Components ('linhkien') */}
             {type === 'linhkien' && (
               <div className="space-y-2 pt-4 border-t border-slate-100 dark:border-slate-800">
-                <span className="text-xs font-bold text-indigo-600 dark:text-cyan-400 block uppercase tracking-wider text-[11px]">
+                <span className="text-sm font-bold text-indigo-600 dark:text-cyan-400 block uppercase tracking-wider">
                   Nhóm Linh kiện Build PC
                 </span>
                 <div className="space-y-1">
@@ -358,9 +375,9 @@ export default function ProductList() {
                         key={comp.value || 'all-pc-comp'}
                         type="button"
                         onClick={() => setSubType(comp.value)}
-                        className={`w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                        className={`w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-sm font-semibold transition-all cursor-pointer ${
                           active
-                            ? 'bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-cyan-300 font-bold'
+                            ? 'bg-brand-100 text-ink dark:bg-brand-800 dark:text-white font-bold'
                             : 'text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50'
                         }`}
                       >
@@ -376,7 +393,7 @@ export default function ProductList() {
             {/* Filter Section 1C: Sub-category Filter for Gear & Accessories ('accessory') */}
             {type === 'accessory' && (
               <div className="space-y-2 pt-4 border-t border-slate-100 dark:border-slate-800">
-                <span className="text-xs font-bold text-indigo-600 dark:text-cyan-400 block uppercase tracking-wider text-[11px]">
+                <span className="text-sm font-bold text-indigo-600 dark:text-cyan-400 block uppercase tracking-wider">
                   Loại Gear & Phụ kiện
                 </span>
                 <div className="space-y-1">
@@ -387,9 +404,9 @@ export default function ProductList() {
                         key={acc.value || 'all-acc'}
                         type="button"
                         onClick={() => setSubType(acc.value)}
-                        className={`w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                        className={`w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-sm font-semibold transition-all cursor-pointer ${
                           active
-                            ? 'bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-cyan-300 font-bold'
+                            ? 'bg-brand-100 text-ink dark:bg-brand-800 dark:text-white font-bold'
                             : 'text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50'
                         }`}
                       >
@@ -405,7 +422,7 @@ export default function ProductList() {
             {/* Filter Section 2: Brand with Item Counts (ŽŽUK Image 2) */}
             {brandList.length > 0 && (
               <div className="space-y-2.5 pt-4 border-t border-slate-100 dark:border-slate-800">
-                <span className="text-xs font-bold text-slate-700 dark:text-slate-300 block uppercase tracking-wider text-[11px]">
+                <span className="text-sm font-bold text-slate-700 dark:text-slate-300 block uppercase tracking-wider">
                   Thương hiệu (Brand)
                 </span>
                 <div className="space-y-1.5 max-h-56 overflow-y-auto pr-1 no-scrollbar">
@@ -414,8 +431,8 @@ export default function ProductList() {
                     return (
                       <label
                         key={b}
-                        className={`flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs cursor-pointer select-none transition-colors ${isSelected
-                            ? 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-bold'
+                        className={`flex items-center justify-between px-2.5 py-1.5 rounded-lg text-sm cursor-pointer select-none transition-colors ${isSelected
+                            ? 'bg-brand-100 text-ink dark:bg-brand-800 dark:text-white font-bold'
                             : 'text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/40'
                           }`}
                         onClick={() => setBrand(isSelected ? '' : b)}
@@ -429,7 +446,7 @@ export default function ProductList() {
                           />
                           <span>{b}</span>
                         </div>
-                        <span className="text-[11px] text-slate-400 font-mono">
+                        <span className="text-xs text-slate-400 font-mono">
                           {brandCounts[b] || 0}
                         </span>
                       </label>
@@ -441,7 +458,7 @@ export default function ProductList() {
 
             {/* Filter Section 3: Use Case / Theme with Item Counts (ŽŽUK Image 2) */}
             <div className="space-y-2.5 pt-4 border-t border-slate-100 dark:border-slate-800">
-              <span className="text-xs font-bold text-slate-700 dark:text-slate-300 block uppercase tracking-wider text-[11px]">
+              <span className="text-sm font-bold text-slate-700 dark:text-slate-300 block uppercase tracking-wider">
                 Nhu cầu sử dụng (Theme)
               </span>
               <div className="space-y-1.5">
@@ -451,8 +468,8 @@ export default function ProductList() {
                   return (
                     <label
                       key={tf.key}
-                      className={`flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs cursor-pointer select-none transition-colors ${isSelected
-                          ? 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-bold'
+                      className={`flex items-center justify-between px-2.5 py-1.5 rounded-lg text-sm cursor-pointer select-none transition-colors ${isSelected
+                          ? 'bg-brand-100 text-ink dark:bg-brand-800 dark:text-white font-bold'
                           : 'text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/40'
                         }`}
                       onClick={() => setSelectedTheme(isSelected ? '' : tf.key)}
@@ -466,7 +483,7 @@ export default function ProductList() {
                         />
                         <span className="truncate">{tf.label}</span>
                       </div>
-                      <span className="text-[11px] text-slate-400 font-mono">
+                      <span className="text-xs text-slate-400 font-mono">
                         {count}
                       </span>
                     </label>
@@ -477,7 +494,7 @@ export default function ProductList() {
 
             {/* Filter Section 4: Price Range Presets */}
             <div className="space-y-2.5 pt-4 border-t border-slate-100 dark:border-slate-800">
-              <span className="text-xs font-bold text-slate-700 dark:text-slate-300 block uppercase tracking-wider text-[11px]">
+              <span className="text-sm font-bold text-slate-700 dark:text-slate-300 block uppercase tracking-wider">
                 Khoảng giá (VNĐ)
               </span>
               <div className="space-y-1.5">
@@ -491,8 +508,8 @@ export default function ProductList() {
                         setPriceMin(preset.min)
                         setPriceMax(preset.max)
                       }}
-                      className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition-colors flex items-center justify-between ${isCur
-                          ? 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-bold'
+                      className={`w-full text-left px-2.5 py-1.5 rounded-lg text-sm transition-colors flex items-center justify-between ${isCur
+                          ? 'bg-brand-100 text-ink dark:bg-brand-800 dark:text-white font-bold'
                           : 'text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/40'
                         }`}
                     >
@@ -506,7 +523,7 @@ export default function ProductList() {
 
             {/* Filter Section 5: In Stock Switch */}
             <div className="pt-4 border-t border-slate-100 dark:border-slate-800">
-              <label className="flex items-center justify-between cursor-pointer text-xs select-none">
+              <label className="flex items-center justify-between cursor-pointer text-sm select-none">
                 <span className="font-semibold text-slate-700 dark:text-slate-300">Chỉ hiện hàng có sẵn</span>
                 <input
                   type="checkbox"
@@ -521,7 +538,7 @@ export default function ProductList() {
               <button
                 type="button"
                 onClick={() => setMobileFilterOpen(false)}
-                className="w-full btn btn-primary btn-sm text-xs font-bold mt-4"
+                className="w-full btn btn-primary btn-sm text-sm font-bold mt-4"
               >
                 Áp dụng bộ lọc
               </button>
@@ -544,7 +561,7 @@ export default function ProductList() {
                     onClick={() => setSubType(sub.value)}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                       active
-                        ? 'bg-indigo-600 text-white shadow-xs'
+                        ? 'bg-brand-100 text-ink dark:bg-brand-800 dark:text-white shadow-xs'
                         : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
                     }`}
                   >
@@ -646,7 +663,7 @@ export default function ProductList() {
 
           {/* Product Items Display */}
           {loading ? (
-            <SkeletonGrid count={PAGE_SIZE} cols="sm:grid-cols-2 lg:grid-cols-3" />
+            <SkeletonGrid count={PAGE_SIZES[0]} cols="sm:grid-cols-2 lg:grid-cols-3" />
           ) : items.length === 0 ? (
             <div className="text-center py-20 card p-8 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-3xl">
               <PackageSearch className="h-12 w-12 text-slate-300 dark:text-slate-600 mx-auto mb-3" />
@@ -678,8 +695,8 @@ export default function ProductList() {
                         className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4"
                       >
                         <div className="flex items-center gap-4">
-                          <Link to={`/products/${p.id}`} className="h-20 w-20 shrink-0 p-2 bg-slate-50 dark:bg-slate-800 rounded-xl flex items-center justify-center">
-                            <img src={imageUrl} alt={p.name} className="max-h-full max-w-full object-contain" />
+                          <Link to={`/products/${p.id}`} className="h-20 w-20 shrink-0 overflow-hidden p-2 bg-slate-50 dark:bg-slate-800 rounded-xl flex items-center justify-center">
+                            <img src={imageUrl} alt={p.name} className="max-h-full max-w-full object-contain motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105" />
                           </Link>
                           <div>
                             <span className="text-[10px] font-bold text-indigo-600 dark:text-cyan-400 uppercase tracking-wider block">{p.brand || 'LAPTOPAI'}</span>
@@ -720,27 +737,60 @@ export default function ProductList() {
               )}
 
               {/* Pagination */}
-              {totalPages > 1 && (
-                <div className="flex items-center justify-center gap-2 pt-6">
-                  <button
-                    disabled={page <= 1}
-                    onClick={() => setPage(p => p - 1)}
-                    className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 disabled:opacity-30 hover:bg-slate-100"
-                  >
-                    <ChevronLeft className="h-4 w-4" />
-                  </button>
-                  <span className="text-xs font-bold text-slate-700 dark:text-slate-300">
-                    Trang {page} / {totalPages}
-                  </span>
-                  <button
-                    disabled={page >= totalPages}
-                    onClick={() => setPage(p => p + 1)}
-                    className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 disabled:opacity-30 hover:bg-slate-100"
-                  >
-                    <ChevronRight className="h-4 w-4" />
-                  </button>
+              <nav aria-label="Phân trang sản phẩm" className="flex flex-wrap items-center justify-between gap-x-5 gap-y-3 rounded-2xl border border-slate-200 bg-white p-3 text-sm dark:border-slate-700 dark:bg-slate-900">
+                <p className="text-slate-600 dark:text-slate-300" aria-live="polite">
+                  Hiển thị {firstItem + 1}–{firstItem + paginated.length} / {items.length} sản phẩm
+                </p>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                  <label className="flex items-center gap-2 font-semibold">
+                    Sản phẩm / trang
+                    <select
+                      className="min-h-10 rounded-lg border border-slate-200 bg-slate-50 px-2 dark:border-slate-600 dark:bg-slate-800"
+                      value={pageSize}
+                      onChange={event => {
+                        setPageSize(Number(event.target.value))
+                        changePage(1)
+                      }}
+                    >
+                      {PAGE_SIZES.map(size => <option key={size} value={size}>{size}</option>)}
+                    </select>
+                  </label>
+                  <div className="flex flex-wrap items-center gap-1">
+                    <button
+                      type="button"
+                      aria-label="Trang trước"
+                      disabled={currentPage <= 1}
+                      onClick={() => changePage(currentPage - 1)}
+                      className="grid h-10 w-10 place-items-center rounded-lg border border-slate-200 hover:bg-slate-100 disabled:opacity-30 dark:border-slate-600 dark:hover:bg-slate-800"
+                    >
+                      <ChevronLeft className="h-4 w-4" />
+                    </button>
+                    {pageButtons.map(number => typeof number === 'number' ? (
+                      <button
+                        key={number}
+                        type="button"
+                        aria-label={`Trang ${number}`}
+                        aria-current={number === currentPage ? 'page' : undefined}
+                        onClick={() => changePage(number)}
+                        className={`min-h-10 min-w-9 rounded-lg border px-2 font-semibold ${number === currentPage
+                          ? 'border-brand bg-brand text-white'
+                          : 'border-slate-200 hover:bg-slate-100 dark:border-slate-600 dark:hover:bg-slate-800'}`}
+                      >
+                        {number}
+                      </button>
+                    ) : <span key={number} aria-hidden="true" className="px-1">…</span>)}
+                    <button
+                      type="button"
+                      aria-label="Trang sau"
+                      disabled={currentPage >= totalPages}
+                      onClick={() => changePage(currentPage + 1)}
+                      className="grid h-10 w-10 place-items-center rounded-lg border border-slate-200 hover:bg-slate-100 disabled:opacity-30 dark:border-slate-600 dark:hover:bg-slate-800"
+                    >
+                      <ChevronRight className="h-4 w-4" />
+                    </button>
+                  </div>
                 </div>
-              )}
+              </nav>
             </>
           )}
         </main>

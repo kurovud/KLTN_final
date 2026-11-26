@@ -50,7 +50,7 @@ export default function Footer() {
   }
 
   return (
-    <footer className="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 mt-20 transition-colors duration-200">
+    <footer className="bg-ink border-t border-slate-700 text-slate-200 mt-20 transition-colors duration-200">
       {/* ── Main grid ── */}
       <div className="page-container py-14 grid gap-10 lg:grid-cols-[1.6fr_1fr_1fr_1.2fr]">
 
@@ -63,16 +63,16 @@ export default function Footer() {
               className="h-12 w-12 rounded-xl object-cover border border-cyan-500/40 shadow-md"
             />
             <div className="leading-tight">
-              <span className="block text-base font-black text-slate-900 dark:text-white tracking-tight">
-                AI <span className="text-indigo-600 dark:text-cyan-400">BUILD</span> • LAPTOPAI
+              <span className="block text-base font-black text-white tracking-tight">
+                AI <span className="text-brand-300">BUILD</span> • LAPTOPAI
               </span>
-              <span className="block text-[10px] font-bold text-slate-400 dark:text-slate-500 tracking-[0.14em] uppercase">
+              <span className="block text-[10px] font-bold text-slate-400 tracking-[0.14em] uppercase">
                 Smart PC Store & AI Advisor
               </span>
             </div>
           </Link>
 
-          <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-xs">
+          <p className="text-sm text-slate-300 leading-relaxed max-w-xs">
             Hệ thống phân phối laptop chính hãng, linh kiện PC và phụ kiện công nghệ cao cấp. Hỗ trợ khách hàng tận tâm, giao hàng siêu tốc toàn quốc.
           </p>
 
@@ -94,13 +94,13 @@ export default function Footer() {
         {/* Link columns */}
         {Object.entries(footerLinks).map(([title, links]) => (
           <div key={title}>
-            <h4 className="text-sm font-bold text-slate-900 dark:text-white mb-4">{title}</h4>
+            <h4 className="text-sm font-bold text-white mb-4">{title}</h4>
             <ul className="space-y-2.5">
               {links.map(({ label, to }) => (
                 <li key={label}>
                   <Link
                     to={to}
-                    className="text-sm text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors duration-200 flex items-center gap-1 group"
+                    className="text-sm text-slate-300 hover:text-brand-300 transition-colors duration-200 flex items-center gap-1 group"
                   >
                     <ArrowRight className="h-3 w-3 opacity-0 -ml-4 group-hover:opacity-100 group-hover:ml-0 transition-all duration-200" />
                     {label}
@@ -113,11 +113,11 @@ export default function Footer() {
 
         {/* Contact column */}
         <div>
-          <h4 className="text-sm font-bold text-slate-900 dark:text-white mb-4">Tổng đài Hỗ trợ</h4>
+          <h4 className="text-sm font-bold text-white mb-4">Tổng đài Hỗ trợ</h4>
           <ul className="space-y-3">
             {contacts.map(({ icon: Icon, text }) => (
-              <li key={text} className="flex items-center gap-2.5 text-sm text-slate-600 dark:text-slate-300">
-                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex-shrink-0">
+              <li key={text} className="flex items-center gap-2.5 text-sm text-slate-300">
+                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-slate-800 text-brand-300 flex-shrink-0">
                   <Icon className="h-4 w-4" />
                 </div>
                 <span>{text}</span>
@@ -128,8 +128,8 @@ export default function Footer() {
         
         {/* Newsletter */}
         <div>
-          <h4 className="text-sm font-bold text-slate-900 dark:text-white mb-4">Đăng ký nhận khuyến mãi</h4>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mb-3 leading-relaxed">
+          <h4 className="text-sm font-bold text-white mb-4">Đăng ký nhận khuyến mãi</h4>
+          <p className="text-xs text-slate-300 mb-3 leading-relaxed">
             Nhận mã giảm giá độc quyền và thông tin sản phẩm mới nhất hàng tuần.
           </p>
           <form onSubmit={handleSubscribe} className="flex gap-2">
@@ -147,16 +147,16 @@ export default function Footer() {
       </div>
 
       {/* ── Bottom bar ── */}
-      <div className="border-t border-slate-100 dark:border-slate-800/80">
+      <div className="border-t border-slate-700">
         <div className="page-container py-5 flex flex-wrap items-center justify-between gap-3">
-          <p className="text-xs text-slate-500 dark:text-slate-500">
+          <p className="text-xs text-slate-400">
             © {new Date().getFullYear()} LAPTOPAI — Hệ thống bán lẻ Laptop & PC Gaming chính hãng.
           </p>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-500 dark:text-slate-400">
-            <Link to="/policy/doi-tra" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors font-medium">Đổi trả 30 ngày</Link>
-            <Link to="/policy/bao-hanh" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors font-medium">Chính sách bảo hành</Link>
-            <Link to="/policy/chinh-sach-bao-mat" className="hover:text-slate-900 dark:hover:text-white transition-colors">Bảo mật</Link>
-            <Link to="/policy/dieu-khoan" className="hover:text-slate-900 dark:hover:text-white transition-colors">Điều khoản</Link>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-300">
+            <Link to="/policy/doi-tra" className="hover:text-brand-300 transition-colors font-medium">Đổi trả 30 ngày</Link>
+            <Link to="/policy/bao-hanh" className="hover:text-brand-300 transition-colors font-medium">Chính sách bảo hành</Link>
+            <Link to="/policy/chinh-sach-bao-mat" className="hover:text-white transition-colors">Bảo mật</Link>
+            <Link to="/policy/dieu-khoan" className="hover:text-white transition-colors">Điều khoản</Link>
           </div>
         </div>
       </div>

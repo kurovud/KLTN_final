@@ -4,7 +4,7 @@
 
 /* ─── Base Reset & Semantic Design Tokens ───────────────────────── */
 :root {
-  --color-primary: #4F46E5;
+  --color-primary: #2563EB;
   --color-secondary: #0284C7;
   --color-accent: #059669;
   --color-warning: #D97706;
@@ -13,7 +13,7 @@
   --color-bg-surface: #FFFFFF;
   --color-bg-elevated: #F1F5F9;
   --color-border-subtle: rgba(15, 23, 42, 0.08);
-  --color-border-focus: rgba(79, 70, 229, 0.5);
+  --color-border-focus: rgba(37, 99, 235, 0.5);
   --color-text-main: #0F172A;
   --color-text-muted: #64748B;
 
@@ -30,7 +30,7 @@
 
 html.dark,
 :root.dark {
-  --color-primary: #6366F1;
+  --color-primary: #2563EB;
   --color-secondary: #06B6D4;
   --color-accent: #10B981;
   --color-warning: #F59E0B;
@@ -39,7 +39,7 @@ html.dark,
   --color-bg-surface: #111827;
   --color-bg-elevated: #1E293B;
   --color-border-subtle: rgba(255, 255, 255, 0.08);
-  --color-border-focus: rgba(99, 102, 241, 0.5);
+  --color-border-focus: rgba(96, 165, 250, 0.5);
   --color-text-main: #F8FAFC;
   --color-text-muted: #94A3B8;
 
@@ -76,17 +76,6 @@ html.dark .stat-card,
 .dark .stat-card {
   background-color: #111827 !important;
   border-color: #1F2937 !important;
-  color: #F8FAFC !important;
-}
-
-html.dark .navbar,
-.dark .navbar,
-html.dark .navbar-scrolled,
-.dark .navbar-scrolled,
-html.dark .navbar-top,
-.dark .navbar-top {
-  background-color: rgba(17, 24, 39, 0.96) !important;
-  border-color: rgba(31, 41, 55, 0.9) !important;
   color: #F8FAFC !important;
 }
 
@@ -159,7 +148,7 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: clip;
   background-color: #F8FAFC;
   color: #0F172A;
   transition: background-color 0.25s ease, color 0.25s ease;
@@ -246,9 +235,8 @@ html.dark ::-webkit-scrollbar-thumb:hover { background: #475569; }
   }
 
   .btn-primary {
-    @apply bg-indigo-600 text-white shadow-md shadow-indigo-500/20
-           hover:bg-indigo-700 hover:shadow-lg hover:shadow-indigo-500/25
-           dark:bg-indigo-600 dark:hover:bg-indigo-500;
+    @apply bg-brand text-white shadow-md shadow-brand/20
+           hover:bg-brand-700 hover:shadow-lg hover:shadow-brand/25;
   }
 
   .btn-secondary {
@@ -433,15 +421,11 @@ html.dark ::-webkit-scrollbar-thumb:hover { background: #475569; }
 
   /* ── Navbar ────── */
   .navbar {
-    @apply fixed top-0 inset-x-0 z-50 transition-all duration-200;
+    @apply fixed top-0 inset-x-0 z-50 border-b border-slate-700 bg-ink transition-shadow duration-200;
   }
 
   .navbar-scrolled {
-    @apply bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 shadow-sm;
-  }
-
-  .navbar-top {
-    @apply bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/60 dark:border-slate-800/80;
+    @apply shadow-md;
   }
 
   /* ── Page Hero ────── */
@@ -456,68 +440,97 @@ html.dark ::-webkit-scrollbar-thumb:hover { background: #475569; }
     @apply block text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400;
   }
 }
-
-/* ─── 3D Dual-Track Tech Marquee Showcase ────────────────────────── */
-.tech-marquee-container {
-  width: 100%;
-  overflow: hidden;
-  perspective: 1200px;
-  perspective-origin: 50% 50%;
-  mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+.catalog-page :is(.product-card, .catalog-list-card) {
+  border-color: #b9cbe2;
+  box-shadow: 0 3px 10px #0f172a14;
 }
 
-/* ─── Tech Showcase Marquee & Cyber Gallery (Sunrain Reference) ─────── */
-.tech-marquee-container {
-  position: relative;
-  width: 100%;
+.catalog-page .product-card-img {
+  background-color: #eaf1fa;
+  border-bottom-color: #cfdaea;
 }
 
-.tech-marquee-row {
-  overflow: hidden;
-  width: 100%;
-  display: flex;
-  user-select: none;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+.dark .catalog-page .product-card {
+  border-color: #475569 !important;
 }
 
-.tech-marquee-track {
-  display: flex;
-  align-items: stretch;
-  gap: 16px;
-  width: max-content;
-  will-change: transform;
+.dark .catalog-page .catalog-list-card {
+  border-color: #475569;
 }
 
-.tech-marquee-row[data-dir="left"] .tech-marquee-track {
-  animation: techMarqueeScrollLeft 48s linear infinite;
+.dark .catalog-page .product-card-img {
+  background-color: #27374e;
+  border-bottom-color: #475569;
 }
 
-.tech-marquee-row[data-dir="right"] .tech-marquee-track {
-  animation: techMarqueeScrollRight 52s linear infinite;
+.navbar .nav-icon-btn {
+  color: #e2e8f0;
 }
 
-.tech-marquee-container:hover .tech-marquee-track,
-.tech-marquee-container.is-paused .tech-marquee-track {
-  animation-play-state: paused;
+.navbar .nav-icon-btn:hover {
+  background-color: #334155;
+  color: #fff;
 }
 
-@keyframes techMarqueeScrollLeft {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-33.333333%); }
-}
-
-@keyframes techMarqueeScrollRight {
-  0% { transform: translateX(-33.333333%); }
-  100% { transform: translateX(0); }
-}
-
-@media (max-width: 768px) {
-  .tech-marquee-row[data-dir="left"] .tech-marquee-track {
-    animation-duration: 32s;
+@media (min-width: 1152px) {
+  .navbar .nav-icon-btn.navbar-search-active {
+    color: #2563eb;
   }
-  .tech-marquee-row[data-dir="right"] .tech-marquee-track {
-    animation-duration: 36s;
+
+  .navbar .nav-icon-btn.navbar-search-active:hover {
+    background-color: #dbeafe;
+    color: #1e3a8a;
   }
+
+  .dark .navbar .nav-icon-btn.navbar-search-active {
+    color: #93c5fd;
+  }
+
+  .dark .navbar .nav-icon-btn.navbar-search-active:hover {
+    background-color: #1e3a8a;
+    color: #fff;
+  }
+}
+
+.theme-ripple *,
+.theme-ripple *::before,
+.theme-ripple *::after {
+  transition: none !important;
+}
+
+.theme-ripple::view-transition {
+  pointer-events: none;
+}
+
+.theme-ripple::view-transition-old(root),
+.theme-ripple::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+.theme-ripple .theme-toggle-icon {
+  view-transition-name: theme-toggle-icon;
+}
+
+.theme-ripple::view-transition-group(theme-toggle-icon) {
+  z-index: 1;
+  animation-duration: 500ms;
+}
+
+.theme-ripple::view-transition-old(theme-toggle-icon) {
+  animation: theme-icon-out 220ms ease-in both;
+}
+
+.theme-ripple::view-transition-new(theme-toggle-icon) {
+  animation: theme-icon-in 340ms 140ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes theme-icon-out {
+  from { opacity: 1; transform: rotate(0) scale(1); }
+  to { opacity: 0; transform: rotate(-55deg) scale(0.55); }
+}
+
+@keyframes theme-icon-in {
+  from { opacity: 0; transform: rotate(55deg) scale(0.55); }
+  to { opacity: 1; transform: rotate(0) scale(1); }
 }

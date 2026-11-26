@@ -82,20 +82,6 @@ export const heroTextReveal = {
   },
 }
 
-// ─── Product Card Hover ─────────────────────────────────────────────────────
-export const cardHoverProps = {
-  whileHover: {
-    y: -6,
-    boxShadow: '0 20px 60px rgba(148, 163, 184, 0.35), 0 8px 24px rgba(15, 23, 42, 0.08)',
-    transition: { duration: 0.3, ease: EASE_PREMIUM },
-  },
-  whileTap: { scale: 0.99 },
-}
-
-export const cardImageHoverProps = {
-  whileHover: { scale: 1.04, transition: { duration: 0.5, ease: EASE_PREMIUM } },
-}
-
 // ─── Button Hover ───────────────────────────────────────────────────────────
 export const btnHoverProps = {
   whileHover: { scale: 1.02, transition: { duration: 0.2, ease: EASE_PREMIUM } },

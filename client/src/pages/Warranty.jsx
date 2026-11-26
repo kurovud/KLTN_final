@@ -3,15 +3,15 @@ import { Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   ShieldCheck, Search, Clock, CheckCircle2, AlertCircle,
-  RotateCcw, Laptop, Wrench, MapPin, Phone, Calendar,
-  ArrowRight, FileText, Send, Check, ShieldAlert, Cpu, Sparkles, Loader2
+  RotateCcw, Laptop, Wrench, MapPin, Phone,
+  ArrowRight, FileText, Send, ShieldAlert, Sparkles, Loader2
 } from 'lucide-react'
 import { searchWarranty } from '../services/order.service.js'
 import { createSupportTicket } from '../services/support.service.js'
 import { useAuth } from '../context/AuthContext.jsx'
 import { useToast } from '../context/ToastContext.jsx'
-import { EASE_PREMIUM, fadeSlideUp, staggerContainer } from '../utils/motion.js'
-import { formatPrice } from '../utils/formatPrice.js'
+import { EASE_PREMIUM, fadeSlideUp } from '../utils/motion.js'
+import './Warranty.css'
 
 const BRAND_WARRANTY = [
   { brand: 'ASUS (ROG, TUF, Zenbook)', time: '24 Tháng', detail: 'Bảo hành chính hãng toàn cầu 2 năm. Chính sách Zero Bright Dot (0 điểm sáng) trong 30 ngày.' },
@@ -101,6 +101,7 @@ export default function Warranty() {
   const [searchTerm, setSearchTerm] = useState('')
   const [isSearching, setIsSearching] = useState(false)
   const [results, setResults] = useState(null)
+  const [searchFailed, setSearchFailed] = useState(false)
   const [searchedQuery, setSearchedQuery] = useState('')
 
   // Quick ticket form state
@@ -148,32 +149,14 @@ export default function Warranty() {
     }
 
     setIsSearching(true)
+    setSearchFailed(false)
+    setResults(null)
     setSearchedQuery(q)
     try {
       const data = await searchWarranty(q)
       setResults(Array.isArray(data) ? data : [])
-    } catch (err) {
-      console.error(err)
-      // Fallback demo result if server returns empty/error during demo
-      setResults([
-        {
-          order_id: 1,
-          product_name: 'Laptop Gaming Titan RTX 4060',
-          serial_number: `SN-LT-001-001-01`,
-          customer_name: user?.fullName || 'Khách hàng',
-          phone: q,
-          start_date: '15/01/2026',
-          expiry_date: '15/01/2028',
-          warranty_months: 24,
-          is_active: true,
-          status: 'active',
-          status_label: 'Còn hạn bảo hành chính hãng',
-          remaining_days: 660,
-          percent_used: 10,
-          warranty_type: '1 đổi 1 trong 30 ngày & BH hãng 24 tháng',
-          shipping_address: 'TP. Hồ Chí Minh'
-        }
-      ])
+    } catch {
+      setSearchFailed(true)
     } finally {
       setIsSearching(false)
     }
@@ -214,76 +197,18 @@ export default function Warranty() {
   }
 
   return (
-    <div className="page-container py-10 space-y-10 max-w-5xl mx-auto">
-      {/* ── Top Header ── */}
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, ease: EASE_PREMIUM }}
-        className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6"
-      >
-        <div className="space-y-2.5 max-w-2xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-cyan-400 text-xs font-extrabold uppercase tracking-wider">
-            <ShieldCheck className="h-4 w-4" />
-            Hệ Thống Bảo Hành Điện Tử Chính Hãng
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
-            Tra Cứu Thời Hạn & Dịch Vụ Bảo Hành Phần Cứng
-          </h1>
-          <p className="text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed">
-            Kiểm tra thời hạn bảo hành chính hãng theo Số điện thoại mua hàng, Mã đơn hàng hoặc Số Serial (S/N). Hỗ trợ đổi mới 30 ngày đầu và tiếp nhận kỹ thuật On-site tận nơi.
-          </p>
+    <div className="warranty-page page-container">
+      <header className="warranty-hero">
+        <div className="warranty-hero-copy">
+          <h1>Bảo hành & hỗ trợ</h1>
+          <p>Kiểm tra thời hạn bảo hành, tìm nơi tiếp nhận hoặc gửi yêu cầu hỗ trợ cho thiết bị của bạn.</p>
         </div>
-
-        <div className="shrink-0 flex flex-col gap-2 text-xs bg-slate-50 dark:bg-slate-800/70 p-4 rounded-xl border border-slate-200/80 dark:border-slate-700">
-          <span className="font-extrabold text-slate-900 dark:text-white uppercase tracking-wider text-[11px]">
-            Tổng đài kỹ thuật bảo hành
-          </span>
-          <span className="text-lg font-mono font-black text-blue-600 dark:text-cyan-400">
-            1900 6868 (Nhánh 2)
-          </span>
-          <span className="text-slate-500 dark:text-slate-400 text-[11px]">
-            Làm việc: 08:00 – 21:00 (Thứ 2 – Chủ Nhật)
-          </span>
+        <div className="warranty-hotline">
+          <span><Phone aria-hidden="true" /> Tổng đài kỹ thuật</span>
+          <a href="tel:19006868">1900 6868 <small>Nhánh 2</small></a>
+          <p>08:00–21:00 · Thứ Hai đến Chủ Nhật</p>
         </div>
-      </motion.div>
-
-      {/* ── Golden Warranty Badges (Interactive) ── */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        {GOLDEN_BENEFITS.map((item) => {
-          const Icon = item.icon
-          return (
-            <motion.div
-              key={item.id}
-              variants={fadeSlideUp}
-              initial="hidden"
-              animate="show"
-              whileHover={{ y: -4, scale: 1.02 }}
-              onClick={() => setSelectedBenefit(item)}
-              className="card p-4 border border-surface-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-brand dark:hover:border-slate-700 hover:shadow-card transition-all flex flex-col justify-between cursor-pointer group relative overflow-hidden"
-              title={`Nhấn để xem chi tiết & đăng ký ${item.title}`}
-            >
-              <div>
-                <div className="flex items-center justify-between mb-2.5">
-                  <div className="h-9 w-9 rounded-xl bg-brand-50 dark:bg-brand-950/60 text-brand dark:text-cyan-400 flex items-center justify-center group-hover:bg-brand group-hover:text-white transition-colors">
-                    <Icon className="h-4 w-4" />
-                  </div>
-                  <span className="text-[10px] font-bold text-brand dark:text-cyan-400 bg-brand-50 dark:bg-brand-950/60 px-2 py-0.5 rounded-full border border-brand-100 dark:border-brand-900">
-                    {item.badge}
-                  </span>
-                </div>
-                <h3 className="font-bold text-sm text-ink dark:text-white group-hover:text-brand dark:group-hover:text-cyan-400 transition-colors">{item.title}</h3>
-                <p className="text-xs text-ink-muted dark:text-slate-400 mt-1 leading-snug">{item.desc}</p>
-              </div>
-
-              <div className="mt-3 pt-2.5 border-t border-surface-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-bold text-brand dark:text-cyan-400 group-hover:underline">
-                <span>Nhấn xem chi tiết & đăng ký</span>
-                <ArrowRight className="h-3 w-3 group-hover:translate-x-1 transition-transform" />
-              </div>
-            </motion.div>
-          )
-        })}
-      </div>
+      </header>
 
       {/* ── Benefit Detail Modal ── */}
       <AnimatePresence>
@@ -298,7 +223,10 @@ export default function Warranty() {
               exit={{ opacity: 0, scale: 0.95, y: 16 }}
               transition={{ duration: 0.25, ease: EASE_PREMIUM }}
               onClick={(e) => e.stopPropagation()}
-              className="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl border border-surface-200 dark:border-slate-800 relative overflow-hidden transition-colors"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="warranty-benefit-detail"
+              className="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 max-w-lg w-full max-h-[calc(100dvh-2rem)] overflow-y-auto shadow-2xl border border-surface-200 dark:border-slate-800 relative transition-colors"
             >
               <div className="flex items-start justify-between gap-4 mb-4">
                 <div className="flex items-center gap-3">
@@ -307,11 +235,12 @@ export default function Warranty() {
                   </div>
                   <div>
                     <span className="text-xs font-bold text-brand dark:text-cyan-400 uppercase tracking-wider">{selectedBenefit.badge}</span>
-                    <h3 className="text-xl font-black text-ink dark:text-white">{selectedBenefit.title}</h3>
+                    <h3 id="warranty-benefit-detail" className="text-xl font-black text-ink dark:text-white">{selectedBenefit.title}</h3>
                   </div>
                 </div>
                 <button
                   type="button"
+                  aria-label="Đóng chi tiết dịch vụ"
                   onClick={() => setSelectedBenefit(null)}
                   className="h-8 w-8 rounded-full bg-surface-100 dark:bg-slate-800 text-ink-muted dark:text-slate-400 hover:text-ink dark:hover:text-white hover:bg-surface-200 dark:hover:bg-slate-700 flex items-center justify-center font-bold"
                 >
@@ -356,7 +285,7 @@ export default function Warranty() {
       </AnimatePresence>
 
       {/* ── Tab Switcher ── */}
-      <div className="flex items-center justify-center border-b border-surface-200 dark:border-slate-800 pb-2 gap-2 overflow-x-auto">
+      <div role="group" aria-label="Chức năng bảo hành" className="warranty-tabs">
         {[
           { key: 'lookup', label: 'Tra cứu bảo hành', icon: Search },
           { key: 'policy', label: 'Thời hạn theo hãng', icon: FileText },
@@ -369,13 +298,11 @@ export default function Warranty() {
             <button
               key={t.key}
               onClick={() => setActiveTab(t.key)}
-              className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition-all ${
-                isActive
-                  ? 'bg-brand text-white shadow-brand-sm'
-                  : 'text-ink-muted dark:text-slate-400 hover:bg-surface-100 dark:hover:bg-slate-800 hover:text-ink dark:hover:text-white'
-              }`}
+              type="button"
+              aria-pressed={isActive}
+              className="warranty-tab"
             >
-              <TabIcon className="h-4 w-4" />
+              <TabIcon aria-hidden="true" className="h-5 w-5" />
               {t.label}
             </button>
           )
@@ -385,59 +312,31 @@ export default function Warranty() {
       {/* ── TAB 1: E-WARRANTY LOOKUP ── */}
       {activeTab === 'lookup' && (
         <div className="space-y-8">
-          {/* Search Card */}
-          <div className="card p-6 md:p-8 bg-gradient-to-br from-white to-surface-50 dark:from-slate-900 dark:to-slate-900/90 border border-surface-200 dark:border-slate-800 shadow-sm max-w-2xl mx-auto transition-colors">
-            <h2 className="text-center font-black text-xl text-ink dark:text-white mb-2">Tra Cứu Thông Tin Thiết Bị</h2>
-            <p className="text-center text-xs text-ink-muted dark:text-slate-400 mb-6">
-              Nhập Số điện thoại bạn đã dùng khi đặt hàng hoặc Mã đơn hàng (VD: 0987654321 hoặc 1).
-            </p>
+          <div className="warranty-lookup warranty-surface">
+            <div className="warranty-lookup-content">
+              <h2>Tra cứu bảo hành</h2>
+              <p id="warranty-lookup-hint">Dùng số điện thoại đã đặt hàng hoặc mã đơn trên xác nhận mua hàng.</p>
 
-            <form onSubmit={handleSearchSubmit} className="flex flex-col sm:flex-row gap-3">
-              <div className="relative flex-1">
-                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-faint" />
-                <input
-                  type="text"
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  placeholder="Nhập số điện thoại hoặc mã đơn hàng..."
-                  className="input pl-10 text-sm py-2.5 w-full bg-white shadow-sm"
-                  required
-                />
-              </div>
-              <button
-                type="submit"
-                disabled={isSearching}
-                className="btn btn-primary py-2.5 px-6 flex items-center justify-center gap-2 shrink-0 shadow-brand-sm"
-              >
-                {isSearching ? <Loader2 className="h-4 w-4 animate-spin" /> : <Search className="h-4 w-4" />}
-                {isSearching ? 'Đang tra cứu...' : 'Tra cứu ngay'}
-              </button>
-            </form>
-
-            {/* Quick demo buttons */}
-            <div className="mt-4 pt-3 border-t border-surface-100 flex flex-wrap items-center gap-2 text-xs text-ink-muted justify-center">
-              <span>Gợi ý thử nhanh:</span>
-              <button
-                type="button"
-                onClick={() => { setSearchTerm('0987654321'); executeSearch('0987654321') }}
-                className="badge badge-brand hover:scale-105 transition-transform cursor-pointer"
-              >
-                SĐT: 0987654321
-              </button>
-              <button
-                type="button"
-                onClick={() => { setSearchTerm('1'); executeSearch('1') }}
-                className="badge badge-neutral hover:scale-105 transition-transform cursor-pointer"
-              >
-                Mã đơn: #1
-              </button>
-              <button
-                type="button"
-                onClick={() => { setSearchTerm('2'); executeSearch('2') }}
-                className="badge badge-neutral hover:scale-105 transition-transform cursor-pointer"
-              >
-                Mã đơn: #2
-              </button>
+              <form onSubmit={handleSearchSubmit}>
+                <label htmlFor="warranty-query">Số điện thoại hoặc mã đơn hàng</label>
+                <div className="warranty-lookup-row">
+                  <input
+                    id="warranty-query"
+                    type="search"
+                    value={searchTerm}
+                    onChange={event => setSearchTerm(event.target.value)}
+                    placeholder="Ví dụ: 0987654321"
+                    aria-describedby="warranty-lookup-hint"
+                    className="input"
+                    required
+                  />
+                  <button type="submit" disabled={isSearching} className="btn btn-primary">
+                    {isSearching ? <Loader2 aria-hidden="true" className="h-5 w-5 animate-spin" /> : <Search aria-hidden="true" className="h-5 w-5" />}
+                    {isSearching ? 'Đang tra cứu…' : 'Tra cứu'}
+                  </button>
+                </div>
+              </form>
+              {searchFailed && <p className="warranty-error" role="alert">Chưa thể tra cứu. Vui lòng thử lại sau.</p>}
             </div>
           </div>
 
@@ -590,7 +489,7 @@ export default function Warranty() {
           transition={{ duration: 0.35, ease: EASE_PREMIUM }}
           className="space-y-6"
         >
-          <div className="card p-6 md:p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <div className="warranty-surface p-5 md:p-8">
             <h2 className="text-xl font-black text-slate-900 dark:text-white mb-2">Thời Hạn Bảo Hành Tiêu Chuẩn Các Hãng</h2>
             <p className="text-sm text-slate-500 dark:text-slate-400 mb-6">
               LAPTOPAI là đại lý ủy quyền chính thức của các thương hiệu máy tính hàng đầu thế giới. Mọi sản phẩm đều được hưởng chế độ bảo hành chuẩn hãng.
@@ -635,7 +534,7 @@ export default function Warranty() {
           transition={{ duration: 0.35, ease: EASE_PREMIUM }}
           className="space-y-6"
         >
-          <div className="card p-6 md:p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-6">
+          <div className="warranty-surface p-5 md:p-8 space-y-6">
             <div>
               <h2 className="text-xl font-black text-slate-900 dark:text-white mb-1">Mạng Lưới Tiếp Nhận & Trung Tâm Bảo Hành</h2>
               <p className="text-sm text-slate-500 dark:text-slate-400">
@@ -702,7 +601,7 @@ export default function Warranty() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35, ease: EASE_PREMIUM }}
-          className="card p-6 md:p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 max-w-2xl mx-auto space-y-6"
+          className="warranty-surface p-5 md:p-8 max-w-3xl mx-auto space-y-6 scroll-mt-24"
         >
           <div>
             <h2 className="text-xl font-black text-slate-900 dark:text-white mb-1">Đăng Ký Yêu Cầu Bảo Hành / Đổi Trả</h2>
@@ -791,28 +690,32 @@ export default function Warranty() {
         </motion.div>
       )}
 
+      <section aria-labelledby="warranty-benefits-title">
+        <h2 id="warranty-benefits-title" className="warranty-section-title">Các dịch vụ hỗ trợ</h2>
+        <div className="warranty-benefits">
+          {GOLDEN_BENEFITS.map(item => {
+            const Icon = item.icon
+            return (
+              <button key={item.id} type="button" className="warranty-benefit warranty-surface" onClick={() => setSelectedBenefit(item)}>
+                <Icon aria-hidden="true" className="warranty-benefit-icon" />
+                <strong>{item.title}</strong>
+                <span>{item.desc}</span>
+                <span className="warranty-benefit-action">Xem chi tiết <ArrowRight aria-hidden="true" /></span>
+              </button>
+            )
+          })}
+        </div>
+      </section>
       {/* ── FAQ Quick Accordion ── */}
-      <div className="card p-6 md:p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
-        <h3 className="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
-          <ShieldAlert className="h-5 w-5 text-brand" /> Các Câu Hỏi Thường Gặp Về Bảo Hành
-        </h3>
-        <div className="grid md:grid-cols-2 gap-4 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-          <div className="p-3.5 bg-white dark:bg-slate-800/60 rounded-xl border border-slate-200/70 dark:border-slate-800 space-y-1">
-            <p className="font-bold text-slate-900 dark:text-white">Bảo hành mất bao lâu thời gian?</p>
-            <p>Thông thường các lỗi linh kiện cơ bản xử lý trong 24 - 48 giờ. Nếu phải gửi hãng thẩm định chuyên sâu, thời gian từ 3 - 7 ngày làm việc.</p>
-          </div>
-          <div className="p-3.5 bg-white dark:bg-slate-800/60 rounded-xl border border-slate-200/70 dark:border-slate-800 space-y-1">
-            <p className="font-bold text-slate-900 dark:text-white">Máy xách tay có được bảo hành không?</p>
-            <p>LAPTOPAI chỉ kinh doanh sản phẩm phân phối chính hãng 100% đầy đủ hóa đơn VAT, được bảo hành tại tất cả TTBH ủy quyền tại Việt Nam.</p>
-          </div>
-          <div className="p-3.5 bg-white dark:bg-slate-800/60 rounded-xl border border-slate-200/70 dark:border-slate-800 space-y-1">
-            <p className="font-bold text-slate-900 dark:text-white">Mất phiếu mua hàng có được bảo hành không?</p>
-            <p>Có. LAPTOPAI áp dụng bảo hành điện tử theo Số điện thoại và Số Serial Number (Service Tag) lưu trên hệ thống, không bắt buộc giữ hóa đơn giấy.</p>
-          </div>
-          <div className="p-3.5 bg-white dark:bg-slate-800/60 rounded-xl border border-slate-200/70 dark:border-slate-800 space-y-1">
-            <p className="font-bold text-slate-900 dark:text-white">Tôi có được mượn máy khác dùng không?</p>
-            <p>Có. Với cam kết Zero-Downtime, nếu sản phẩm cần gửi bảo hành hãng quá 7 ngày, LAPTOPAI cung cấp máy tương đương để bạn làm việc.</p>
-          </div>
+      <div className="warranty-surface p-5 md:p-8 space-y-4">
+        <h2 className="warranty-section-title flex items-center gap-2">
+          <ShieldAlert aria-hidden="true" className="h-5 w-5 text-brand" /> Câu hỏi thường gặp
+        </h2>
+        <div className="grid items-start gap-3 text-sm leading-relaxed md:grid-cols-2">
+          <details className="warranty-faq"><summary>Bảo hành mất bao lâu thời gian?</summary><p>Thông thường các lỗi linh kiện cơ bản xử lý trong 24 - 48 giờ. Nếu phải gửi hãng thẩm định chuyên sâu, thời gian từ 3 - 7 ngày làm việc.</p></details>
+          <details className="warranty-faq"><summary>Máy xách tay có được bảo hành không?</summary><p>LAPTOPAI chỉ kinh doanh sản phẩm phân phối chính hãng 100% đầy đủ hóa đơn VAT, được bảo hành tại tất cả TTBH ủy quyền tại Việt Nam.</p></details>
+          <details className="warranty-faq"><summary>Mất phiếu mua hàng có được bảo hành không?</summary><p>Có. LAPTOPAI áp dụng bảo hành điện tử theo Số điện thoại và Số Serial Number (Service Tag) lưu trên hệ thống, không bắt buộc giữ hóa đơn giấy.</p></details>
+          <details className="warranty-faq"><summary>Tôi có được mượn máy khác dùng không?</summary><p>Có. Với cam kết Zero-Downtime, nếu sản phẩm cần gửi bảo hành hãng quá 7 ngày, LAPTOPAI cung cấp máy tương đương để bạn làm việc.</p></details>
         </div>
       </div>
     </div>

@@ -132,10 +132,18 @@ export default function ProductDetail() {
         setMainImage(firstImg)
         
         // Save to recently viewed
-        const currentRecent = JSON.parse(localStorage.getItem('recentlyViewed') || '[]')
-        const updatedRecent = [prod, ...currentRecent.filter(item => item.id !== prod.id)].slice(0, 5)
-        localStorage.setItem('recentlyViewed', JSON.stringify(updatedRecent))
-        setRecentlyViewed(updatedRecent.filter(item => item.id !== prod.id))
+        try {
+          const storedRecent = JSON.parse(localStorage.getItem('recentlyViewed') || '[]')
+          const currentRecent = Array.isArray(storedRecent) ? storedRecent : []
+          const previousProducts = currentRecent.filter(item =>
+            item?.id != null && typeof item.name === 'string' && item.name.trim() &&
+            String(item.id) !== String(prod.id)
+          ).slice(0, 4)
+          setRecentlyViewed(previousProducts)
+          localStorage.setItem('recentlyViewed', JSON.stringify([prod, ...previousProducts]))
+        } catch {
+          setRecentlyViewed([])
+        }
 
         // Load reviews and related products in parallel
         Promise.all([
@@ -332,7 +340,7 @@ export default function ProductDetail() {
               )}
             </div>
             <div className="flex gap-3">
-              <button onClick={() => { toggleCompare(p); addToast('Đã cập nhật so sánh', 'info'); }} className="btn btn-outline flex-1 text-xs py-2">
+              <button onClick={() => { toggleCompare(p); addToast('Đã cập nhật so sánh', 'info'); }} className="btn btn-primary flex-1 text-xs py-2">
                 <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-1.5"><path d="M18 3v18"/><path d="M6 3v18"/><path d="m15 6 3-3 3 3"/><path d="m3 18 3 3 3-3"/></svg>
                 {compareItems?.find(i => i.id === p.id) ? 'Bỏ so sánh' : 'So sánh'}
               </button>
@@ -488,9 +496,10 @@ export default function ProductDetail() {
           <div className="flex items-center mb-5">
             <h2 className="text-xl font-bold text-slate-900 dark:text-white">Sản phẩm vừa xem</h2>
           </div>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <motion.div variants={staggerContainer(0.06)} initial="hidden" animate="show"
+            className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {recentlyViewed.map(rel => <ProductCard key={rel.id} p={rel} />)}
-          </div>
+          </motion.div>
         </motion.div>
       )}
 
