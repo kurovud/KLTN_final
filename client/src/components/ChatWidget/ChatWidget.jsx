@@ -8,10 +8,10 @@ import { chatWindowVariants, chatBubble, staggerContainer } from '../../utils/mo
 /* ── 3-dot typing indicator ── */
 function TypingIndicator() {
   return (
-    <div className="flex items-center gap-1.5 px-4 py-3 rounded-2xl bg-surface-100 w-fit">
-      <span className="h-2 w-2 rounded-full bg-ink-faint animate-dot1 inline-block" />
-      <span className="h-2 w-2 rounded-full bg-ink-faint animate-dot2 inline-block" />
-      <span className="h-2 w-2 rounded-full bg-ink-faint animate-dot3 inline-block" />
+    <div className="flex items-center gap-1.5 px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 w-fit">
+      <span className="h-2 w-2 rounded-full bg-slate-400 dark:bg-slate-500 animate-dot1 inline-block" />
+      <span className="h-2 w-2 rounded-full bg-slate-400 dark:bg-slate-500 animate-dot2 inline-block" />
+      <span className="h-2 w-2 rounded-full bg-slate-400 dark:bg-slate-500 animate-dot3 inline-block" />
     </div>
   )
 }
@@ -27,15 +27,15 @@ function MessageBubble({ message, isLast, isLoading }) {
       className={`flex ${isUser ? 'justify-end' : 'justify-start'}`}
     >
       {!isUser && (
-        <div className="h-7 w-7 flex-shrink-0 flex items-center justify-center rounded-full bg-brand mr-2 mt-auto">
+        <div className="h-7 w-7 flex-shrink-0 flex items-center justify-center rounded-full bg-indigo-600 mr-2 mt-auto shadow-xs">
           <Sparkles className="h-3.5 w-3.5 text-white" />
         </div>
       )}
       <div
         className={`max-w-[82%] rounded-2xl px-4 py-3 text-sm leading-relaxed
           ${isUser
-            ? 'bg-brand text-white rounded-br-sm'
-            : 'bg-surface-100 text-ink rounded-bl-sm'
+            ? 'bg-indigo-600 text-white rounded-br-sm shadow-sm'
+            : 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 rounded-bl-sm border border-slate-200/50 dark:border-slate-700/60'
           }`}
       >
         {isLast && isLoading && !message.text
@@ -65,11 +65,6 @@ export default function ChatWidget() {
   const bottomRef   = useRef(null)
   const inputRef    = useRef(null)
   const scrollRef   = useRef(null)
-
-  // Ẩn popup chat widget khi người dùng đang ở trang chatbot toàn màn hình
-  if (location.pathname === '/chatbot') {
-    return null
-  }
 
   /* ── Smooth auto-scroll on new message ── */
   useEffect(() => {
@@ -132,6 +127,11 @@ export default function ChatWidget() {
     setMessages([{ role: 'bot', text: 'Xin chào! Tôi là trợ lý AI của LAPTOPAI 👋\nBạn cần tư vấn laptop, build PC hay linh kiện nào?' }])
   }
 
+  // Ẩn popup chat widget khi người dùng đang ở trang chatbot toàn màn hình
+  if (location.pathname === '/chatbot') {
+    return null
+  }
+
   return (
     <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
 
@@ -144,35 +144,35 @@ export default function ChatWidget() {
             initial="hidden"
             animate="show"
             exit="exit"
-            className="w-[min(92vw,380px)] overflow-hidden rounded-2xl bg-white
-                       border border-surface-200 shadow-card-hover flex flex-col"
+            className="w-[min(92vw,380px)] overflow-hidden rounded-2xl bg-white dark:bg-slate-900
+                       border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col"
             style={{ height: '520px', transformOrigin: 'bottom right' }}
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-4 py-3.5 border-b border-surface-100">
+            <div className="flex items-center justify-between px-4 py-3.5 border-b border-slate-100 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 backdrop-blur-sm">
               <div className="flex items-center gap-2.5">
                 <div className="relative">
-                  <div className="h-9 w-9 flex items-center justify-center rounded-xl bg-brand shadow-brand-md">
+                  <div className="h-9 w-9 flex items-center justify-center rounded-xl bg-indigo-600 shadow-brand-md">
                     <Bot className="h-4.5 w-4.5 text-white" />
                   </div>
-                  <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-positive-500 border-2 border-white" />
+                  <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-emerald-500 border-2 border-white dark:border-slate-900" />
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-ink">LAPTOPAI Assistant</p>
-                  <p className="text-[11px] text-ink-faint">AI tư vấn phần cứng · Đang trực tuyến</p>
+                  <p className="text-sm font-semibold text-slate-900 dark:text-white">LAPTOPAI Assistant</p>
+                  <p className="text-[11px] text-slate-400 dark:text-slate-500">AI tư vấn phần cứng · Đang trực tuyến</p>
                 </div>
               </div>
               <div className="flex items-center gap-1">
                 <button
                   onClick={handleReset}
-                  className="p-1.5 rounded-lg text-ink-faint hover:bg-surface-100 hover:text-ink transition-colors"
+                  className="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-700 dark:hover:text-slate-200 transition-colors"
                   title="Cuộc trò chuyện mới"
                 >
                   <RefreshCw className="h-3.5 w-3.5" />
                 </button>
                 <button
                   onClick={() => setOpen(false)}
-                  className="p-1.5 rounded-lg text-ink-faint hover:bg-surface-100 hover:text-ink transition-colors"
+                  className="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-700 dark:hover:text-slate-200 transition-colors"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -182,7 +182,7 @@ export default function ChatWidget() {
             {/* Messages */}
             <div
               ref={scrollRef}
-              className="flex-1 overflow-y-auto px-4 py-4 space-y-3 scroll-smooth"
+              className="flex-1 overflow-y-auto px-4 py-4 space-y-3 scroll-smooth bg-slate-50/50 dark:bg-slate-950/40"
             >
               {messages.map((msg, i) => (
                 <MessageBubble
@@ -197,13 +197,13 @@ export default function ChatWidget() {
 
             {/* Quick prompts (shown only at start) */}
             {messages.length <= 1 && (
-              <div className="px-4 pb-2 flex flex-wrap gap-1.5">
+              <div className="px-4 pb-2 flex flex-wrap gap-1.5 bg-slate-50/50 dark:bg-slate-950/40">
                 {QUICK_PROMPTS.map((p) => (
                   <button
                     key={p}
                     onClick={() => handleSend(p)}
-                    className="text-[11px] px-2.5 py-1 rounded-full bg-brand-50 text-brand
-                               border border-brand-100 hover:bg-brand-100 transition-colors"
+                    className="text-[11px] px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400
+                               border border-indigo-100 dark:border-indigo-800/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition-colors"
                   >
                     {p}
                   </button>
@@ -214,15 +214,15 @@ export default function ChatWidget() {
             {/* Input */}
             <form
               onSubmit={(e) => { e.preventDefault(); handleSend() }}
-              className="border-t border-surface-100 p-3"
+              className="border-t border-slate-100 dark:border-slate-800 p-3 bg-white dark:bg-slate-900"
             >
-              <div className="flex items-center gap-2 rounded-xl border border-surface-200
-                              bg-surface-50 px-3 py-2 focus-within:border-brand focus-within:ring-2
-                              focus-within:ring-brand-100 transition-all duration-200">
+              <div className="flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-700
+                              bg-slate-50 dark:bg-slate-800/80 px-3 py-2 focus-within:border-indigo-500 focus-within:ring-2
+                              focus-within:ring-indigo-100 dark:focus-within:ring-indigo-950/50 transition-all duration-200">
                 <input
                   ref={inputRef}
-                  className="min-w-0 flex-1 bg-transparent text-sm text-ink outline-none
-                             placeholder:text-ink-faint"
+                  className="min-w-0 flex-1 bg-transparent text-sm text-slate-900 dark:text-white outline-none
+                             placeholder:text-slate-400 dark:placeholder:text-slate-500"
                   value={question}
                   onChange={(e) => setQuestion(e.target.value)}
                   placeholder="VD: Laptop gaming dưới 25 triệu..."
@@ -239,9 +239,9 @@ export default function ChatWidget() {
                   whileTap={{  scale: 0.95 }}
                   type="submit"
                   disabled={loading || !question.trim()}
-                  className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand
+                  className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600
                              text-white transition-all disabled:opacity-40 disabled:cursor-not-allowed
-                             hover:bg-brand-700 flex-shrink-0"
+                             hover:bg-indigo-700 flex-shrink-0 shadow-xs"
                 >
                   <SendHorizontal className="h-3.5 w-3.5" />
                 </motion.button>

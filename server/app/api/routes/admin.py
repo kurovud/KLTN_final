@@ -28,6 +28,10 @@ class CreateProductRequest(BaseModel):
     description: str
     productType: str = "laptop"
     componentType: Optional[str] = None
+    estimatedWattage: Optional[int] = 0
+    imageUrl: Optional[str] = None
+    imageUrls: Optional[list[str]] = None
+    brand: Optional[str] = None
 
 
 class UpdateProductRequest(BaseModel):
@@ -36,6 +40,12 @@ class UpdateProductRequest(BaseModel):
     stock: Optional[int] = Field(default=None, ge=0)
     description: Optional[str] = None
     category: Optional[str] = None
+    productType: Optional[str] = None
+    componentType: Optional[str] = None
+    estimatedWattage: Optional[int] = None
+    imageUrl: Optional[str] = None
+    imageUrls: Optional[list[str]] = None
+    brand: Optional[str] = None
 
 
 class UpdateUserRoleRequest(BaseModel):
@@ -115,6 +125,10 @@ async def list_orders(_admin=Depends(require_admin)):
             "status": order.status,
             "totalPrice": order.total_price,
             "paymentMethod": getattr(order, 'payment_method', 'cod'),
+            "paymentCode": getattr(order, 'payment_code', '') or f"DH{int(order.id):06d}",
+            "paymentStatus": getattr(order, 'payment_status', 'unpaid') or 'unpaid',
+            "paidAmount": getattr(order, 'paid_amount', 0.0) or 0.0,
+            "paidAt": getattr(order, 'paid_at', '') or '',
             "note": getattr(order, 'note', ''),
             "createdAt": order.created_at,
             "items": [
@@ -158,6 +172,13 @@ async def create_product(payload: CreateProductRequest, _admin=Depends(require_a
     existing = next((p for p in store.products.values() if p.sku == payload.sku), None)
     if existing:
         raise HTTPException(status_code=400, detail=f"SKU '{payload.sku}' đã tồn tại")
+    imgs = list(payload.imageUrls or [])
+    if payload.imageUrl and payload.imageUrl.strip() and payload.imageUrl.strip() not in imgs:
+        imgs.insert(0, payload.imageUrl.strip())
+    tech_attrs = {}
+    if payload.brand and payload.brand.strip():
+        tech_attrs["brand"] = payload.brand.strip()
+
     product = store.create_product(
         name=payload.name,
         sku=payload.sku,
@@ -167,6 +188,9 @@ async def create_product(payload: CreateProductRequest, _admin=Depends(require_a
         description=payload.description,
         product_type=payload.productType,
         component_type=payload.componentType,
+        estimated_wattage=payload.estimatedWattage or 0,
+        image_urls=imgs,
+        technical_attributes=tech_attrs,
     )
     return {
         "id": product.id,
@@ -176,11 +200,24 @@ async def create_product(payload: CreateProductRequest, _admin=Depends(require_a
         "category": product.category,
         "stock": product.stock,
         "description": product.description,
+        "productType": product.product_type,
+        "componentType": product.component_type,
+        "estimatedWattage": product.estimated_wattage,
+        "imageUrls": product.image_urls,
     }
 
 
 @router.put("/products/{product_id}")
 async def update_product(product_id: int, payload: UpdateProductRequest, _admin=Depends(require_admin)):
+    imgs = None
+    if payload.imageUrls is not None:
+        imgs = list(payload.imageUrls)
+    elif payload.imageUrl is not None:
+        imgs = [payload.imageUrl.strip()] if payload.imageUrl.strip() else []
+    tech_attrs = None
+    if payload.brand is not None:
+        tech_attrs = {"brand": payload.brand.strip()}
+
     product = store.update_product(
         product_id,
         name=payload.name,
@@ -188,6 +225,11 @@ async def update_product(product_id: int, payload: UpdateProductRequest, _admin=
         stock=payload.stock,
         description=payload.description,
         category=payload.category,
+        product_type=payload.productType,
+        component_type=payload.componentType,
+        estimated_wattage=payload.estimatedWattage,
+        image_urls=imgs,
+        technical_attributes=tech_attrs,
     )
     if not product:
         raise HTTPException(status_code=404, detail="Không tìm thấy sản phẩm")
@@ -199,6 +241,10 @@ async def update_product(product_id: int, payload: UpdateProductRequest, _admin=
         "category": product.category,
         "stock": product.stock,
         "description": product.description,
+        "productType": product.product_type,
+        "componentType": product.component_type,
+        "estimatedWattage": product.estimated_wattage,
+        "imageUrls": product.image_urls,
     }
 
 

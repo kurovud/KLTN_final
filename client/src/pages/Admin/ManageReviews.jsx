@@ -67,8 +67,8 @@ export default function ManageReviews() {
         {/* Header */}
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-black text-ink">Quản lý Đánh Giá Sản Phẩm</h1>
-            <p className="text-xs text-ink-muted mt-1">
+            <h1 className="text-2xl font-black text-slate-900 dark:text-white">Quản lý Đánh Giá Sản Phẩm</h1>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
               Kiểm duyệt ý kiến phản hồi, nhận xét và trải nghiệm của khách hàng toàn hệ thống.
             </p>
           </div>
@@ -82,31 +82,31 @@ export default function ManageReviews() {
 
         {/* Stats */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="card p-4 bg-white border border-surface-200">
-            <p className="text-xs font-semibold uppercase text-ink-muted">Tổng Lượt Đánh Giá</p>
-            <p className="text-2xl font-bold text-ink mt-1">{totalReviews}</p>
+          <div className="card p-4 bg-white dark:bg-[#111624] border border-slate-200 dark:border-slate-800">
+            <p className="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">Tổng Lượt Đánh Giá</p>
+            <p className="text-2xl font-bold text-slate-900 dark:text-white mt-1">{totalReviews}</p>
           </div>
-          <div className="card p-4 bg-white border border-surface-200">
-            <p className="text-xs font-semibold uppercase text-ink-muted">Điểm Trung Bình Sàn</p>
+          <div className="card p-4 bg-white dark:bg-[#111624] border border-slate-200 dark:border-slate-800">
+            <p className="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">Điểm Trung Bình Sàn</p>
             <div className="flex items-center gap-2 mt-1">
               <span className="text-2xl font-bold text-amber-500">{avgRating}</span>
               <div className="flex text-amber-400">
                 {[...Array(5)].map((_, i) => (
-                  <Star key={i} className={`h-4 w-4 ${i < Math.round(Number(avgRating)) ? 'fill-amber-400' : 'text-surface-300'}`} />
+                  <Star key={i} className={`h-4 w-4 ${i < Math.round(Number(avgRating)) ? 'fill-amber-400' : 'text-slate-300 dark:text-slate-700'}`} />
                 ))}
               </div>
             </div>
           </div>
-          <div className="card p-4 bg-white border border-surface-200">
-            <p className="text-xs font-semibold uppercase text-ink-muted">Tỷ Lệ Hài Lòng (5 Sao)</p>
-            <p className="text-2xl font-bold text-emerald-600 mt-1">{fiveStarPercent}%</p>
+          <div className="card p-4 bg-white dark:bg-[#111624] border border-slate-200 dark:border-slate-800">
+            <p className="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">Tỷ Lệ Hài Lòng (5 Sao)</p>
+            <p className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-1">{fiveStarPercent}%</p>
           </div>
         </div>
 
         {/* Filters */}
-        <div className="card p-4 bg-white border border-surface-200 flex flex-wrap items-center justify-between gap-4">
+        <div className="card p-4 bg-white dark:bg-[#111624] border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
           <div className="relative flex-1 min-w-[240px] max-w-md">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-faint" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
             <input
               type="text"
               value={search}
@@ -117,12 +117,12 @@ export default function ManageReviews() {
           </div>
 
           <div className="flex items-center gap-2 text-xs">
-            <Filter className="h-4 w-4 text-ink-muted" />
-            <span className="font-semibold text-ink-muted">Xếp hạng:</span>
+            <Filter className="h-4 w-4 text-slate-400" />
+            <span className="font-semibold text-slate-500 dark:text-slate-400">Xếp hạng:</span>
             <select
               value={starFilter}
               onChange={(e) => setStarFilter(e.target.value)}
-              className="input py-1.5 px-3 text-xs bg-white"
+              className="input py-1.5 px-3 text-xs"
             >
               <option value="all">Tất cả sao</option>
               <option value="5">5 Sao ⭐⭐⭐⭐⭐</option>
@@ -135,19 +135,19 @@ export default function ManageReviews() {
         </div>
 
         {/* Table */}
-        <div className="card overflow-hidden border border-surface-200 bg-white">
+        <div className="card overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111624]">
           {loading ? (
-            <div className="p-12 text-center text-xs text-ink-muted flex items-center justify-center gap-2">
+            <div className="p-12 text-center text-xs text-slate-500 dark:text-slate-400 flex items-center justify-center gap-2">
               <Loader2 className="h-5 w-5 animate-spin text-brand" /> Đang tải danh sách đánh giá...
             </div>
           ) : filteredReviews.length === 0 ? (
-            <div className="p-12 text-center text-xs text-ink-muted">
+            <div className="p-12 text-center text-xs text-slate-500 dark:text-slate-400">
               Không tìm thấy đánh giá nào phù hợp.
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs md:text-sm">
-                <thead className="bg-surface-50 border-b border-surface-200 text-ink-muted font-semibold">
+                <thead className="bg-slate-50 dark:bg-slate-900/70 border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 font-semibold">
                   <tr>
                     <th className="py-3.5 px-4">Khách hàng</th>
                     <th className="py-3.5 px-4">Sản phẩm</th>
@@ -157,17 +157,17 @@ export default function ManageReviews() {
                     <th className="py-3.5 px-4 text-right">Thao tác</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-surface-100">
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                   {filteredReviews.map((r) => (
-                    <tr key={r.id} className="hover:bg-surface-50/70 transition-colors">
-                      <td className="py-3.5 px-4 font-semibold text-ink">
+                    <tr key={r.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors">
+                      <td className="py-3.5 px-4 font-semibold text-slate-900 dark:text-white">
                         {r.userName || 'Người dùng'}
                       </td>
                       <td className="py-3.5 px-4">
                         <Link
                           to={`/products/${r.productId}`}
                           target="_blank"
-                          className="font-medium text-brand hover:underline line-clamp-1 max-w-[200px]"
+                          className="font-medium text-brand dark:text-indigo-400 hover:underline line-clamp-1 max-w-[200px]"
                         >
                           {r.productName}
                         </Link>
@@ -178,17 +178,17 @@ export default function ManageReviews() {
                           <Star className="h-3.5 w-3.5 fill-amber-400" />
                         </div>
                       </td>
-                      <td className="py-3.5 px-4 text-ink-muted text-xs max-w-sm leading-relaxed">
+                      <td className="py-3.5 px-4 text-slate-600 dark:text-slate-300 text-xs max-w-sm leading-relaxed">
                         {r.comment}
                       </td>
-                      <td className="py-3.5 px-4 text-ink-faint text-xs whitespace-nowrap">
+                      <td className="py-3.5 px-4 text-slate-400 text-xs whitespace-nowrap">
                         {r.createdAt ? new Date(r.createdAt).toLocaleDateString('vi-VN') : '—'}
                       </td>
                       <td className="py-3.5 px-4 text-right">
                         <button
                           disabled={deletingId === r.id}
                           onClick={() => handleDelete(r.id)}
-                          className="btn btn-outline btn-sm text-xs text-red-600 border-red-200 hover:bg-red-50 hover:border-red-300 transition-colors py-1 px-2.5 inline-flex items-center gap-1"
+                          className="btn btn-outline btn-sm text-xs text-red-600 dark:text-red-400 border-red-200 dark:border-red-500/30 hover:bg-red-50 dark:hover:bg-red-500/15 transition-colors py-1 px-2.5 inline-flex items-center gap-1"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                           <span>{deletingId === r.id ? 'Đang xóa...' : 'Xóa'}</span>

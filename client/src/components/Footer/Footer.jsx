@@ -5,6 +5,7 @@ import {
   Mail, Phone, Clock, MapPin, ArrowRight, Github, Send
 } from 'lucide-react'
 import { useToast } from '../../context/ToastContext.jsx'
+import aiBuildLogo from '../../assets/images/ai_build_logo.jpg'
 
 const footerLinks = {
   'Sản phẩm': [
@@ -21,16 +22,17 @@ const footerLinks = {
     { label: 'Theo dõi đơn hàng',         to: '/orders'          },
   ],
   'Khám phá': [
+    { label: 'Tin tức công nghệ (GearVN)', to: '/news'    },
     { label: 'Tư vấn cấu hình AI',       to: '/chatbot' },
     { label: 'PC Builder 3D',            to: '/builder' },
-    { label: 'Giới thiệu LAPTOPAI',      to: '/about'   },
+    { label: 'Giới thiệu AI BUILD',      to: '/about'   },
     { label: 'Hệ thống cửa hàng',        to: '/stores'  },
     { label: 'Câu hỏi thường gặp (FAQ)', to: '/faq'     },
   ]
 }
 
 const contacts = [
-  { icon: Phone,   text: '1900 1234' },
+  { icon: Phone,   text: '1900 6868' },
   { icon: Mail,    text: 'support@laptopai.vn' },
   { icon: Clock,   text: '8:00 – 21:00 mỗi ngày' },
   { icon: MapPin,  text: 'TP. Hồ Chí Minh, Việt Nam' },
@@ -55,12 +57,18 @@ export default function Footer() {
         {/* Brand column */}
         <div className="space-y-5">
           <Link to="/" className="inline-flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand text-white text-sm font-black shadow-brand-md">
-              LA
-            </div>
+            <img
+              src={aiBuildLogo}
+              alt="AI BUILD — Smart PC Store & AI Advisor"
+              className="h-12 w-12 rounded-xl object-cover border border-cyan-500/40 shadow-md"
+            />
             <div className="leading-tight">
-              <span className="block text-base font-black text-slate-900 dark:text-white tracking-tight">LAPTOPAI</span>
-              <span className="block text-[10px] font-bold text-slate-400 dark:text-slate-500 tracking-[0.2em] uppercase">Kiến tạo Công nghệ</span>
+              <span className="block text-base font-black text-slate-900 dark:text-white tracking-tight">
+                AI <span className="text-indigo-600 dark:text-cyan-400">BUILD</span> • LAPTOPAI
+              </span>
+              <span className="block text-[10px] font-bold text-slate-400 dark:text-slate-500 tracking-[0.14em] uppercase">
+                Smart PC Store & AI Advisor
+              </span>
             </div>
           </Link>
 

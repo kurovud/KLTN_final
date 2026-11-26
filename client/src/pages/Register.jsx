@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext.jsx'
 import { useNavigate, Link } from 'react-router-dom'
 import { Mail, Lock, Eye, EyeOff, User, Sparkles, Gift, Headphones, TrendingUp, Loader2, ShieldCheck } from 'lucide-react'
 import { fadeSlideUp } from '../utils/motion.js'
+import aiBuildLogo from '../assets/images/ai_build_logo.jpg'
 
 const BENEFITS = [
   { icon: Gift,        text: 'Khuyến mãi độc quyền hàng tuần' },
@@ -48,18 +49,35 @@ export default function Register() {
             />
 
             <div className="relative z-10">
-              <div className="flex items-center gap-3 mb-10">
-                <div className="h-10 w-10 bg-white/20 dark:bg-white/10 rounded-xl flex items-center justify-center font-black text-white shadow-sm">
-                  LA
+              <div className="flex items-center gap-3 mb-6">
+                <img
+                  src={aiBuildLogo}
+                  alt="AI BUILD — Smart PC Store & AI Advisor"
+                  className="h-12 w-12 rounded-xl object-cover border border-cyan-400/40 shadow-md"
+                />
+                <div>
+                  <span className="font-black text-white text-xl tracking-tight block leading-none">
+                    AI <span className="text-cyan-300">BUILD</span>
+                  </span>
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-indigo-200 block mt-1">
+                    Smart PC Store & AI Advisor
+                  </span>
                 </div>
-                <span className="font-black text-white text-xl tracking-tight">LAPTOPAI</span>
               </div>
 
-              <h2 className="text-3xl font-black text-white leading-tight mb-3">
-                Tạo tài khoản<br />thành viên mới ✨
+              <div className="mb-6 rounded-2xl overflow-hidden border border-white/15 shadow-xl max-w-[230px]">
+                <img
+                  src={aiBuildLogo}
+                  alt="AI BUILD Custom Water-Cooled PC"
+                  className="w-full h-40 object-cover"
+                />
+              </div>
+
+              <h2 className="text-2xl font-black text-white leading-tight mb-2">
+                Tạo tài khoản thành viên mới ✨
               </h2>
-              <p className="text-indigo-100 dark:text-slate-300 text-sm leading-relaxed mb-8">
-                Lưu cấu hình yêu thích, theo dõi trạng thái đơn hàng và tích điểm đổi quà sau mỗi lần mua sắm.
+              <p className="text-indigo-100 dark:text-slate-300 text-xs leading-relaxed mb-5">
+                Lưu cấu hình PC 3D yêu thích, theo dõi trạng thái đơn hàng và tích điểm đổi quà sau mỗi lần mua sắm.
               </p>
 
               <div className="space-y-3">

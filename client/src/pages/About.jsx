@@ -7,6 +7,7 @@ import {
   Headphones, RefreshCw
 } from 'lucide-react'
 import { fadeSlideUp, staggerContainer, EASE_PREMIUM } from '../utils/motion.js'
+import aiBuildLogo from '../assets/images/ai_build_logo.jpg'
 
 const STATS = [
   { value: '50,000+', label: 'Khách hàng tin tưởng' },
@@ -74,27 +75,40 @@ export default function About() {
         <div className="absolute -right-20 -top-20 h-96 w-96 rounded-full bg-brand/20 blur-3xl pointer-events-none" />
         <div className="absolute -left-20 -bottom-20 h-96 w-96 rounded-full bg-cyan-500/15 blur-3xl pointer-events-none" />
 
-        <div className="relative z-10 max-w-3xl space-y-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-brand-400/30 bg-brand-500/10 px-4 py-1.5 text-xs font-semibold text-brand-300 backdrop-blur-md">
-            <Sparkles className="h-4 w-4 text-brand-300" />
-            <span>Hệ sinh thái Laptop & AI Assistant tiên phong tại Việt Nam</span>
+        <div className="relative z-10 grid lg:grid-cols-[1.25fr_0.75fr] gap-8 items-center">
+          <div className="space-y-6">
+            <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-500/10 px-4 py-1.5 text-xs font-semibold text-cyan-300 backdrop-blur-md">
+              <Sparkles className="h-4 w-4 text-cyan-300" />
+              <span>AI BUILD — SMART PC STORE & AI ADVISOR</span>
+            </div>
+
+            <h1 className="text-3xl md:text-5xl font-black tracking-tight leading-tight">
+              Đột phá trải nghiệm mua sắm Laptop & Build PC với Trí tuệ nhân tạo
+            </h1>
+
+            <p className="text-slate-300 text-sm md:text-base leading-relaxed max-w-2xl">
+              Tại AI BUILD (LAPTOPAI), chúng tôi không chỉ bán máy tính. Chúng tôi kiến tạo cầu nối thông minh nhất giữa nhu cầu của bạn và dàn máy tính lý tưởng — hỗ trợ bởi phòng máy mô phỏng 3D tỉ lệ 1:1, chuyên trang tin tức công nghệ GearVN và trợ lý tư vấn AI chính xác.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-4 pt-2">
+              <Link to="/products" className="btn btn-primary gap-2 shadow-lg shadow-brand/30">
+                <Laptop className="h-4 w-4" /> Khám phá sản phẩm
+              </Link>
+              <Link to="/builder" className="btn bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold gap-2">
+                <Cpu className="h-4 w-4" /> Mở PC Builder 3D
+              </Link>
+              <Link to="/news" className="btn btn-outline text-white border-white/20 hover:bg-white/10 gap-2">
+                Tin tức công nghệ
+              </Link>
+            </div>
           </div>
 
-          <h1 className="text-3xl md:text-5xl font-black tracking-tight leading-tight">
-            Đột phá trải nghiệm mua sắm Laptop với sức mạnh Trí tuệ nhân tạo
-          </h1>
-
-          <p className="text-slate-300 text-sm md:text-base leading-relaxed max-w-2xl">
-            Tại LaptopAI, chúng tôi không chỉ bán máy tính. Chúng tôi kiến tạo cầu nối thông minh nhất giữa nhu cầu của bạn và chiếc máy tính lý tưởng — hỗ trợ bởi mô hình tư vấn AI chính xác, minh bạch cùng dịch vụ hậu mãi chuẩn 5 sao.
-          </p>
-
-          <div className="flex flex-wrap items-center gap-4 pt-2">
-            <Link to="/products" className="btn btn-primary gap-2 shadow-lg shadow-brand/30">
-              <Laptop className="h-4 w-4" /> Khám phá sản phẩm
-            </Link>
-            <Link to="/chatbot" className="btn btn-outline text-white border-white/20 hover:bg-white/10 gap-2">
-              <Sparkles className="h-4 w-4 text-brand-300" /> Trò chuyện cùng AI
-            </Link>
+          <div className="flex justify-center">
+            <img
+              src={aiBuildLogo}
+              alt="AI BUILD — Smart PC Store & AI Advisor"
+              className="w-full max-w-[320px] rounded-3xl border border-cyan-400/30 shadow-2xl shadow-cyan-500/20 object-cover"
+            />
           </div>
         </div>
 

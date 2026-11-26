@@ -22,5 +22,19 @@ class Settings(BaseModel):
     gemini_model: str = os.getenv("GEMINI_MODEL", "gemini-1.5-flash")
     cors_origins: list[str] = _split_env(os.getenv("CORS_ORIGINS"))
 
+    # SePay Payment Integration Configuration (Backend-only secrets)
+    sepay_mode: str = os.getenv("SEPAY_MODE", "sandbox")
+    sepay_webhook_secret: str = os.getenv("SEPAY_WEBHOOK_SECRET", "whsec")
+    sepay_api_token: str = os.getenv("SEPAY_API_TOKEN", "")
+    sepay_auth_method: str = os.getenv("SEPAY_AUTH_METHOD", "hmac_sha256")  # hmac_sha256 | apikey | both
+    sepay_bank_code: str = os.getenv("SEPAY_BANK_CODE", "MBBank")
+    sepay_bank_full_name: str = os.getenv("SEPAY_BANK_FULL_NAME", "Ngân hàng TMCP Quân đội (MB Bank)")
+    sepay_bank_account: str = os.getenv("SEPAY_BANK_ACCOUNT", "0358893308")
+    sepay_account_name: str = os.getenv("SEPAY_ACCOUNT_NAME", "VU HAI DANG")
+    sepay_payment_prefix: str = os.getenv("SEPAY_PAYMENT_PREFIX", "DH")
+    sepay_qr_image_url: str = os.getenv("SEPAY_QR_IMAGE_URL", "/sepay-bank-qr.png")
+    sepay_api_base_url: str = os.getenv("SEPAY_API_BASE_URL", "https://userapi.sepay.vn/v2")
+    sepay_webhook_tolerance_seconds: int = int(os.getenv("SEPAY_WEBHOOK_TOLERANCE_SECONDS", "300"))
+
 
 settings = Settings()

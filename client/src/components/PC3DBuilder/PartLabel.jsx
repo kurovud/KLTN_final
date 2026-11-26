@@ -8,7 +8,9 @@ import { Html } from '@react-three/drei'
 
 function formatPrice(v) {
   if (!v) return ''
-  return Number(v).toLocaleString('vi-VN') + ' ₫'
+  const num = Number(v || 0)
+  const rounded = Number.isFinite(num) ? Math.round(num) : 0
+  return rounded.toLocaleString('vi-VN', { maximumFractionDigits: 0 }) + ' ₫'
 }
 
 export default function PartLabel({ name, price, position = [0, 1, 0] }) {

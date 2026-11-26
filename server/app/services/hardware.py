@@ -31,7 +31,7 @@ def serialize_product(product: Product) -> dict[str, Any]:
         "id": product.id,
         "name": product.name,
         "sku": product.sku,
-        "price": product.price,
+        "price": int(round(float(product.price or 0))),
         "category": product.category,
         "brand": brand,
         "stock": product.stock,
@@ -40,7 +40,7 @@ def serialize_product(product: Product) -> dict[str, Any]:
         "componentType": product.component_type,
         "technicalAttributes": clean_specs,
         "estimatedWattage": product.estimated_wattage,
-        "imageUrls": product.image_urls,
+        "imageUrls": product.image_urls or ["/images/laptop/1_laptop_gaming_acer_nitro_v_15_anv15_41_r2up_1.jpg"],
         "sourceUrl": "",
         "source": "LaptopAI",
     }

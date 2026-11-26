@@ -29,6 +29,14 @@ services:
       - JWT_SECRET=change-me
       - CORS_ORIGINS=http://localhost:5173,http://localhost:8080,http://localhost:3000
       - REPO_ROOT=/workspace
+      - SEPAY_MODE=sandbox
+      - SEPAY_WEBHOOK_SECRET=whsec
+      - SEPAY_BANK_CODE=MBBank
+      - SEPAY_BANK_FULL_NAME=Ngân hàng TMCP Quân đội (MB Bank)
+      - SEPAY_BANK_ACCOUNT=0358893308
+      - SEPAY_ACCOUNT_NAME=VU HAI DANG
+      - SEPAY_PAYMENT_PREFIX=DH
+      - SEPAY_QR_IMAGE_URL=/sepay-bank-qr.png
     volumes:
       - ./database:/workspace/database
       - ./Data:/workspace/Data:ro

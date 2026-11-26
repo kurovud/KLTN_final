@@ -128,7 +128,8 @@ export default function ProductDetail() {
     getProduct(id)
       .then(prod => {
         setP(prod)
-        setMainImage(prod.imageUrls?.[0] || null)
+        const firstImg = prod.imageUrls?.[0] || prod.image_urls?.[0] || null
+        setMainImage(firstImg)
         
         // Save to recently viewed
         const currentRecent = JSON.parse(localStorage.getItem('recentlyViewed') || '[]')
@@ -170,8 +171,8 @@ export default function ProductDetail() {
   )
   const isLowStock = (p.stock ?? 0) <= 5 && (p.stock ?? 0) > 0
   const inStock    = (p.stock ?? 0) > 0
-  const imageUrls  = p.imageUrls || []
-  const heroImage  = mainImage || meta.img
+  const imageUrls  = p.imageUrls || p.image_urls || []
+  const heroImage  = mainImage || imageUrls[0] || meta.img
   const avgRating  = reviews.length ? (reviews.reduce((s, r) => s + r.rating, 0) / reviews.length).toFixed(1) : null
   const hasReviewed = user ? reviews.some(r => r.userId === user.id) : false
 

@@ -94,28 +94,28 @@ function UserActionsMenu({ user, currentUserId, onRoleChange, onDelete }) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: -5 }}
             transition={{ duration: 0.15, ease: EASE_PREMIUM }}
-            className="absolute right-0 top-8 z-30 min-w-[180px] rounded-2xl border border-surface-200 bg-white shadow-xl p-1.5"
+            className="absolute right-0 top-8 z-30 min-w-[180px] rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xl p-1.5"
           >
             <button
               type="button"
-              className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-sm text-ink hover:bg-surface-50 transition-colors"
+              className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-sm text-slate-900 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
               onClick={toggleRole}
               disabled={isSelf}
             >
               <Shield className="h-4 w-4 text-brand" />
               {user.role === 'admin' ? 'Đổi thành User' : 'Đổi thành Admin'}
-              {isSelf && <span className="ml-auto text-xs text-ink-faint">(bạn)</span>}
+              {isSelf && <span className="ml-auto text-xs text-slate-400">(bạn)</span>}
             </button>
-            <div className="my-1 border-t border-surface-100" />
+            <div className="my-1 border-t border-slate-100 dark:border-slate-800" />
             <button
               type="button"
-              className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors disabled:opacity-50"
+              className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/15 transition-colors disabled:opacity-50"
               onClick={handleDelete}
               disabled={isSelf}
             >
               <Trash2 className="h-4 w-4" />
               Xóa tài khoản
-              {isSelf && <span className="ml-auto text-xs text-ink-faint">(bạn)</span>}
+              {isSelf && <span className="ml-auto text-xs text-slate-400">(bạn)</span>}
             </button>
           </motion.div>
         )}
@@ -279,25 +279,25 @@ export default function ManageUser() {
                 <motion.tr
                   key={user.id}
                   variants={fadeSlideUp}
-                  className="hover:bg-surface-50 transition-colors"
+                  className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors"
                 >
                   <td>
                     <div className="flex items-center gap-3">
                       <Avatar name={user.fullName} email={user.email} />
                       <div>
-                        <p className="text-sm font-semibold text-ink">
+                        <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                           {user.fullName || '—'}
                           {user.id === currentUser?.id && (
-                            <span className="ml-2 text-xs text-ink-faint">(bạn)</span>
+                            <span className="ml-2 text-xs text-slate-400">(bạn)</span>
                           )}
                         </p>
-                        <p className="font-mono text-xs text-ink-faint">#{user.id}</p>
+                        <p className="font-mono text-xs text-slate-400">#{user.id}</p>
                       </div>
                     </div>
                   </td>
-                  <td className="text-sm text-ink-muted">{user.email || '—'}</td>
+                  <td className="text-sm text-slate-600 dark:text-slate-300">{user.email || '—'}</td>
                   <td><RoleBadge role={user.role} /></td>
-                  <td className="text-xs text-ink-muted">
+                  <td className="text-xs text-slate-500 dark:text-slate-400">
                     {user.createdAt
                       ? new Date(user.createdAt).toLocaleDateString('vi-VN')
                       : '—'}

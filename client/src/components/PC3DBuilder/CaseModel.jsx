@@ -1,17 +1,18 @@
 /**
- * CaseModel.jsx — High-Performance Realistic NZXT PC Gaming Case
+ * CaseModel.jsx — Real GLB PC Gaming Cases from mohinhAI (/models/real/*)
  *
- * Anatomically accurate features:
- * - Real NZXT Flow mid-tower GLB chassis with tempered glass & PSU basement
- * - Dynamic tempered glass removal / install (showGlass toggle)
- * - Multi-colorway adaptation: White, Black, Titanium, Cyber Blue, Fire Red
- * - Dual front 140mm intake ARGB fans & rear 120mm exhaust fan aligned with honeycomb vent
- * - Zero-lag, highly optimized PBR materials
+ * Anatomically Calibrated Features:
+ * - Loads real NZXT Flow mid-tower GLB (/models/real/nzxt_type_pc_case_fully_functional_and__free.glb),
+ *   Lian Li O11 Dynamic (/models/real/lain_li_pc_case.glb),
+ *   Fractal Design Meshify C (/models/real/fractal_design._meshify_c__-__pc_case.glb),
+ *   and showcase builds (dream_computer_setup.glb, custom_gaming_pc_fbx_file.glb, gaming_desktop_pc.glb).
+ * - Front intake 120mm fans aligned inside the exact upper (Y=0.61, Z=0.02) and lower (Y=-0.13, Z=0.02)
+ *   bracket openings of the NZXT chassis (never clipping the horizontal divider bar at Y=0.25!).
+ * - Rear exhaust 120mm fan centered on the rear honeycomb grille at [-1.04, 0.62, 0.16].
  */
 import { Suspense, useMemo, useState, Component } from 'react'
 import { useGLTF } from '@react-three/drei'
 import * as THREE from 'three'
-import { RGB_THEMES } from '../../data/pc3dConfig'
 import CaseFan from './CaseFan.jsx'
 import PartLabel from './PartLabel.jsx'
 import FitGLB from './FitGLB.jsx'
@@ -38,13 +39,11 @@ function RealNZXTCase({
   showGlass = true,
   rgbThemeKey = 'cyberpunk',
   explode = 0,
-  hovered = false
 }) {
   const { scene } = useGLTF('/models/real/nzxt_type_pc_case_fully_functional_and__free.glb')
   const effectiveHex = COLOR_MAP[caseColor] || (isWhite ? '#f8fafc' : '#141820')
   const isWhiteEffective = caseColor === 'white'
 
-  // Prepare cloned scene with customized materials
   const { inner, glassMesh, outerMesh } = useMemo(() => {
     const clone = scene.clone(true)
     let glass = null
@@ -58,6 +57,12 @@ function RealNZXTCase({
         const matName = (mat?.name || '').toLowerCase()
         const meshName = (child.name || '').toLowerCase()
         const c = child.material.clone()
+        ;['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'emissiveMap'].forEach((k) => {
+          if (c[k]) {
+            c[k].anisotropy = 16
+            c[k].needsUpdate = true
+          }
+        })
 
         if (matName.includes('windows') || meshName === 'object_2') {
           glass = child
@@ -70,12 +75,11 @@ function RealNZXTCase({
           c.depthWrite = false
         } else if (matName.includes('caseout') || meshName === 'object_5') {
           outer = child
-          // Preserve baked textures, tint base color according to theme
           c.color = new THREE.Color(effectiveHex)
           c.metalness = Math.max(c.metalness ?? 0.8, 0.75)
           c.roughness = Math.min(c.roughness ?? 0.28, 0.35)
         } else {
-          // Inside chassis & brackets: preserve 100% of the baked PBR textures and ambient occlusion
+          // Preserve 100% of baked PBR textures and perforated honeycomb alpha cutouts
           c.color = new THREE.Color('#ffffff')
           c.roughness = Math.min(c.roughness ?? 0.5, 0.45)
           c.metalness = Math.max(c.metalness ?? 0.3, 0.35)
@@ -85,7 +89,6 @@ function RealNZXTCase({
     })
 
     const group = new THREE.Group()
-    // Center offset from bounding box: [0.8934, -12.1355, 9.0857]
     clone.position.set(0.8934, -12.1355, 9.0857)
     group.add(clone)
     group.rotation.set(0, Math.PI, 0)
@@ -95,13 +98,11 @@ function RealNZXTCase({
     return { inner: group, glassMesh: glass, outerMesh: outer }
   }, [scene, effectiveHex])
 
-  // Glass visibility & smooth exploded view slide out (+Z)
   if (glassMesh) {
     glassMesh.visible = showGlass
     glassMesh.position.z = explode * 0.70
   }
 
-  // Paint color update
   if (outerMesh && outerMesh.material) {
     outerMesh.material.color.set(effectiveHex)
   }
@@ -110,69 +111,45 @@ function RealNZXTCase({
     <group position={[0, -0.05, 0]}>
       <primitive object={inner} />
 
-      {/* Case Intake Fans (Front Mounted inside chassis bracket, smoothly exploding +X) */}
-      <group position={[0.88 + explode * 0.45, 0.40, -0.05]} rotation={[0, Math.PI / 2, 0]}>
-        <CaseFan rgbThemeKey={rgbThemeKey} size={0.44} isWhite={isWhiteEffective} />
+      {/* Front Intake Fans: Centered inside Upper (Y=0.61) and Lower (Y=-0.13) bracket openings at X=0.83, Z=0.02 (clearing the divider bar at Y=0.25) */}
+      <group position={[0.83 + explode * 0.45, 0.61, 0.02]} rotation={[0, Math.PI / 2, 0]}>
+        <CaseFan rgbThemeKey={rgbThemeKey} size={0.42} isWhite={isWhiteEffective} />
       </group>
-      <group position={[0.88 + explode * 0.45, -0.18, -0.05]} rotation={[0, Math.PI / 2, 0]}>
-        <CaseFan rgbThemeKey={rgbThemeKey} size={0.44} isWhite={isWhiteEffective} />
+      <group position={[0.83 + explode * 0.45, -0.13, 0.02]} rotation={[0, Math.PI / 2, 0]}>
+        <CaseFan rgbThemeKey={rgbThemeKey} size={0.42} isWhite={isWhiteEffective} />
       </group>
 
-      {/* Case Exhaust Fan (Rear Honeycomb Grille - Aligned with circular grille at Z=-0.08, exploding -X) */}
-      <group position={[-0.98 - explode * 0.40, 0.58, -0.08]} rotation={[0, Math.PI / 2, 0]}>
+      {/* Rear Exhaust Fan: Centered on the rear honeycomb grille at X=-1.04, Y=0.62, Z=0.16 */}
+      <group position={[-1.04 - explode * 0.40, 0.62, 0.16]} rotation={[0, Math.PI / 2, 0]}>
         <CaseFan rgbThemeKey={rgbThemeKey} size={0.42} isWhite={isWhiteEffective} />
       </group>
     </group>
   )
 }
 
-function ProceduralCaseFallback({ isWhite, showGlass, rgbThemeKey }) {
+function ProceduralCaseFallback({ isWhite, showGlass }) {
   const W = 2.2, H = 2.45, D = 1.25
-  const wallT = 0.04
-  const bodyColor = isWhite ? '#f1f5f9' : '#13161c'
-
+  const bodyColor = isWhite ? '#f1f5f9' : '#111827'
   return (
-    <group position={[0, 0, 0]}>
-      {/* Top Panel */}
-      <mesh position={[0, H / 2 - wallT / 2, 0]}>
-        <boxGeometry args={[W, wallT, D]} />
+    <group position={[0, -0.05, 0]}>
+      <mesh position={[0, H / 2 - 0.02, 0]}>
+        <boxGeometry args={[W, 0.04, D]} />
         <meshStandardMaterial color={bodyColor} metalness={0.7} roughness={0.3} />
       </mesh>
-      {/* Bottom Panel */}
-      <mesh position={[0, -H / 2 + wallT / 2, 0]}>
-        <boxGeometry args={[W, wallT, D]} />
+      <mesh position={[0, -H / 2 + 0.02, 0]}>
+        <boxGeometry args={[W, 0.04, D]} />
         <meshStandardMaterial color={bodyColor} metalness={0.7} roughness={0.3} />
       </mesh>
-      {/* Rear Panel */}
-      <mesh position={[-W / 2 + wallT / 2, 0, 0]}>
-        <boxGeometry args={[wallT, H, D]} />
-        <meshStandardMaterial color="#0f172a" metalness={0.8} roughness={0.3} />
-      </mesh>
-      {/* Front Panel */}
-      <mesh position={[W / 2 - wallT / 2, 0, 0]}>
-        <boxGeometry args={[wallT, H, D]} />
+      <mesh position={[-W / 2 + 0.02, 0, 0]}>
+        <boxGeometry args={[0.04, H, D]} />
         <meshStandardMaterial color={bodyColor} metalness={0.7} roughness={0.3} />
       </mesh>
-      {/* Tempered Glass Side */}
       {showGlass && (
         <mesh position={[0, 0, D / 2 - 0.01]}>
           <boxGeometry args={[W * 0.98, H * 0.96, 0.015]} />
-          <meshPhysicalMaterial
-            color="#1e293b"
-            opacity={0.16}
-            transparent={true}
-            roughness={0.05}
-            metalness={0.5}
-            transmission={0.92}
-            ior={1.5}
-          />
+          <meshPhysicalMaterial color="#1e293b" opacity={0.16} transparent roughness={0.05} metalness={0.5} />
         </mesh>
       )}
-      {/* PSU Shroud Basement */}
-      <mesh position={[-0.2, -H / 2 + 0.32, 0]}>
-        <boxGeometry args={[W * 0.8, 0.60, D * 0.98]} />
-        <meshStandardMaterial color="#090d16" metalness={0.85} roughness={0.2} />
-      </mesh>
     </group>
   )
 }
@@ -216,10 +193,8 @@ export default function CaseModel({
         </Suspense>
       </CaseBoundary>
 
-      {/* Internal components (Motherboard, PSU, etc.) */}
       {children}
 
-      {/* Hover Info Label */}
       {hovered && (
         <PartLabel
           name={spec?.label || data?.name || 'Vỏ Case Gaming'}
@@ -231,11 +206,5 @@ export default function CaseModel({
   )
 }
 
-try {
-  useGLTF.preload('/models/real/nzxt_type_pc_case_fully_functional_and__free.glb')
-  useGLTF.preload('/models/real/dream_computer_setup.glb')
-  useGLTF.preload('/models/real/lain_li_pc_case.glb')
-  useGLTF.preload('/models/real/fractal_design._meshify_c__-__pc_case.glb')
-} catch {
-  // ignore in non-browser env
-}
+// Chỉ tải mô hình 3D theo yêu cầu (On-demand loading) khi người dùng mở trang PC Builder 3D,
+// tránh tải ngầm 80MB+ file GLB trên các trang khác của hệ thống.

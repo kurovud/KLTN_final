@@ -49,7 +49,8 @@ export default {
       },
 
       fontFamily: {
-        sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', 'Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
       },
 
       borderRadius: {
@@ -102,15 +103,13 @@ export default {
       },
 
       animation: {
-        shimmer:      'shimmer 1.5s linear infinite',
-        breathe:      'breathe 3s ease-in-out infinite',
-        slideUpMask:  'slideUpMask 0.7s cubic-bezier(0.4, 0, 0.2, 1) both',
-        fadeInUp:     'fadeInUp 0.5s cubic-bezier(0.4, 0, 0.2, 1) both',
-        pulseRing:    'pulseRing 1.5s ease-out infinite',
-        dot1:         'dotBounce 1.4s ease-in-out 0.0s infinite',
-        dot2:         'dotBounce 1.4s ease-in-out 0.2s infinite',
-        dot3:         'dotBounce 1.4s ease-in-out 0.4s infinite',
-        odometer:     'odometer 0.3s cubic-bezier(0.4, 0, 0.2, 1) both',
+        'shimmer':      'shimmer 1.5s linear infinite',
+        'breathe':      'breathe 3s ease-in-out infinite',
+        'slide-up-mask': 'slideUpMask 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+        'fade-in-up':   'fadeInUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+        'pulse-ring':   'pulseRing 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite',
+        'dot-bounce':   'dotBounce 1.4s infinite ease-in-out both',
+        'odometer':     'odometer 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards',
       },
     },
   },

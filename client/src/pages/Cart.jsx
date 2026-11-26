@@ -12,6 +12,17 @@ import { useToast } from '../context/ToastContext.jsx'
 import { formatPrice } from '../utils/formatPrice.js'
 import { fadeSlideUp, staggerContainer, EASE_PREMIUM } from '../utils/motion.js'
 
+import laptopImg from '../assets/images/laptop_hero.png'
+import pcImg from '../assets/images/pc_hero.png'
+import accessoriesImg from '../assets/images/accessories_hero.png'
+
+function getProductFallbackImage(product) {
+  const cat = (product?.category || '').toLowerCase()
+  if (cat === 'laptop') return laptopImg
+  if (cat === 'pc') return pcImg
+  return accessoriesImg
+}
+
 export default function Cart() {
   const { items, updateQty, remove, clear, total } = useCart()
   const { user } = useAuth()
@@ -170,7 +181,8 @@ export default function Cart() {
           <AnimatePresence mode="popLayout">
             {items.map(x => {
               const isSelected = selected.has(x.product.id)
-              const productImage = x.product.image || (x.product.images && x.product.images[0])
+              const fallbackImg = getProductFallbackImage(x.product)
+              const productImage = x.product.imageUrls?.[0] || x.product.image || (x.product.images && x.product.images[0]) || fallbackImg
               const itemTotal = Number(x.product.price || 0) * x.qty
 
               return (
@@ -201,25 +213,16 @@ export default function Cart() {
 
                     {/* Product Image */}
                     <div className="relative flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 overflow-hidden p-1.5 shadow-sm">
-                      {productImage ? (
-                        <img
-                          src={productImage}
-                          alt={x.product.name}
-                          className="h-full w-full object-contain"
-                          onError={(e) => {
-                            e.currentTarget.style.display = 'none'
-                            if (e.currentTarget.nextSibling) {
-                              e.currentTarget.nextSibling.style.display = 'flex'
-                            }
-                          }}
-                        />
-                      ) : null}
-                      <div
-                        style={{ display: productImage ? 'none' : 'flex' }}
-                        className="items-center justify-center w-full h-full text-slate-400"
-                      >
-                        <Package className="h-8 w-8 opacity-40" />
-                      </div>
+                      <img
+                        src={productImage}
+                        alt={x.product.name}
+                        className="h-full w-full object-contain p-0.5"
+                        onError={(e) => {
+                          if (e.currentTarget.src !== fallbackImg) {
+                            e.currentTarget.src = fallbackImg
+                          }
+                        }}
+                      />
                     </div>
 
                     {/* Product Specs & Info */}

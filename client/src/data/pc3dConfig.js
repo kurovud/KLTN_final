@@ -14,40 +14,38 @@ export const CASE_DIMS = {
   psuHeight: 0.55,
 }
 
-// Back tray plate is at Z = -0.60.
-// Motherboard is mounted on 0.04 standoffs at Z = -0.56 (NO FLOATING GAP!).
-export const MB_POSITION = [-0.18, 0.22, -0.54]
+// Back tray plate is at Z = -0.49.
+// Motherboard is mounted on standoffs at Z = -0.46 (NO FLOATING GAP!).
+export const MB_POSITION = [-0.38, 0.22, -0.46]
 export const MB_DIMS = {
-  'ATX':       { w: 1.30, h: 1.50 },
-  'Micro-ATX': { w: 1.30, h: 1.30 },
-  'Mini-ITX':  { w: 0.95, h: 0.95 },
-  default:     { w: 1.30, h: 1.30 },
+  'ATX':       { w: 1.24, h: 1.48 },
+  'Micro-ATX': { w: 1.24, h: 1.28 },
+  'Mini-ITX':  { w: 0.92, h: 0.92 },
+  default:     { w: 1.24, h: 1.48 },
 }
 
 // Local slots on the motherboard face (MB surface is at local Z = 0)
 export const MB_LOCAL_SLOTS = {
-  cpu:       [-0.15, 0.22, 0.02],
-  ramStart:  [0.18, 0.22, 0.02],
-  pcieSlot:  [-0.08, -0.28, 0.02],
-  m2Slot:    [-0.08, -0.04, 0.015],
+  cpu:       [-0.12, 0.22, 0.022],
+  ramStart:  [0.18, 0.22, 0.022],
+  pcieSlot:  [-0.08, -0.26, 0.022],
+  m2Slot:    [-0.08, -0.05, 0.020],
 }
 
-// Radiator is mounted INSIDE THE ROOF (Y = 1.08, inside case height 1.25, NEVER CLIPPING ROOF!)
-export const TOP_RADIATOR_POS = [0, 1.08, 0]
+// Radiator is mounted INSIDE THE ROOF (Y = 1.05, inside case height 1.22, NEVER CLIPPING ROOF!)
+export const TOP_RADIATOR_POS = [-0.08, 1.05, -0.14]
 
 // Pre-installed Case Fans:
-// - Rear exhaust: on rear panel at X = -1.02
-// - Dual-chamber Side Intake: on side bracket at X = 0.65, Z = -0.45 (BuildCores TUF GT502 / O11 style!)
 export const CASE_FAN_POSITIONS = {
-  rear: [-1.02, 0.52, -0.15],
+  rear: [-1.01, 0.48, -0.08],
   sideIntake: [
-    [0.72,  0.58, -0.48],
-    [0.72,  0.08, -0.48],
-    [0.72, -0.42, -0.48],
+    [0.72,  0.58, -0.49],
+    [0.72,  0.12, -0.49],
+    [0.72, -0.34, -0.49],
   ]
 }
 
-export const PSU_POS = [-0.52, -0.96, 0]
+export const PSU_POS = [-0.64, -0.92, -0.12]
 
 export const GPU_SPECS = {
   dualFan:   { length: 1.30, height: 0.50, thickness: 0.24, fans: 2 },
@@ -56,12 +54,20 @@ export const GPU_SPECS = {
 
 // BuildCores Synchronized RGB Color Themes
 export const RGB_THEMES = {
+  'buildcores_neon': {
+    name: 'BuildCores Neon Yellow',
+    primary: '#eab308',
+    secondary: '#fde047',
+    emissive: '#facc15',
+    intensity: 2.8,
+    accent: '#fef08a'
+  },
   'cyberpunk': {
-    name: 'Cyberpunk',
+    name: 'Cyberpunk Cyan',
     primary: '#00f0ff',
     secondary: '#ff007f',
     emissive: '#00f0ff',
-    intensity: 3.2,
+    intensity: 2.8,
     accent: '#ffe600'
   },
   'vaporwave': {

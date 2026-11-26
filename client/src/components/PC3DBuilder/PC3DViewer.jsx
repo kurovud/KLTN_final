@@ -11,7 +11,7 @@
 import { Suspense, useRef, useState, useEffect, useCallback, useMemo, Component } from 'react'
 
 import { Canvas, useThree, useFrame } from '@react-three/fiber'
-import { OrbitControls, Environment, ContactShadows, Center, Html } from '@react-three/drei'
+import { OrbitControls, Environment, ContactShadows, Center, Html, AdaptiveDpr, AdaptiveEvents } from '@react-three/drei'
 import { EffectComposer, Bloom, Vignette } from '@react-three/postprocessing'
 import * as THREE from 'three'
 import {
@@ -91,7 +91,7 @@ export const ENV_PRESETS = {
     ambientIntensity: 0.85,
     exposure: 1.16,
     hasFog: false,
-    hasGrid: false,
+    hasGrid: true,
     isLight: false,
   },
   studio: {
@@ -311,24 +311,34 @@ class SafePostEffects extends Component {
 
 function PostEffectsInner({ theme }) {
   return (
-    <EffectComposer disableNormalPass multisampling={0}>
+    <EffectComposer disableNormalPass multisampling={4}>
       <Bloom
-        luminanceThreshold={0.70}
-        luminanceSmoothing={0.3}
-        intensity={theme?.intensity ? 1.1 : 0.4}
+        luminanceThreshold={0.82}
+        luminanceSmoothing={0.25}
+        intensity={theme?.intensity ? 0.65 : 0.25}
         mipmapBlur
       />
-      <Vignette eskil={false} offset={0.12} darkness={0.5} />
     </EffectComposer>
   )
 }
 
-function PostEffects({ theme }) {
+function PostEffects({ theme, enabled = false }) {
+  if (!enabled) return null
   return (
     <SafePostEffects>
       <PostEffectsInner theme={theme} />
     </SafePostEffects>
   )
+}
+
+function GlScreenshotBridge({ glRef }) {
+  const { gl, scene, camera } = useThree()
+  useEffect(() => {
+    if (glRef) {
+      glRef.current = { gl, scene, camera }
+    }
+  }, [gl, scene, camera, glRef])
+  return null
 }
 
 
@@ -499,16 +509,16 @@ function Scene({
   })
   const pick = (t) => () => onSelect?.(t)
 
-  // GPU placement
+  // GPU placement: aligned with PCIe x16 slot on real motherboard GLB and rear PCIe bracket of NZXT case
   const gpuSpec = pickRealSpec('gpu', gpuData || {}, { vertical: verticalGpu })
-  const gpuLen = gpuSpec?.fitSize || 1.62
+  const gpuLen = gpuSpec?.fitSize || 1.56
   const gpuPos = verticalGpu
-    ? [-0.05, -0.2, 0.1]
-    : at(-board.W / 2 + gpuLen / 2 - 0.02, board.pcie[1] - 0.12, 0.03)
+    ? [-0.15, -0.18, 0.04]
+    : at(-board.W / 2 + gpuLen / 2 - 0.02, board.pcie[1] - 0.06, 0.04)
 
-  // Storage placement: 3.5" HDD sits on the PSU shroud, M.2 on the board
+  // Storage placement: 3.5" HDD sits in the lower cage, 2.5" SSD on shroud tray, M.2 NVMe on the board M.2 slot
   const storageSpec = storageData ? pickRealSpec('storage', storageData) : null
-  const m2Pos = at(board.m2[0], board.m2[1], 0.012)
+  const m2Pos = at(board.m2[0], board.m2[1], 0.024)
 
   const ramSticks = [board.ram[1], board.ram[3]]
   const ramMid = [(ramSticks[0][0] + ramSticks[1][0]) / 2, ramSticks[0][1]]
@@ -594,9 +604,9 @@ function Scene({
           ? m2Pos
           : isHdd
           ? [0.35, -0.96, 0.0]
-          : [-0.05, -0.63, 0.18]
+          : [-0.05, -0.61, 0.18]
         const storageDrop = isM2
-          ? [0, 0, 0.6]
+          ? [0, 0, 0.5]
           : isHdd
           ? [0.25, 0, 0.45]
           : [0, 0.35, 0.35]
@@ -610,7 +620,7 @@ function Scene({
             <StorageModel data={storageData} onClick={pick('storage')} />
           </PartShell>
         ) : (
-          <EmptySlot type="storage" label="Ổ cứng" position={m2Pos} size={[0.5, 0.15, 0.05]} onClick={onChangePart} />
+          <EmptySlot type="storage" label="Ổ cứng" position={m2Pos} size={[0.42, 0.14, 0.04]} onClick={onChangePart} />
         )
       })()}
 
@@ -643,7 +653,7 @@ function Scene({
   )
 }
 
-const fmtPrice = (v) => (v ? Number(v).toLocaleString('vi-VN') + ' ₫' : '')
+const fmtPrice = (v) => (v ? Math.round(Number(v)).toLocaleString('vi-VN', { maximumFractionDigits: 0 }) + ' ₫' : '')
 
 const SPEC_LABELS = [
   ['socket', 'Socket'], ['chipset', 'Chipset'], ['formFactor', 'Form'], ['cores', 'Nhân'], ['threads', 'Luồng'],
@@ -712,7 +722,7 @@ export default function PC3DViewer({
   const [verticalGpu, setVerticalGpu] = useState(debugInit?.vertical ?? false)
   const [autoRotate, setAutoRotate] = useState(false)
   const [showAirflow, setShowAirflow] = useState(false)
-  const [rgbThemeKey, setRgbThemeKey] = useState('solar_flare')
+  const [rgbThemeKey, setRgbThemeKey] = useState('buildcores_neon')
   const [showThemePicker, setShowThemePicker] = useState(false)
   const [activePreset, setActivePreset] = useState(initPresetId)
   const [cameraTarget, setCameraTarget] = useState(
@@ -720,7 +730,7 @@ export default function PC3DViewer({
       ? { id: 'dbg', ...debugInit.camera }
       : (initPresetId !== 'showcase' ? initPresetObj : null)
   )
-  const [envKey, setEnvKey] = useState('showroom')
+  const [envKey, setEnvKey] = useState('buildcores')
   const [showHotspots, setShowHotspots] = useState(initHotspots)
   const [showEnvPicker, setShowEnvPicker] = useState(false)
   const [showCameraMenu, setShowCameraMenu] = useState(false)
@@ -746,6 +756,7 @@ export default function PC3DViewer({
   const controlsRef = useRef()
   const wrapperRef = useRef()
   const registry = useRef({})
+  const glBridgeRef = useRef(null)
 
   const controlled = selectedProp !== undefined
   const selectedType = controlled ? selectedProp : selectedLocal
@@ -854,6 +865,10 @@ export default function PC3DViewer({
   }
 
   const takeScreenshot = () => {
+    if (glBridgeRef.current) {
+      const { gl, scene, camera } = glBridgeRef.current
+      gl.render(scene, camera)
+    }
     const canvas = wrapperRef.current?.querySelector('canvas')
     if (!canvas) return
     const a = document.createElement('a')
@@ -1268,21 +1283,26 @@ export default function PC3DViewer({
         </div>
       </div>
 
-      {/* ── 3D Canvas ────────────────────────────────────────── */}
+      {/* ── 3D Canvas (Retina 2x DPR + Hardware MSAA + 16x Anisotropy) ── */}
       <Canvas
-        camera={{ position: [1.35, 0.40, 4.45], fov: 40 }}
-        dpr={[1, 1.5]}
-        shadows
+        camera={{ position: [1.35, 0.40, 4.45], fov: 38 }}
+        dpr={[1, Math.min(typeof window !== 'undefined' ? window.devicePixelRatio || 2 : 2, 2)]}
+        shadows="soft"
         gl={{
           antialias: true,
-          alpha: true,
+          alpha: false,
+          stencil: false,
+          depth: true,
           powerPreference: 'high-performance',
-          preserveDrawingBuffer: true,
+          preserveDrawingBuffer: false,
           toneMapping: 3, /* ACESFilmic */
           toneMappingExposure: currentEnv.exposure,
         }}
         onPointerMissed={() => select(null)}
       >
+        <GlScreenshotBridge glRef={glBridgeRef} />
+        <AdaptiveDpr pixelated={false} />
+        <AdaptiveEvents />
         <Suspense fallback={<Loader />}>
           {!currentEnv.hasBg && <color attach="background" args={[currentEnv.bgColor || '#06080e']} />}
           {currentEnv.hasFog && <fog attach="fog" args={['#06080d', 8, 18]} />}
@@ -1294,15 +1314,15 @@ export default function PC3DViewer({
             intensity={currentEnv.sunIntensity}
             color={currentEnv.sunColor}
             castShadow
-            shadow-mapSize-width={1024}
-            shadow-mapSize-height={1024}
+            shadow-mapSize-width={2048}
+            shadow-mapSize-height={2048}
             shadow-camera-near={0.5}
             shadow-camera-far={12}
             shadow-camera-left={-3}
             shadow-camera-right={3}
             shadow-camera-top={3}
             shadow-camera-bottom={-3}
-            shadow-bias={-0.0005}
+            shadow-bias={-0.0003}
           />
           <directionalLight position={[-3.5, 2.5, 3.0]} intensity={1.2} color="#dbeafe" />
           <directionalLight position={[-2.5, 3.0, -5.0]} intensity={1.0} color="#b8c8e0" />
@@ -1369,7 +1389,7 @@ export default function PC3DViewer({
             scale={10}
             blur={1.2}
             far={4.0}
-            resolution={1024}
+            resolution={512}
             frames={1}
             color={currentEnv.hasBg ? '#2d251d' : '#000000'}
           />

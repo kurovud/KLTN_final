@@ -12,7 +12,7 @@ import { fadeSlideUp, EASE_PREMIUM } from '../utils/motion.js'
 const QUICK_PROMPTS = [
   { label: 'Tư vấn PC Gaming 20 triệu', icon: Cpu, query: 'Tư vấn cấu hình PC gaming khoảng 20 triệu chơi mượt GTA V, Valorant, Cyberpunk' },
   { label: 'Laptop sinh viên IT dưới 18 triệu', icon: Laptop, query: 'Gợi ý laptop phù hợp cho sinh viên Công nghệ thông tin tầm giá 15 - 18 triệu' },
-  { label: 'Chính sách bảo hành & 1 đổi 1', icon: ShieldCheck, query: 'Chính sách bảo hành và điều kiện 1 đổi 1 tại TechShop như thế nào?' },
+  { label: 'Chính sách bảo hành & 1 đổi 1', icon: ShieldCheck, query: 'Chính sách bảo hành và điều kiện 1 đổi 1 tại LAPTOPAI như thế nào?' },
   { label: 'Cấu hình đồ họa & Render 3D', icon: Sparkles, query: 'Tư vấn cấu hình máy tính làm thiết kế đồ họa 3D, Premiere và Blender tầm 30 triệu' },
 ]
 
@@ -164,7 +164,7 @@ export default function Chatbot() {
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-xl font-black text-ink dark:text-white">TechShop AI Copilot</h1>
+              <h1 className="text-xl font-black text-ink dark:text-white">LAPTOPAI Copilot</h1>
               <span className="badge badge-success text-[10px]">Trực tuyến 24/7</span>
             </div>
             <p className="text-xs text-ink-muted dark:text-slate-400">Trí tuệ nhân tạo tư vấn phần cứng, tương thích và chính sách bán hàng</p>

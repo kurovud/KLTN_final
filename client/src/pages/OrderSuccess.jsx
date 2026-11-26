@@ -28,12 +28,12 @@ export default function OrderSuccess() {
     <div className="page-container py-12 max-w-2xl mx-auto">
       <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.5, ease: EASE_PREMIUM }} className="text-center mb-8">
-        <div className="flex h-20 w-20 mx-auto items-center justify-center rounded-3xl bg-emerald-50 mb-4">
+        <div className="flex h-20 w-20 mx-auto items-center justify-center rounded-3xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-100 dark:border-emerald-800/60 mb-4">
           <CheckCircle2 className="h-10 w-10 text-emerald-500" />
         </div>
-        <h1 className="text-3xl font-black text-ink">Đặt hàng thành công!</h1>
-        <p className="mt-2 text-ink-muted">Cảm ơn bạn đã tin tưởng LAPTOPAI. Chúng tôi sẽ xử lý đơn hàng trong thời gian sớm nhất.</p>
-        {order && <p className="mt-3 font-mono text-sm text-brand font-bold">Mã đơn hàng: #{order.id}</p>}
+        <h1 className="text-3xl font-black text-slate-900 dark:text-white">Đặt hàng thành công!</h1>
+        <p className="mt-2 text-slate-600 dark:text-slate-400">Cảm ơn bạn đã tin tưởng LAPTOPAI. Chúng tôi sẽ xử lý đơn hàng trong thời gian sớm nhất.</p>
+        {order && <p className="mt-3 font-mono text-sm text-indigo-600 dark:text-indigo-400 font-bold">Mã đơn hàng: #{order.id}</p>}
       </motion.div>
 
       {order && (
@@ -41,18 +41,18 @@ export default function OrderSuccess() {
           transition={{ delay: 0.2, duration: 0.5, ease: EASE_PREMIUM }} className="space-y-4">
           {/* Shipping info */}
           <div className="card p-5">
-            <h2 className="font-bold text-ink mb-3">Thông tin giao hàng</h2>
+            <h2 className="font-bold text-slate-900 dark:text-white mb-3">Thông tin giao hàng</h2>
             <div className="space-y-2 text-sm">
-              <div className="flex items-center gap-2 text-ink-muted">
-                <Phone className="h-4 w-4 text-brand" />
+              <div className="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+                <Phone className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
                 <span>{order.phone}</span>
               </div>
-              <div className="flex items-center gap-2 text-ink-muted">
-                <MapPin className="h-4 w-4 text-brand" />
+              <div className="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+                <MapPin className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
                 <span>{order.shippingAddress}</span>
               </div>
-              <div className="flex items-center gap-2 text-ink-muted">
-                <ShoppingBag className="h-4 w-4 text-brand" />
+              <div className="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+                <ShoppingBag className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
                 <span>{PAYMENT_LABELS[order.paymentMethod] || order.paymentMethod}</span>
               </div>
             </div>
@@ -60,22 +60,22 @@ export default function OrderSuccess() {
 
           {/* Items */}
           <div className="card p-5">
-            <h2 className="font-bold text-ink mb-3">Sản phẩm đã đặt</h2>
+            <h2 className="font-bold text-slate-900 dark:text-white mb-3">Sản phẩm đã đặt</h2>
             <div className="space-y-2">
               {(order.items || []).map((item, i) => (
                 <div key={i} className="flex items-center justify-between text-sm">
                   <div className="flex items-center gap-2">
-                    <Package className="h-4 w-4 text-ink-faint" />
-                    <span className="text-ink">{item.productName}</span>
-                    <span className="text-ink-faint">×{item.qty}</span>
+                    <Package className="h-4 w-4 text-slate-400" />
+                    <span className="text-slate-800 dark:text-slate-200">{item.productName}</span>
+                    <span className="text-slate-400">×{item.qty}</span>
                   </div>
-                  <span className="font-semibold text-brand">{formatPrice(item.subtotal || item.unitPrice * item.qty)}</span>
+                  <span className="font-mono font-semibold text-indigo-600 dark:text-indigo-400">{formatPrice(item.subtotal || item.unitPrice * item.qty)}</span>
                 </div>
               ))}
             </div>
-            <div className="mt-4 flex justify-between border-t border-surface-100 pt-3 font-bold">
-              <span>Tổng cộng thanh toán</span>
-              <span className="text-brand text-lg">{formatPrice(order.totalPrice)}</span>
+            <div className="mt-4 flex justify-between border-t border-slate-100 dark:border-slate-800 pt-3 font-bold">
+              <span className="text-slate-900 dark:text-white">Tổng cộng thanh toán</span>
+              <span className="text-indigo-600 dark:text-indigo-400 text-lg font-mono">{formatPrice(order.totalPrice)}</span>
             </div>
           </div>
 

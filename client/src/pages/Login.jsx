@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext.jsx'
 import { useNavigate, Link } from 'react-router-dom'
 import { Mail, Lock, Eye, EyeOff, Sparkles, ShieldCheck, Zap, BrainCircuit, Loader2 } from 'lucide-react'
 import { fadeSlideUp, EASE_PREMIUM } from '../utils/motion.js'
+import aiBuildLogo from '../assets/images/ai_build_logo.jpg'
 
 const BENEFITS = [
   { icon: ShieldCheck, text: 'Bảo hành minh bạch 12–24 tháng' },
@@ -15,8 +16,8 @@ export default function Login() {
   const { login } = useAuth()
   const nav = useNavigate()
 
-  const [email,    setEmail]    = useState('admin@techshop.vn')
-  const [password, setPassword] = useState('Admin@123')
+  const [email,    setEmail]    = useState('')
+  const [password, setPassword] = useState('')
   const [err,      setErr]      = useState('')
   const [loading,  setLoading]  = useState(false)
   const [showPw,   setShowPw]   = useState(false)
@@ -49,18 +50,35 @@ export default function Login() {
 
             <div className="relative z-10">
               {/* Logo */}
-              <div className="flex items-center gap-3 mb-10">
-                <div className="h-10 w-10 bg-white/20 dark:bg-white/10 rounded-xl flex items-center justify-center font-black text-white shadow-sm">
-                  LA
+              <div className="flex items-center gap-3 mb-6">
+                <img
+                  src={aiBuildLogo}
+                  alt="AI BUILD — Smart PC Store & AI Advisor"
+                  className="h-12 w-12 rounded-xl object-cover border border-cyan-400/40 shadow-md"
+                />
+                <div>
+                  <span className="font-black text-white text-xl tracking-tight block leading-none">
+                    AI <span className="text-cyan-300">BUILD</span>
+                  </span>
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-indigo-200 block mt-1">
+                    Smart PC Store & AI Advisor
+                  </span>
                 </div>
-                <span className="font-black text-white text-xl tracking-tight">LAPTOPAI</span>
               </div>
 
-              <h2 className="text-3xl font-black text-white leading-tight mb-3">
-                Chào mừng bạn<br />quay trở lại! 👋
+              <div className="mb-6 rounded-2xl overflow-hidden border border-white/15 shadow-xl max-w-[230px]">
+                <img
+                  src={aiBuildLogo}
+                  alt="AI BUILD Custom Water-Cooled PC"
+                  className="w-full h-40 object-cover"
+                />
+              </div>
+
+              <h2 className="text-2xl font-black text-white leading-tight mb-2">
+                Chào mừng bạn quay trở lại! 👋
               </h2>
-              <p className="text-indigo-100 dark:text-slate-300 text-sm leading-relaxed mb-8">
-                Đăng nhập tài khoản để quản lý đơn hàng, lưu danh sách yêu thích và nhận các đặc quyền ưu đãi dành riêng cho thành viên.
+              <p className="text-indigo-100 dark:text-slate-300 text-xs leading-relaxed mb-5">
+                Đăng nhập tài khoản để quản lý đơn hàng, lưu cấu hình PC 3D yêu thích và nhận các đặc quyền ưu đãi dành riêng cho thành viên.
               </p>
 
               <div className="space-y-3">
@@ -164,22 +182,6 @@ export default function Login() {
                     Đăng ký ngay
                   </Link>
                 </p>
-
-                <div className="relative flex items-center justify-center my-6">
-                  <div className="absolute border-t border-slate-200 dark:border-slate-800 w-full"></div>
-                  <span className="relative bg-white dark:bg-slate-900 px-3 text-xs text-slate-400 dark:text-slate-500 font-medium">Đăng nhập nhanh dùng thử</span>
-                </div>
-
-                <div className="flex gap-3">
-                  <button type="button" onClick={() => { setEmail('admin@techshop.vn'); setPassword('Admin@123'); }}
-                    className="btn btn-outline flex-1 py-2 text-xs font-semibold">
-                    Vào vai Admin
-                  </button>
-                  <button type="button" onClick={() => { setEmail('user@techshop.vn'); setPassword('User@123'); }}
-                    className="btn btn-outline flex-1 py-2 text-xs font-semibold">
-                    Vào vai Khách hàng
-                  </button>
-                </div>
               </form>
             </div>
           </motion.div>

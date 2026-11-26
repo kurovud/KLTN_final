@@ -9,11 +9,14 @@ export const useNotification = () => {
       notifications: [],
       setNotifications: () => {},
       unreadCount: 0,
-      markAllAsRead: () => {}
+      markAllAsRead: () => {},
+      pushNotification: () => {},
     };
   }
   return ctx;
 };
+
+export const useNotifications = useNotification;
 
 export const NotificationProvider = ({ children }) => {
   const [notifications, setNotifications] = useState([

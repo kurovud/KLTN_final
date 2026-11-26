@@ -13,6 +13,7 @@ import re
 from pathlib import Path
 from typing import Any
 from app.core.paths import get_repo_root
+from app.services.data_store import store
 
 
 # ── Paths ───────────────────────────────────────────────────────────────────
@@ -76,7 +77,7 @@ def _build_price_map(spec_items: list[dict]) -> dict[str, dict]:
 
 def load_all_builder_specs() -> dict[str, list[dict]]:
     """
-    Load all 8 categories of normalized spec data and merge prices.
+    Load all 8 categories of normalized spec data and merge prices + live Admin products.
     Returns dict keyed by component_type with list of enriched product dicts.
     """
     result: dict[str, list[dict]] = {}
@@ -86,25 +87,69 @@ def load_all_builder_specs() -> dict[str, list[dict]]:
         spec_items = _load_json(_SPEC_DIR / spec_file)
         price_map = _build_price_map(spec_items)
 
+        sku_lookup = {str(p.sku).strip(): p for p in store.products.values() if p.sku}
+        seen_product_ids: set[int] = set()
+
         enriched = []
         for item in norm_items:
             sku = str(item.get("sku", "")).strip()
             price_info = price_map.get(sku, {})
+            real_prod = sku_lookup.get(sku)
+            if real_prod:
+                seen_product_ids.add(real_prod.id)
+
+            # Ưu tiên lấy giá, tên, tồn kho trực tiếp từ store.products (để khi Admin sửa giá/tên sẽ cập nhật ngay trong PC Builder 3D)
+            live_price = (real_prod.price if real_prod and real_prod.price > 0 else 0) or price_info.get("price", 0)
+            live_name = (real_prod.name if real_prod and real_prod.name else "") or item.get("ten_san_pham", "")
 
             product = {
-                "id": f"{comp_type}_{item.get('id', 0)}",
+                "id": real_prod.id if real_prod else f"{comp_type}_{item.get('id', 0)}",
                 "sku": sku,
-                "name": item.get("ten_san_pham", ""),
-                "brand": item.get("brand", ""),
+                "name": live_name,
+                "brand": (real_prod.technical_attributes.get("brand") if real_prod else None) or item.get("brand", ""),
                 "model": item.get("model", ""),
                 "componentType": comp_type,
-                "price": price_info.get("price", 0),
+                "price": live_price,
+                "stock": real_prod.stock if real_prod else 10,
                 "originalPrice": price_info.get("original_price", 0),
                 "discount": price_info.get("discount"),
                 "url": price_info.get("url"),
+                "imageUrls": (real_prod.image_urls if real_prod and hasattr(real_prod, "image_urls") and real_prod.image_urls else []),
                 "specs": _extract_specs(comp_type, item),
             }
             enriched.append(product)
+
+        # Bổ sung các linh kiện do Admin mới thêm trực tiếp trong Quản lý sản phẩm vào đầu danh sách PC Builder 3D
+        alias_types = {comp_type}
+        if comp_type == "cpu_cooler":
+            alias_types.add("cooler")
+        elif comp_type == "motherboard":
+            alias_types.add("mainboard")
+
+        custom_admin_parts = [
+            p for p in sorted(store.products.values(), key=lambda x: x.id, reverse=True)
+            if p.id not in seen_product_ids
+            and ((p.component_type or "").lower() in alias_types or (p.category or "").lower() in alias_types)
+        ]
+        for cp in custom_admin_parts:
+            enriched.insert(
+                0,
+                {
+                    "id": cp.id,
+                    "sku": cp.sku,
+                    "name": cp.name,
+                    "brand": (cp.technical_attributes or {}).get("brand", "LaptopAI"),
+                    "model": cp.sku,
+                    "componentType": comp_type,
+                    "price": cp.price,
+                    "stock": cp.stock,
+                    "originalPrice": round(cp.price * 1.1),
+                    "discount": 10,
+                    "url": "",
+                    "imageUrls": cp.image_urls or [],
+                    "specs": cp.technical_attributes or {},
+                },
+            )
 
         result[comp_type] = enriched
 

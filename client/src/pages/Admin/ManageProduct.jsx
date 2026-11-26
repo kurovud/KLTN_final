@@ -49,8 +49,8 @@ function CategoryBadge({ category }) {
 function StockCell({ stock }) {
   const low = Number(stock) <= 5
   return (
-    <span className={`flex items-center gap-1.5 text-sm font-medium ${low ? 'text-warning-700' : 'text-ink'}`}>
-      {low && <AlertTriangle className="h-3.5 w-3.5 text-warning-700" />}
+    <span className={`flex items-center gap-1.5 text-sm font-mono font-bold ${low ? 'text-amber-500' : 'text-slate-800 dark:text-slate-200'}`}>
+      {low && <AlertTriangle className="h-3.5 w-3.5 text-amber-500" />}
       {stock ?? '—'}
     </span>
   )
@@ -98,6 +98,20 @@ function DeleteConfirmDialog({ product, onConfirm, onCancel, loading }) {
   )
 }
 
+const COMPONENT_TYPE_OPTIONS = [
+  { value: '',            label: 'Tự động nhận diện (hoặc Laptop/PC)' },
+  { value: 'cpu',         label: 'CPU - Vi xử lý' },
+  { value: 'gpu',         label: 'VGA - Card đồ họa' },
+  { value: 'motherboard', label: 'Mainboard - Bo mạch chủ' },
+  { value: 'ram',         label: 'RAM - Bộ nhớ trong' },
+  { value: 'storage',     label: 'SSD / HDD - Ổ cứng' },
+  { value: 'psu',         label: 'PSU - Nguồn máy tính' },
+  { value: 'case',        label: 'Case - Vỏ thùng máy' },
+  { value: 'cooler',      label: 'Cooler - Tản nhiệt' },
+  { value: 'monitor',     label: 'Monitor - Màn hình' },
+  { value: 'accessory',   label: 'Gear & Phụ kiện (Chuột/Phím/Tai nghe)' },
+]
+
 // ─── Add/Edit product modal ───
 function ProductModal({ product, onClose, onSaved }) {
   const isEdit = !!product
@@ -108,14 +122,24 @@ function ProductModal({ product, onClose, onSaved }) {
     category: product?.category || 'laptop',
     stock: product?.stock ?? '',
     description: product?.description || '',
-    productType: product?.productType || product?.product_type || 'laptop',
+    productType: product?.productType || product?.product_type || (product?.category === 'linhkien' ? 'component' : product?.category || 'laptop'),
+    componentType: product?.componentType || product?.component_type || '',
+    estimatedWattage: product?.estimatedWattage ?? product?.estimated_wattage ?? 0,
+    brand: product?.brand || product?.technicalAttributes?.brand || '',
+    imageUrl: product?.imageUrls?.[0] || product?.image_urls?.[0] || '',
   })
   const [errors, setErrors] = useState({})
   const [loading, setLoading] = useState(false)
   const [msg, setMsg] = useState(null)
 
   const set = (key, val) => {
-    setForm(prev => ({ ...prev, [key]: val }))
+    setForm(prev => {
+      const next = { ...prev, [key]: val }
+      if (key === 'category') {
+        next.productType = val === 'linhkien' ? 'component' : val
+      }
+      return next
+    })
     setErrors(prev => ({ ...prev, [key]: '' }))
   }
 
@@ -137,13 +161,17 @@ function ProductModal({ product, onClose, onSaved }) {
     setMsg(null)
     try {
       const payload = {
-        name: form.name,
-        sku: form.sku,
+        name: form.name.trim(),
+        sku: form.sku.trim(),
         price: Number(form.price),
         category: form.category,
         stock: Number(form.stock),
-        description: form.description,
+        description: form.description.trim(),
         productType: form.productType,
+        componentType: form.componentType || null,
+        estimatedWattage: Number(form.estimatedWattage || 0),
+        brand: form.brand.trim() || null,
+        imageUrl: form.imageUrl.trim() || null,
       }
       if (isEdit) {
         await updateAdminProduct(product.id, payload)
@@ -228,6 +256,38 @@ function ProductModal({ product, onClose, onSaved }) {
                 type="number" min="0" value={form.stock}
                 onChange={e => set('stock', e.target.value)} placeholder="10" />
               {errors.stock && <p className="mt-1 text-xs text-red-600">{errors.stock}</p>}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-3 gap-3">
+            {/* Component Type */}
+            <div className="col-span-2">
+              <label className="label-xs">Phân loại linh kiện / Thiết bị</label>
+              <select className="input mt-1 text-xs" value={form.componentType} onChange={e => set('componentType', e.target.value)}>
+                {COMPONENT_TYPE_OPTIONS.map(c => <option key={c.value} value={c.value}>{c.label}</option>)}
+              </select>
+            </div>
+            {/* Estimated Wattage */}
+            <div>
+              <label className="label-xs">Công suất (W)</label>
+              <input className="input mt-1 text-xs font-mono"
+                type="number" min="0" value={form.estimatedWattage}
+                onChange={e => set('estimatedWattage', e.target.value)} placeholder="65" />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            {/* Brand */}
+            <div>
+              <label className="label-xs">Thương hiệu (Hãng)</label>
+              <input className="input mt-1 text-xs"
+                value={form.brand} onChange={e => set('brand', e.target.value)} placeholder="VD: ASUS, MSI, INTEL..." />
+            </div>
+            {/* Image URL */}
+            <div>
+              <label className="label-xs">URL Hình ảnh sản phẩm</label>
+              <input className="input mt-1 text-xs"
+                value={form.imageUrl} onChange={e => set('imageUrl', e.target.value)} placeholder="https://... hoặc để trống dùng ảnh mặc định" />
             </div>
           </div>
 
@@ -443,16 +503,16 @@ export default function ManageProduct() {
                 <motion.tr
                   key={product.id}
                   variants={fadeSlideUp}
-                  className="hover:bg-surface-50 transition-colors"
+                  className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors"
                 >
                   <td>
                     <div>
-                      <p className="text-sm font-semibold text-ink">{product.name}</p>
-                      <p className="mt-0.5 font-mono text-xs text-ink-muted">{product.sku}</p>
+                      <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">{product.name}</p>
+                      <p className="mt-0.5 font-mono text-xs text-slate-500 dark:text-slate-400">{product.sku}</p>
                     </div>
                   </td>
                   <td><CategoryBadge category={product.category} /></td>
-                  <td className="text-sm font-semibold text-ink">{formatPrice(product.price)}</td>
+                  <td className="text-sm font-mono font-bold text-slate-900 dark:text-slate-100">{formatPrice(product.price)}</td>
                   <td><StockCell stock={product.stock} /></td>
                   <td>
                     <div className="flex items-center gap-2">

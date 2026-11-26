@@ -58,13 +58,19 @@ export default function SpecQuizModal({ isOpen, onClose }) {
   }, [isOpen, onClose]);
 
   const handleSelect = (val) => {
-    setAnswers(prev => ({ ...prev, [QUESTIONS[step].id]: val }));
+    const finalAnswers = { ...answers, [QUESTIONS[step].id]: val };
+    setAnswers(finalAnswers);
     if (step < QUESTIONS.length - 1) {
       setStep(s => s + 1);
     } else {
-      // Done, navigate to quiz results or products with filters
+      // Done, navigate to products with active category & search filters
       onClose();
-      navigate('/products', { state: { quizResults: { ...answers, [QUESTIONS[step].id]: val } } });
+      const params = new URLSearchParams({ category: 'laptop' });
+      if (finalAnswers.need === 'gaming') params.set('search', 'RTX');
+      else if (finalAnswers.brand === 'apple') params.set('search', 'MacBook');
+      navigate(`/products?${params.toString()}`, { state: { quizResults: finalAnswers } });
+      setStep(0);
+      setAnswers({});
     }
   };
 

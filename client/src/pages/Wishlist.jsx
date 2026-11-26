@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   Heart, ShoppingCart, ArrowRight, Trash2, SlidersHorizontal,
-  ArrowUpDown, Scale, Sparkles, AlertCircle, Laptop, Cpu, Check
+  ArrowUpDown, Scale, Sparkles, AlertCircle, Laptop, Cpu, Check, Monitor, Headphones
 } from 'lucide-react'
 import { useWishlist } from '../context/WishlistContext.jsx'
 import { useToast } from '../context/ToastContext.jsx'
@@ -14,10 +14,10 @@ import { staggerContainer, fadeSlideUp, EASE_PREMIUM } from '../utils/motion.js'
 import { formatPrice } from '../utils/formatPrice.js'
 
 const QUICK_CATEGORIES = [
-  { label: 'Laptop Gaming', path: '/products?category=gaming', icon: '🎮' },
-  { label: 'Đồ Họa - Kỹ Thuật', path: '/products?category=do-hoa', icon: '🎨' },
-  { label: 'Mỏng Nhẹ - Doanh Nhân', path: '/products?category=mong-nhe', icon: '💼' },
-  { label: 'Học Tập - Văn Phòng', path: '/products?category=hoc-tap', icon: '📚' },
+  { label: 'Laptop AI & Gaming', path: '/products?category=laptop', icon: Laptop },
+  { label: 'Linh Kiện PC', path: '/products?category=linhkien', icon: Cpu },
+  { label: 'Màn Hình Đồ Họa', path: '/products?category=monitor', icon: Monitor },
+  { label: 'Phụ Kiện & Gear', path: '/products?category=accessory', icon: Headphones },
 ]
 
 export default function Wishlist() {
@@ -250,16 +250,19 @@ export default function Wishlist() {
               Gợi ý danh mục thịnh hành
             </p>
             <div className="grid grid-cols-2 gap-2.5">
-              {QUICK_CATEGORIES.map(cat => (
-                <Link
-                  key={cat.label}
-                  to={cat.path}
-                  className="flex items-center gap-2.5 p-3 rounded-xl bg-white dark:bg-slate-800 border border-surface-200 dark:border-slate-700 text-xs font-bold text-ink dark:text-slate-200 hover:border-brand hover:text-brand dark:hover:text-cyan-400 hover:shadow-sm transition-all"
-                >
-                  <span className="text-base">{cat.icon}</span>
-                  <span>{cat.label}</span>
-                </Link>
-              ))}
+              {QUICK_CATEGORIES.map(cat => {
+                const IconComp = cat.icon
+                return (
+                  <Link
+                    key={cat.label}
+                    to={cat.path}
+                    className="flex items-center gap-2.5 p-3 rounded-xl bg-white dark:bg-slate-800 border border-surface-200 dark:border-slate-700 text-xs font-bold text-ink dark:text-slate-200 hover:border-brand hover:text-brand dark:hover:text-cyan-400 hover:shadow-sm transition-all"
+                  >
+                    <IconComp className="h-4 w-4 text-brand dark:text-cyan-400 shrink-0" />
+                    <span>{cat.label}</span>
+                  </Link>
+                )
+              })}
             </div>
           </div>
         </motion.div>

@@ -10,12 +10,12 @@ import { RefreshCw, Search } from 'lucide-react'
 
 // Well-spaced coordinates avoiding any overlapping or clustering
 const HOTSPOT_DEFS = [
-  { id: 'cpu',         label: 'Bộ Xử Lý (CPU)',     pos: [-0.15, 0.44, -0.10], desc: 'Socket AM5 / LGA1700' },
-  { id: 'gpu',         label: 'Card VGA Đồ Họa',   pos: [0.05, -0.10, 0.25],  desc: 'Khe PCIe 4.0/5.0 x16' },
-  { id: 'cpu_cooler',  label: 'Tản Nhiệt Khí/Nước', pos: [0.00, 0.88, 0.00],   desc: 'Radiator 360mm / Quạt ARGB' },
-  { id: 'ram',         label: 'Bộ Nhớ RAM',        pos: [0.18, 0.44, -0.10],  desc: 'Kênh đôi Dual-Channel' },
-  { id: 'storage',     label: 'Ổ Cứng SSD M.2',    pos: [-0.12, 0.04, -0.25], desc: 'NVMe PCIe Gen 4x4' },
-  { id: 'psu',         label: 'Bộ Nguồn PSU',      pos: [-0.45, -0.85, 0.10], desc: 'Khoang nguồn độc lập' },
+  { id: 'cpu',         label: 'Bộ Xử Lý (CPU)',     pos: [-0.50, 0.44, -0.35], desc: 'Socket AM5 / LGA1700' },
+  { id: 'gpu',         label: 'Card VGA Đồ Họa',   pos: [-0.18, -0.18, 0.14], desc: 'Khe PCIe 5.0 x16' },
+  { id: 'cpu_cooler',  label: 'Tản Nhiệt AIO 360',  pos: [-0.08, 1.00, 0.05],  desc: 'Radiator 360mm & 3 Fan ARGB' },
+  { id: 'ram',         label: 'Bộ Nhớ RAM DDR5',    pos: [-0.10, 0.44, -0.24], desc: 'Kênh đôi Dual-Channel RGB' },
+  { id: 'storage',     label: 'Ổ Cứng SSD M.2',     pos: [-0.46, 0.14, -0.38], desc: 'NVMe PCIe Gen 4x4' },
+  { id: 'psu',         label: 'Bộ Nguồn PSU',       pos: [-0.64, -0.92, 0.25], desc: 'Khoang nguồn ATX 3.0' },
 ]
 
 function formatPrice(v) {

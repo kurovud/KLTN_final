@@ -1,0 +1,242 @@
+[
+  {
+    "category": "1. Kiến trúc",
+    "test_id": "ARCH-UT-01",
+    "test_type": "Unit Test",
+    "title": "Sinh mã thanh toán chuẩn DH{id:06d} và nội dung chuyển khoản",
+    "status": "PASS",
+    "evidence": "Order #1 -> paymentCode='DH000001', transferContent='THANHTOAN DH000001'"
+  },
+  {
+    "category": "1. Kiến trúc",
+    "test_id": "ARCH-UT-02",
+    "test_type": "Unit Test",
+    "title": "Bộ phân tích Regex extract_order_from_payload (có dấu cách, dính chữ, không mã)",
+    "status": "PASS",
+    "evidence": "'THANHTOAN DH000001'->'DH000001', 'THANHTOANDH1'->'DH000001', 'KHONG CO MA'->None"
+  },
+  {
+    "category": "1. Kiến trúc",
+    "test_id": "ARCH-UT-03",
+    "test_type": "Unit Test",
+    "title": "Hàm đối chiếu tài khoản nhận verify_receiving_account với mask 035*****308",
+    "status": "PASS",
+    "evidence": "03512345308 -> True, 035*****308 -> True, 99999999999 -> False"
+  },
+  {
+    "category": "1. Kiến trúc",
+    "test_id": "ARCH-UT-04",
+    "test_type": "Unit Test",
+    "title": "Hàm parse_webhook_payload hỗ trợ cả JSON và Form URL-encoded",
+    "status": "PASS",
+    "evidence": "JSON id=101, Form id=102"
+  },
+  {
+    "category": "1. Kiến trúc",
+    "test_id": "ARCH-IT-05",
+    "test_type": "Integration Test",
+    "title": "Tương thích ngược với Order Service & Checkout hiện có (COD + Bank QR)",
+    "status": "PASS",
+    "evidence": "COD Order #105 & Bank Order #106 (DH000106) tạo thành công"
+  },
+  {
+    "category": "2. Bảo mật",
+    "test_id": "SEC-IT-01",
+    "test_type": "Integration Test",
+    "title": "Kiểm tra rò rỉ SEPAY_API_TOKEN / SEPAY_WEBHOOK_SECRET ở Frontend bundle & Public API",
+    "status": "PASS",
+    "evidence": "Quét toàn bộ client/dist/ (0 rò rỉ); GET /api/v1/payments/config (HTTP 200) không chứa secret"
+  },
+  {
+    "category": "2. Bảo mật",
+    "test_id": "SEC-IT-02",
+    "test_type": "Integration Test",
+    "title": "Chặn Webhook không có header xác thực (X-SePay-Signature / Authorization)",
+    "status": "PASS",
+    "evidence": "HTTP 401 - Thiếu thông tin xác thực Webhook (X-SePay-Signature hoặc Authorization)"
+  },
+  {
+    "category": "2. Bảo mật",
+    "test_id": "SEC-IT-03",
+    "test_type": "Integration Test",
+    "title": "Chống giả mạo Webhook (Forged HMAC-SHA256 signature & Tampered body)",
+    "status": "PASS",
+    "evidence": "HTTP 401 - Chữ ký HMAC-SHA256 (X-SePay-Signature) không hợp lệ"
+  },
+  {
+    "category": "2. Bảo mật",
+    "test_id": "SEC-IT-04",
+    "test_type": "Integration Test",
+    "title": "Chống tấn công phát lại (Anti-Replay Attack) với X-SePay-Timestamp quá hạn (>300s)",
+    "status": "PASS",
+    "evidence": "HTTP 401 - Webhook timestamp đã hết hạn hoặc lệch quá 300s (Anti-Replay Protection)"
+  },
+  {
+    "category": "2. Bảo mật",
+    "test_id": "SEC-IT-05",
+    "test_type": "Integration Test",
+    "title": "Phân quyền RBAC: Chặn User thường tự gọi API đánh dấu PAID hoặc xem giao dịch Admin",
+    "status": "PASS",
+    "evidence": "resolve=403, admin/orders/status=403, admin/transactions=403 (Tất cả HTTP 403 Forbidden)"
+  },
+  {
+    "category": "3. Giao dịch",
+    "test_id": "TX-SB-01",
+    "test_type": "Sandbox Test",
+    "title": "Giao dịch đúng số tiền (Exact Amount)",
+    "status": "PASS",
+    "evidence": "Order #106 (DH000106): 3,790,000đ -> paymentStatus='paid', verificationStatus='matched_paid'"
+  },
+  {
+    "category": "2. Bảo mật",
+    "test_id": "SEC-IT-06",
+    "test_type": "Integration Test",
+    "title": "Chặn khách hàng tự ý hủy đơn hàng sau khi đơn đã thanh toán (PAID)",
+    "status": "PASS",
+    "evidence": "HTTP 400 - Đơn hàng đã ghi nhận thanh toán qua SePay không thể tự hủy trực tiếp. Vui lòng liên hệ CSKH để được hỗ trợ hoàn tiền."
+  },
+  {
+    "category": "3. Giao dịch",
+    "test_id": "TX-SB-02",
+    "test_type": "Sandbox Test",
+    "title": "Giao dịch thiếu tiền (Underpayment) -> không đánh dấu PAID",
+    "status": "PASS",
+    "evidence": "Order #107: nhận 500,000/3,790,000đ -> paymentStatus='partially_paid'"
+  },
+  {
+    "category": "3. Giao dịch",
+    "test_id": "TX-SB-03",
+    "test_type": "Sandbox Test",
+    "title": "Giao dịch thừa tiền (Overpayment) -> gắn cờ overpaid_review & review_required chờ Admin kiểm tra",
+    "status": "PASS",
+    "evidence": "Order #108: nhận 3,990,000/3,790,000đ -> verificationStatus='overpaid_review', paymentStatus='review_required'"
+  },
+  {
+    "category": "3. Giao dịch",
+    "test_id": "TX-SB-04",
+    "test_type": "Sandbox Test",
+    "title": "Giao dịch sai nội dung chuyển khoản -> lưu unmatched_order, không tự gán đơn",
+    "status": "PASS",
+    "evidence": "sepayId=8645718 -> verificationStatus='unmatched_order', chờ Admin đối soát"
+  },
+  {
+    "category": "3. Giao dịch",
+    "test_id": "TX-SB-05",
+    "test_type": "Sandbox Test",
+    "title": "Giao dịch có mã thanh toán nhưng đơn hàng không tồn tại (DH999999)",
+    "status": "PASS",
+    "evidence": "sepayId=8645728, code='DH999999' -> verificationStatus='unmatched_order', không crash backend"
+  },
+  {
+    "category": "3. Giao dịch",
+    "test_id": "TX-SB-06",
+    "test_type": "Sandbox Test",
+    "title": "Giao dịch sai tài khoản nhận (111122223333 != 035*****308)",
+    "status": "PASS",
+    "evidence": "sepayId=8645738 -> verificationStatus='account_mismatch', không cộng tiền vào đơn"
+  },
+  {
+    "category": "3. Giao dịch",
+    "test_id": "TX-SB-07",
+    "test_type": "Sandbox Test",
+    "title": "Đơn hàng đã hủy nhưng khách vẫn chuyển khoản -> gắn cờ cancelled_order_review, không tự khôi phục đơn",
+    "status": "PASS",
+    "evidence": "Order #109 (cancelled) -> verificationStatus='cancelled_order_review'"
+  },
+  {
+    "category": "3. Giao dịch",
+    "test_id": "TX-SB-08",
+    "test_type": "Sandbox Test",
+    "title": "Giao dịch trùng & Webhook gửi lặp lại 3 lần (Idempotency Retry)",
+    "status": "PASS",
+    "evidence": "sepayId=8645688 gửi lặp 3 lần -> duplicate=True, paidAmount giữ nguyên 3,790,000đ, số bản ghi=1"
+  },
+  {
+    "category": "3. Giao dịch",
+    "test_id": "TX-SB-09",
+    "test_type": "Sandbox Test",
+    "title": "Webhook gửi đồng thời (10 luồng song song cùng lúc - Race Condition Test)",
+    "status": "PASS",
+    "evidence": "10 luồng đồng thời -> 1 xử lý gốc + 9 chặn duplicate; paidAmount=3,790,000đ (không nhân đôi tiền)"
+  },
+  {
+    "category": "3. Giao dịch",
+    "test_id": "TX-SB-10",
+    "test_type": "Sandbox Test",
+    "title": "2 giao dịch thanh toán từng phần gửi đồng thời cho cùng 1 đơn hàng",
+    "status": "PASS",
+    "evidence": "Order #111: 1,000,000đ + 2,790,000đ song song -> tổng đúng 3,790,000đ, paymentStatus='paid'"
+  },
+  {
+    "category": "4. Giao diện",
+    "test_id": "UI-IT-01",
+    "test_type": "Integration Test",
+    "title": "Bảo toàn nguyên vẹn 100% ảnh QR tĩnh gốc (SHA-256 Binary Match trên disk & HTTP :8080)",
+    "status": "PASS",
+    "evidence": "SHA-256=74d426c9b0cba0f2... (46263 bytes) khớp 100% với ảnh gốc người dùng cung cấp"
+  },
+  {
+    "category": "4. Giao diện",
+    "test_id": "UI-IT-02",
+    "test_type": "Integration Test",
+    "title": "API cung cấp dữ liệu cho VietQRModal (Số tiền, Mã DH, Nội dung CK, Polling & Reload state)",
+    "status": "PASS",
+    "evidence": "GET /api/v1/payments/orders/107/info qua Nginx :8080 -> code=DH000107, paid=500,000đ, remaining=3,290,000đ"
+  },
+  {
+    "category": "5. Dữ liệu",
+    "test_id": "DATA-IT-01",
+    "test_type": "Integration Test",
+    "title": "Đối chiếu 4 chiều: SePay Transaction <-> Payment Transaction <-> Payment Info <-> Order & Audit Log",
+    "status": "PASS",
+    "evidence": "sepayId=8645688 <-> Order #106 (DH000106): amount=3,790,000đ, status='paid', auditLogId=#25 khớp tuyệt đối"
+  },
+  {
+    "category": "6. Vận hành",
+    "test_id": "OP-IT-01",
+    "test_type": "Integration Test",
+    "title": "Backend khởi động bình thường và phản hồi Healthcheck",
+    "status": "PASS",
+    "evidence": "GET /api/health -> HTTP 200 {'status': 'ok'}"
+  },
+  {
+    "category": "6. Vận hành",
+    "test_id": "OP-IT-02",
+    "test_type": "Integration Test",
+    "title": "Database Migration (database/schema_sepay.sql) thực thi trên PostgreSQL",
+    "status": "PASS",
+    "evidence": "Các bảng đã xác nhận trong PostgreSQL: orders, payment_audit_logs, sepay_transactions"
+  },
+  {
+    "category": "6. Vận hành",
+    "test_id": "OP-IT-03",
+    "test_type": "Integration Test",
+    "title": "Khả năng truy cập các Webhook Endpoints (/api/v1/payments/sepay/webhook & Root POST / qua Nginx :8080)",
+    "status": "PASS",
+    "evidence": "POST http://localhost:8080/ (Form URL-encoded) -> HTTP 200, Order #107 bù đủ tiền lên 'paid'"
+  },
+  {
+    "category": "6. Vận hành",
+    "test_id": "OP-IT-04",
+    "test_type": "Integration Test",
+    "title": "Cơ chế đối soát chủ động (Reconciliation) & Nhật ký kiểm toán (Audit Logging)",
+    "status": "PASS",
+    "evidence": "POST /api/v1/payments/admin/reconcile -> HTTP 200, totalTransactions=19, matchedPaid=7"
+  },
+  {
+    "category": "7. Thực tế & Production",
+    "test_id": "REAL-BANK-01",
+    "test_type": "Real Bank Transaction Test",
+    "title": "Giao dịch chuyển khoản tiền thật qua App Ngân hàng tới TK MB Bank 035*****308 (VU HAI DANG)",
+    "status": "NOT TESTED",
+    "evidence": "Tuân thủ nghiêm ngặt quy tắc: 'Không tự thực hiện giao dịch tiền thật khi chưa có sự đồng ý của người quản lý'. Cần người quản lý quét QR chuyển khoản thử nghiệm để nghiệm thu."
+  },
+  {
+    "category": "7. Thực tế & Production",
+    "test_id": "PROD-VERIFY-01",
+    "test_type": "Production Verification",
+    "title": "Kiểm tra chứng chỉ HTTPS Production & kết nối SePay API thật với SEPAY_API_TOKEN Production",
+    "status": "BLOCKED",
+    "evidence": "Môi trường hiện tại đang chạy Docker cục bộ (localhost:8080, SEPAY_MODE=sandbox, SEPAY_API_TOKEN rỗng). Để verify Production cần bật tunnel/domain HTTPS công khai và cấu hình SEPAY_API_TOKEN thật từ my.sepay.vn."
+  }
+]

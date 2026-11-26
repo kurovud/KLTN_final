@@ -3,7 +3,8 @@ import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
   User, Mail, Lock, Eye, EyeOff,
-  CheckCircle2, AlertCircle, Save, Shield, Award, Sparkles
+  CheckCircle2, AlertCircle, Save, Shield, Award, Sparkles,
+  Phone, MapPin
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext.jsx'
 import { useToast } from '../context/ToastContext.jsx'
@@ -26,6 +27,8 @@ export default function Profile() {
 
   // Profile form
   const [fullName, setFullName] = useState(user?.fullName || '')
+  const [phone, setPhone] = useState(user?.phone || '')
+  const [address, setAddress] = useState(user?.addresses?.[0] || '')
   const [profileMsg, setProfileMsg] = useState(null) // { type: 'ok' | 'err', text }
   const [profileLoading, setProfileLoading] = useState(false)
 
@@ -48,10 +51,22 @@ export default function Profile() {
     setProfileLoading(true)
     setProfileMsg(null)
     try {
-      const updated = await AuthService.updateProfile({ fullName })
+      const updated = await AuthService.updateProfile({
+        fullName: fullName.trim(),
+        phone: phone.trim(),
+        address: address.trim()
+      })
       // Update in context
-      if (setUser) setUser(prev => ({ ...prev, fullName: updated.fullName }))
-      setProfileMsg({ type: 'ok', text: 'Cập nhật thông tin thành công!' })
+      if (setUser) {
+        setUser(prev => ({
+          ...prev,
+          fullName: updated.fullName,
+          phone: updated.phone,
+          addresses: updated.addresses
+        }))
+      }
+      setProfileMsg({ type: 'ok', text: 'Cập nhật thông tin khách hàng thành công!' })
+      addToast('Đã lưu thông tin khách hàng vào cơ sở dữ liệu', 'success')
     } catch (e) {
       setProfileMsg({ type: 'err', text: e?.response?.data?.detail || 'Cập nhật thất bại' })
     } finally {
@@ -287,12 +302,38 @@ export default function Profile() {
               />
               <p className="mt-1 text-xs text-ink-faint">Email không thể thay đổi</p>
             </div>
+            <div>
+              <label className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500 mb-2">
+                <Phone className="h-3.5 w-3.5" />
+                Số điện thoại liên hệ
+              </label>
+              <input
+                className="input"
+                value={phone}
+                onChange={e => setPhone(e.target.value)}
+                placeholder="VD: 0912345678"
+                type="tel"
+              />
+            </div>
+            <div>
+              <label className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500 mb-2">
+                <MapPin className="h-3.5 w-3.5" />
+                Địa chỉ nhận hàng mặc định
+              </label>
+              <textarea
+                className="input resize-none"
+                rows="2"
+                value={address}
+                onChange={e => setAddress(e.target.value)}
+                placeholder="Số nhà, tên đường, phường/xã, quận/huyện, tỉnh/thành phố..."
+              />
+            </div>
             <button
               type="submit"
               className="btn btn-primary"
               disabled={profileLoading}
             >
-              {profileLoading ? 'Đang lưu...' : 'Lưu thay đổi'}
+              {profileLoading ? 'Đang lưu...' : 'Lưu thông tin khách hàng'}
             </button>
           </form>
         </motion.div>

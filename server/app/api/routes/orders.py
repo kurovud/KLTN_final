@@ -12,11 +12,13 @@ from typing import Any, Optional
 from pydantic import Field
 
 class OrderItemRequest(BaseModel):
-    productId: int
+    productId: Any
     qty: int = Field(gt=0, le=1000)
 
 
 class OrderRequest(BaseModel):
+    fullName: Optional[str] = None
+    customerName: Optional[str] = None
     phone: str = Field(min_length=8, max_length=15)
     shippingAddress: str = Field(min_length=1)
     items: list[OrderItemRequest] = Field(min_length=1)
@@ -25,32 +27,43 @@ class OrderRequest(BaseModel):
     notes: Optional[str] = None
     usePoints: Any = 0
     couponCode: Optional[str] = None
+    giftCode: Optional[str] = None
 
 
 
 def serialize_order(order, products_map: dict | None = None):
     items_out = []
     for i in order.items:
+        unit_p = int(round(float(i.unit_price or 0)))
         item_data = {
             "productId": i.product_id,
             "qty": i.qty,
             "productName": i.product_name,
-            "unitPrice": i.unit_price,
-            "subtotal": i.unit_price * i.qty,
+            "unitPrice": unit_p,
+            "subtotal": unit_p * i.qty,
         }
         items_out.append(item_data)
 
+    payment_code = getattr(order, 'payment_code', '') or f"DH{int(order.id):06d}"
+    user_obj = store.get_user(order.user_id)
     return {
         "id": order.id,
+        "userId": order.user_id,
+        "customerName": user_obj.full_name if user_obj else "",
         "phone": order.phone,
         "shippingAddress": order.shipping_address,
         "status": order.status,
-        "totalPrice": order.total_price,
+        "totalPrice": int(round(float(order.total_price or 0))),
         "paymentMethod": order.payment_method,
+        "paymentCode": payment_code,
+        "transferContent": f"THANHTOAN {payment_code}",
+        "paymentStatus": getattr(order, 'payment_status', 'unpaid') or 'unpaid',
+        "paidAmount": int(round(float(getattr(order, 'paid_amount', 0) or 0))),
+        "paidAt": getattr(order, 'paid_at', '') or '',
         "createdAt": order.created_at,
         "note": getattr(order, 'note', ''),
         "couponCode": getattr(order, 'coupon_code', ''),
-        "discountAmount": getattr(order, 'discount_amount', 0),
+        "discountAmount": int(round(float(getattr(order, 'discount_amount', 0) or 0))),
         "pointsUsed": getattr(order, 'points_used', 0),
         "pointsEarned": getattr(order, 'points_earned', 0),
         "items": items_out,
@@ -59,18 +72,22 @@ def serialize_order(order, products_map: dict | None = None):
 
 @router.post("")
 async def create_order(payload: OrderRequest, current_user=Depends(get_current_user)):
-    # Kiểm tra mã giảm giá (nếu có) trước khi đụng tới tồn kho
+    # Kiểm tra mã giảm giá hoặc quà tặng đính kèm (nếu có) trước khi đụng tới tồn kho
     coupon = None
-    if payload.couponCode and payload.couponCode.strip():
-        coupon = store.get_coupon(payload.couponCode.strip())
-        if not coupon:
+    effective_code = (payload.couponCode or payload.giftCode or "").strip().upper()
+    if effective_code:
+        coupon = store.get_coupon(effective_code)
+        if not coupon and payload.couponCode:
             raise HTTPException(status_code=400, detail='Mã giảm giá không tồn tại')
-        if not coupon.is_active:
-            raise HTTPException(status_code=400, detail='Mã giảm giá đã hết hạn')
-    # Gộp các dòng trùng sản phẩm để không lách được kiểm tra tồn kho
+        if coupon and payload.couponCode and (not coupon.is_active or int(getattr(coupon, 'quantity', 100)) <= 0):
+            raise HTTPException(status_code=400, detail='Mã giảm giá đã hết lượt sử dụng hoặc hết hạn')
+    # Gộp các dòng trùng sản phẩm và phân giải ID linh hoạt (hỗ trợ int, string ID, SKU từ 3D Builder)
     merged: dict[int, int] = {}
     for item in payload.items:
-        merged[item.productId] = merged.get(item.productId, 0) + item.qty
+        prod = store.get_product(item.productId)
+        if not prod:
+            raise HTTPException(status_code=400, detail=f"Sản phẩm ID '{item.productId}' không tồn tại hoặc đã ngừng kinh doanh")
+        merged[prod.id] = merged.get(prod.id, 0) + item.qty
 
     # Bước 1: kiểm tra toàn bộ trước khi trừ kho (tránh trừ kho dở dang)
     for product_id, qty in merged.items():
@@ -104,10 +121,19 @@ async def create_order(payload: OrderRequest, current_user=Depends(get_current_u
     elif isinstance(payload.usePoints, (int, float)):
         points_to_use = int(payload.usePoints)
 
+    # Tự động đồng bộ thông tin người đặt (Họ tên, Số điện thoại, Địa chỉ giao hàng) vào hồ sơ của chính khách hàng đó trong DB
+    customer_full_name = (payload.fullName or payload.customerName or "").strip() or None
+    store.update_user_profile(
+        current_user.id,
+        full_name=customer_full_name,
+        phone=payload.phone.strip(),
+        address=payload.shippingAddress.strip(),
+    )
+
     order = store.create_order(
         current_user.id, 
-        payload.phone, 
-        payload.shippingAddress, 
+        payload.phone.strip(), 
+        payload.shippingAddress.strip(), 
         items, 
         payment_method=payload.paymentMethod,
         note=final_note,
@@ -124,6 +150,11 @@ async def cancel_order(order_id: int, current_user=Depends(get_current_user)):
         raise HTTPException(status_code=404, detail='Không tìm thấy đơn hàng')
     if order.user_id != current_user.id:
         raise HTTPException(status_code=403, detail='Bạn không có quyền hủy đơn này')
+    if getattr(order, 'payment_status', 'unpaid') in ('paid', 'partially_paid'):
+        raise HTTPException(
+            status_code=400,
+            detail='Đơn hàng đã ghi nhận thanh toán qua SePay không thể tự hủy trực tiếp. Vui lòng liên hệ CSKH để được hỗ trợ hoàn tiền.',
+        )
     if order.status not in ('pending', 'processing'):
         raise HTTPException(status_code=400, detail='Chỉ có thể hủy đơn đang chờ xử lý hoặc đang xử lý')
     updated = store.update_order_status(order_id, 'cancelled')

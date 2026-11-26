@@ -7,7 +7,7 @@ import { numberToVietnameseWords } from '../../utils/numberToVietnameseWords.js'
 
 const PAYMENT_LABELS = {
   cod: 'COD - Thanh toán tiền mặt khi nhận hàng',
-  bank: 'Chuyển khoản Ngân hàng (Vietcombank QR)',
+  bank: 'Chuyển khoản Ngân hàng (SePay VietQR MB Bank)',
   momo: 'Ví điện tử MoMo',
   vnpay: 'Cổng thanh toán VNPay',
 }
@@ -167,6 +167,14 @@ export default function InvoiceModal({ isOpen, onClose, order, currentUser }) {
               <div className="info-row">
                 <span className="info-label">Hình thức thanh toán:</span>
                 <span className="info-value font-medium text-slate-900">{PAYMENT_LABELS[order.paymentMethod] || order.paymentMethod || 'COD'}</span>
+              </div>
+              <div className="info-row">
+                <span className="info-label">Trạng thái thanh toán:</span>
+                <span className={`info-value font-bold ${order.paymentStatus === 'paid' ? 'text-emerald-700' : 'text-amber-700'}`}>
+                  {order.paymentStatus === 'paid'
+                    ? `ĐÃ THANH TOÁN ĐỦ QUA SEPAY (${order.paymentCode || `DH${String(order.id).padStart(6, '0')}`})`
+                    : 'Chờ thanh toán / Thanh toán khi nhận hàng'}
+                </span>
               </div>
               <div className="info-row">
                 <span className="info-label">Trạng thái đơn:</span>

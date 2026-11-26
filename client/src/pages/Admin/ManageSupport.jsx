@@ -75,8 +75,8 @@ export default function ManageSupport() {
       <div className='space-y-6'>
         <div className='flex flex-wrap items-center justify-between gap-4'>
           <div>
-            <h1 className='text-2xl font-black text-ink'>Quản lý Yêu cầu Đổi trả & Bảo hành</h1>
-            <p className='text-xs text-ink-muted mt-1'>
+            <h1 className='text-2xl font-black text-slate-900 dark:text-white'>Quản lý Yêu cầu Đổi trả & Bảo hành</h1>
+            <p className='text-xs text-slate-500 dark:text-slate-400 mt-1'>
               Tiếp nhận, xử lý và cập nhật tiến độ yêu cầu bảo hành, đổi mới 1 đổi 1 của khách hàng.
             </p>
           </div>
@@ -90,26 +90,26 @@ export default function ManageSupport() {
 
         {/* Stats */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="card p-4 bg-white border border-surface-200">
-            <p className="text-xs font-semibold uppercase text-ink-muted">Chờ Xử Lý</p>
+          <div className="card p-4 bg-white dark:bg-[#111624] border border-slate-200 dark:border-slate-800">
+            <p className="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">Chờ Xử Lý</p>
             <p className="text-2xl font-bold text-amber-500 mt-1">{pendingCount}</p>
           </div>
-          <div className="card p-4 bg-white border border-surface-200">
-            <p className="text-xs font-semibold uppercase text-ink-muted">Đang Tiếp Nhận</p>
-            <p className="text-2xl font-bold text-brand mt-1">{processingCount}</p>
+          <div className="card p-4 bg-white dark:bg-[#111624] border border-slate-200 dark:border-slate-800">
+            <p className="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">Đang Tiếp Nhận</p>
+            <p className="text-2xl font-bold text-brand dark:text-indigo-400 mt-1">{processingCount}</p>
           </div>
-          <div className="card p-4 bg-white border border-surface-200">
-            <p className="text-xs font-semibold uppercase text-ink-muted">Đã Xử Lý Xong</p>
-            <p className="text-2xl font-bold text-emerald-600 mt-1">{resolvedCount}</p>
+          <div className="card p-4 bg-white dark:bg-[#111624] border border-slate-200 dark:border-slate-800">
+            <p className="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">Đã Xử Lý Xong</p>
+            <p className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-1">{resolvedCount}</p>
           </div>
         </div>
       </div>
 
       {/* Filter and Search Bar */}
-      <div className='card p-4 flex flex-wrap items-center justify-between gap-4 bg-white border border-surface-200'>
+      <div className='card p-4 flex flex-wrap items-center justify-between gap-4 bg-white dark:bg-[#111624] border border-slate-200 dark:border-slate-800'>
         <div className='flex items-center gap-2 flex-1 min-w-[240px] max-w-md'>
           <div className='relative w-full'>
-            <Search className='absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-faint' />
+            <Search className='absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400' />
             <input
               type='text'
               value={search}
@@ -121,12 +121,12 @@ export default function ManageSupport() {
         </div>
 
         <div className='flex items-center gap-2 text-xs'>
-          <Filter className='h-4 w-4 text-ink-muted' />
-          <span className='font-semibold text-ink-muted'>Trạng thái:</span>
+          <Filter className='h-4 w-4 text-slate-400' />
+          <span className='font-semibold text-slate-500 dark:text-slate-400'>Trạng thái:</span>
           <select
             value={filterStatus}
             onChange={(e) => setFilterStatus(e.target.value)}
-            className='input py-1.5 px-3 text-xs bg-white'
+            className='input py-1.5 px-3 text-xs'
           >
             <option value='all'>Tất cả</option>
             <option value='pending'>Chờ xử lý</option>
@@ -138,19 +138,19 @@ export default function ManageSupport() {
       </div>
 
       {/* Tickets Table */}
-      <div className='card overflow-hidden border border-surface-200'>
+      <div className='card overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111624]'>
         {loading ? (
-          <div className='p-12 text-center text-xs text-ink-muted flex items-center justify-center gap-2'>
+          <div className='p-12 text-center text-xs text-slate-500 dark:text-slate-400 flex items-center justify-center gap-2'>
             <Loader2 className='h-5 w-5 animate-spin text-brand' /> Đang tải danh sách yêu cầu...
           </div>
         ) : filteredTickets.length === 0 ? (
-          <div className='p-12 text-center text-xs text-ink-muted'>
+          <div className='p-12 text-center text-xs text-slate-500 dark:text-slate-400'>
             Không tìm thấy yêu cầu hỗ trợ nào phù hợp.
           </div>
         ) : (
           <div className='overflow-x-auto'>
             <table className='w-full text-left text-xs md:text-sm'>
-              <thead className='bg-surface-50 border-b border-surface-200 text-ink-muted font-semibold'>
+              <thead className='bg-slate-50 dark:bg-slate-900/70 border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 font-semibold'>
                 <tr>
                   <th className='py-3.5 px-4'>Mã Ticket</th>
                   <th className='py-3.5 px-4'>Khách hàng</th>
@@ -161,16 +161,16 @@ export default function ManageSupport() {
                   <th className='py-3.5 px-4 text-right'>Hành động</th>
                 </tr>
               </thead>
-              <tbody className='divide-y divide-surface-100'>
+              <tbody className='divide-y divide-slate-100 dark:divide-slate-800'>
                 {filteredTickets.map((t) => {
                   const meta = STATUS_MAP[t.status] || { label: t.status || 'Chờ xử lý', cls: 'badge badge-warning' }
                   return (
-                    <tr key={t.id} className='hover:bg-surface-50/70 transition-colors'>
-                      <td className='py-3.5 px-4 font-mono font-bold text-ink'>#{t.id}</td>
-                      <td className='py-3.5 px-4 font-semibold text-ink'>{t.user_name || 'Khách hàng'}</td>
-                      <td className='py-3.5 px-4 font-mono text-brand font-semibold'>#{t.order_id || t.orderId}</td>
-                      <td className='py-3.5 px-4 font-medium text-ink'>{t.subject}</td>
-                      <td className='py-3.5 px-4 text-ink-muted max-w-xs line-clamp-2 text-xs'>
+                    <tr key={t.id} className='hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors'>
+                      <td className='py-3.5 px-4 font-mono font-bold text-slate-900 dark:text-white'>#{t.id}</td>
+                      <td className='py-3.5 px-4 font-semibold text-slate-900 dark:text-white'>{t.user_name || 'Khách hàng'}</td>
+                      <td className='py-3.5 px-4 font-mono text-brand dark:text-indigo-400 font-semibold'>#{t.order_id || t.orderId}</td>
+                      <td className='py-3.5 px-4 font-medium text-slate-900 dark:text-slate-200'>{t.subject}</td>
+                      <td className='py-3.5 px-4 text-slate-500 dark:text-slate-400 max-w-xs line-clamp-2 text-xs'>
                         {t.message}
                       </td>
                       <td className='py-3.5 px-4'>
@@ -181,7 +181,7 @@ export default function ManageSupport() {
                           disabled={updatingId === t.id}
                           value={t.status || 'pending'}
                           onChange={(e) => handleStatusChange(t.id, e.target.value)}
-                          className='input py-1 px-2 text-xs bg-white cursor-pointer'
+                          className='input py-1 px-2 text-xs cursor-pointer'
                         >
                           <option value='pending'>Chờ xử lý</option>
                           <option value='processing'>Đang xử lý</option>

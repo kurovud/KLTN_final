@@ -220,19 +220,32 @@ export default function Warranty() {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45, ease: EASE_PREMIUM }}
-        className="text-center space-y-3"
+        className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6"
       >
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 border border-brand-200 text-brand text-xs font-bold uppercase tracking-wider">
-          <ShieldCheck className="h-4 w-4" />
-          Trung Tâm Bảo Hành Điện Tử LAPTOPAI
+        <div className="space-y-2.5 max-w-2xl">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-cyan-400 text-xs font-extrabold uppercase tracking-wider">
+            <ShieldCheck className="h-4 w-4" />
+            Hệ Thống Bảo Hành Điện Tử Chính Hãng
+          </div>
+          <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
+            Tra Cứu Thời Hạn & Dịch Vụ Bảo Hành Phần Cứng
+          </h1>
+          <p className="text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed">
+            Kiểm tra thời hạn bảo hành chính hãng theo Số điện thoại mua hàng, Mã đơn hàng hoặc Số Serial (S/N). Hỗ trợ đổi mới 30 ngày đầu và tiếp nhận kỹ thuật On-site tận nơi.
+          </p>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-black text-ink tracking-tight">
-          Tra Cứu & Dịch Vụ Bảo Hành Chính Hãng
-        </h1>
-        <p className="text-ink-muted text-sm sm:text-base max-w-2xl mx-auto">
-          Tra cứu thông tin bảo hành điện tử nhanh chóng, minh bạch theo Số điện thoại hoặc Mã đơn hàng.
-          Cam kết bảo hành vàng 1 đổi 1 và hỗ trợ tận nhà.
-        </p>
+
+        <div className="shrink-0 flex flex-col gap-2 text-xs bg-slate-50 dark:bg-slate-800/70 p-4 rounded-xl border border-slate-200/80 dark:border-slate-700">
+          <span className="font-extrabold text-slate-900 dark:text-white uppercase tracking-wider text-[11px]">
+            Tổng đài kỹ thuật bảo hành
+          </span>
+          <span className="text-lg font-mono font-black text-blue-600 dark:text-cyan-400">
+            1900 6868 (Nhánh 2)
+          </span>
+          <span className="text-slate-500 dark:text-slate-400 text-[11px]">
+            Làm việc: 08:00 – 21:00 (Thứ 2 – Chủ Nhật)
+          </span>
+        </div>
       </motion.div>
 
       {/* ── Golden Warranty Badges (Interactive) ── */}
@@ -439,27 +452,27 @@ export default function Warranty() {
                 className="space-y-4"
               >
                 <div className="flex items-center justify-between">
-                  <h3 className="text-base font-bold text-ink">
+                  <h3 className="text-base font-bold text-slate-900 dark:text-white">
                     Kết quả tra cứu cho "{searchedQuery}": {results.length} thiết bị
                   </h3>
                   <button
                     onClick={() => { setResults(null); setSearchTerm('') }}
-                    className="text-xs text-ink-faint hover:text-ink"
+                    className="text-xs text-slate-400 hover:text-slate-900 dark:hover:text-white"
                   >
                     Xóa kết quả
                   </button>
                 </div>
 
                 {results.length === 0 ? (
-                  <div className="card p-10 text-center text-ink-muted border-dashed border-2 border-surface-200">
+                  <div className="card p-10 text-center text-slate-500 dark:text-slate-400 border-dashed border-2 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
                     <AlertCircle className="h-10 w-10 text-amber-500 mx-auto mb-2" />
-                    <h4 className="font-bold text-ink">Không tìm thấy thông tin bảo hành</h4>
-                    <p className="text-xs text-ink-muted mt-1 max-w-md mx-auto">
+                    <h4 className="font-bold text-slate-900 dark:text-white">Không tìm thấy thông tin bảo hành</h4>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-md mx-auto">
                       Vui lòng kiểm tra lại số điện thoại hoặc mã đơn hàng chính xác lúc bạn đặt mua tại LAPTOPAI.
                       Nếu bạn vừa mua tại cửa hàng, dữ liệu có thể cần 2 - 4 tiếng để đồng bộ.
                     </p>
                     <div className="mt-4 flex justify-center gap-3">
-                      <a href="tel:19001234" className="btn btn-outline btn-sm">Gọi tổng đài hỗ trợ 1900 1234</a>
+                      <a href="tel:19006868" className="btn btn-outline btn-sm">Gọi tổng đài hỗ trợ 1900 6868</a>
                       <button onClick={() => setActiveTab('request')} className="btn btn-primary btn-sm">
                         Đăng ký hỗ trợ bảo hành
                       </button>
@@ -577,28 +590,28 @@ export default function Warranty() {
           transition={{ duration: 0.35, ease: EASE_PREMIUM }}
           className="space-y-6"
         >
-          <div className="card p-6 md:p-8 bg-white border border-surface-200">
-            <h2 className="text-xl font-black text-ink mb-2">Thời Hạn Bảo Hành Tiêu Chuẩn Các Hãng</h2>
-            <p className="text-sm text-ink-muted mb-6">
+          <div className="card p-6 md:p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <h2 className="text-xl font-black text-slate-900 dark:text-white mb-2">Thời Hạn Bảo Hành Tiêu Chuẩn Các Hãng</h2>
+            <p className="text-sm text-slate-500 dark:text-slate-400 mb-6">
               LAPTOPAI là đại lý ủy quyền chính thức của các thương hiệu máy tính hàng đầu thế giới. Mọi sản phẩm đều được hưởng chế độ bảo hành chuẩn hãng.
             </p>
 
             <div className="grid gap-4 md:grid-cols-2">
               {BRAND_WARRANTY.map((item, idx) => (
-                <div key={idx} className="p-4 rounded-2xl border border-surface-200 bg-surface-50/60 hover:border-brand-200 transition-colors space-y-2">
+                <div key={idx} className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40 hover:border-brand-200 dark:hover:border-indigo-500/40 transition-colors space-y-2">
                   <div className="flex items-center justify-between">
-                    <h3 className="font-bold text-sm md:text-base text-ink">{item.brand}</h3>
+                    <h3 className="font-bold text-sm md:text-base text-slate-900 dark:text-white">{item.brand}</h3>
                     <span className="badge badge-brand font-bold text-xs">{item.time}</span>
                   </div>
-                  <p className="text-xs text-ink-muted leading-relaxed">{item.detail}</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">{item.detail}</p>
                 </div>
               ))}
             </div>
 
-            <div className="mt-8 p-4 rounded-2xl bg-brand-50 border border-brand-100 flex items-start gap-3">
+            <div className="mt-8 p-4 rounded-2xl bg-brand-50 dark:bg-indigo-500/10 border border-brand-100 dark:border-indigo-500/20 flex items-start gap-3">
               <Sparkles className="h-5 w-5 text-brand shrink-0 mt-0.5" />
-              <div className="text-xs md:text-sm text-ink-light space-y-1">
-                <p className="font-bold text-brand">Đặc quyền Bảo Dưỡng Miễn Phí Trọn Đời</p>
+              <div className="text-xs md:text-sm text-slate-600 dark:text-slate-300 space-y-1">
+                <p className="font-bold text-brand dark:text-indigo-400">Đặc quyền Bảo Dưỡng Miễn Phí Trọn Đời</p>
                 <p className="leading-relaxed">
                   Tất cả khách hàng mua Laptop hoặc PC tại LAPTOPAI đều được hỗ trợ vệ sinh linh kiện, hút bụi, thổi bụi và tra keo tản nhiệt cao cấp hoàn toàn miễn phí trọn đời sản phẩm.
                 </p>
@@ -622,29 +635,29 @@ export default function Warranty() {
           transition={{ duration: 0.35, ease: EASE_PREMIUM }}
           className="space-y-6"
         >
-          <div className="card p-6 md:p-8 bg-white border border-surface-200 space-y-6">
+          <div className="card p-6 md:p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-6">
             <div>
-              <h2 className="text-xl font-black text-ink mb-1">Mạng Lưới Tiếp Nhận & Trung Tâm Bảo Hành</h2>
-              <p className="text-sm text-ink-muted">
+              <h2 className="text-xl font-black text-slate-900 dark:text-white mb-1">Mạng Lưới Tiếp Nhận & Trung Tâm Bảo Hành</h2>
+              <p className="text-sm text-slate-500 dark:text-slate-400">
                 Quý khách có thể mang trực tiếp thiết bị đến các Showroom và Trung tâm kỹ thuật của LAPTOPAI dưới đây để được hỗ trợ kiểm tra nhanh:
               </p>
             </div>
 
             <div className="grid md:grid-cols-3 gap-5">
               {WARRANTY_CENTERS.map((c, idx) => (
-                <div key={idx} className="p-5 rounded-2xl border border-surface-200 bg-white hover:border-brand transition-colors space-y-3 flex flex-col justify-between">
+                <div key={idx} className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800/50 hover:border-brand transition-colors space-y-3 flex flex-col justify-between">
                   <div className="space-y-2">
                     <span className="badge badge-brand text-[11px] font-bold">{c.city}</span>
-                    <h3 className="font-bold text-base text-ink">{c.name}</h3>
-                    <p className="text-xs text-ink-muted flex items-start gap-1.5">
+                    <h3 className="font-bold text-base text-slate-900 dark:text-white">{c.name}</h3>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 flex items-start gap-1.5">
                       <MapPin className="h-4 w-4 text-brand shrink-0 mt-0.5" />
                       <span>{c.address}</span>
                     </p>
-                    <p className="text-xs text-ink-muted flex items-center gap-1.5">
+                    <p className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
                       <Phone className="h-3.5 w-3.5 text-brand shrink-0" />
-                      <a href={`tel:${c.phone.replace(/\s/g, '')}`} className="hover:text-brand font-semibold">{c.phone}</a>
+                      <a href={`tel:${c.phone.replace(/\s/g, '')}`} className="hover:text-brand font-semibold text-slate-800 dark:text-slate-200">{c.phone}</a>
                     </p>
-                    <p className="text-xs text-ink-muted flex items-center gap-1.5">
+                    <p className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
                       <Clock className="h-3.5 w-3.5 text-brand shrink-0" />
                       <span>{c.time}</span>
                     </p>
@@ -663,10 +676,10 @@ export default function Warranty() {
             </div>
 
             {/* Home pickup banner */}
-            <div className="p-5 rounded-2xl border border-dashed border-brand-300 bg-surface-50 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="p-5 rounded-2xl border border-dashed border-brand-300 dark:border-indigo-500/40 bg-slate-50 dark:bg-slate-800/40 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="space-y-1 text-center sm:text-left">
-                <h4 className="font-bold text-sm text-ink">Bạn ở xa hoặc bận công việc không thể đến trực tiếp?</h4>
-                <p className="text-xs text-ink-muted">
+                <h4 className="font-bold text-sm text-slate-900 dark:text-white">Bạn ở xa hoặc bận công việc không thể đến trực tiếp?</h4>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   LAPTOPAI hỗ trợ nhân viên giao nhận đến tận nơi lấy máy bảo hành miễn phí trên phạm vi toàn quốc.
                 </p>
               </div>
@@ -689,11 +702,11 @@ export default function Warranty() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35, ease: EASE_PREMIUM }}
-          className="card p-6 md:p-8 bg-white border border-surface-200 max-w-2xl mx-auto space-y-6"
+          className="card p-6 md:p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 max-w-2xl mx-auto space-y-6"
         >
           <div>
-            <h2 className="text-xl font-black text-ink mb-1">Đăng Ký Yêu Cầu Bảo Hành / Đổi Trả</h2>
-            <p className="text-xs text-ink-muted">
+            <h2 className="text-xl font-black text-slate-900 dark:text-white mb-1">Đăng Ký Yêu Cầu Bảo Hành / Đổi Trả</h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               Điền thông tin sự cố bên dưới. Bộ phận kỹ thuật LAPTOPAI sẽ tiếp nhận và phản hồi xử lý trong vòng 2 giờ.
             </p>
           </div>
@@ -701,7 +714,7 @@ export default function Warranty() {
           <form onSubmit={handleCreateTicket} className="space-y-4">
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold text-ink uppercase mb-1.5">
+                <label className="block text-xs font-bold text-slate-900 dark:text-slate-200 uppercase mb-1.5">
                   Mã đơn hàng *
                 </label>
                 <input
@@ -714,7 +727,7 @@ export default function Warranty() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-ink uppercase mb-1.5">
+                <label className="block text-xs font-bold text-slate-900 dark:text-slate-200 uppercase mb-1.5">
                   Số điện thoại liên hệ *
                 </label>
                 <input
@@ -728,13 +741,13 @@ export default function Warranty() {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-ink uppercase mb-1.5">
+              <label className="block text-xs font-bold text-slate-900 dark:text-slate-200 uppercase mb-1.5">
                 Loại yêu cầu hỗ trợ
               </label>
               <select
                 value={ticketForm.subject}
                 onChange={(e) => setTicketForm({ ...ticketForm, subject: e.target.value })}
-                className="input text-sm py-2 bg-white"
+                className="input text-sm py-2"
               >
                 <option value="Yêu cầu bảo hành phần cứng">Bảo hành phần cứng (Lỗi máy, không lên nguồn, sọc màn hình)</option>
                 <option value="Yêu cầu 1 đổi 1 trong 30 ngày">Đổi mới 1 đổi 1 trong 30 ngày đầu</option>
@@ -747,7 +760,7 @@ export default function Warranty() {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-ink uppercase mb-1.5">
+              <label className="block text-xs font-bold text-slate-900 dark:text-slate-200 uppercase mb-1.5">
                 Mô tả chi tiết sự cố gặp phải *
               </label>
               <textarea
@@ -771,33 +784,33 @@ export default function Warranty() {
               </button>
             </div>
 
-            <p className="text-[11px] text-ink-faint text-center">
-              Quý khách cũng có thể liên hệ trực tiếp hotline kỹ thuật: <a href="tel:19001234" className="text-brand font-bold">1900 1234 (Phím 2)</a>
+            <p className="text-[11px] text-slate-400 text-center">
+              Quý khách cũng có thể liên hệ trực tiếp hotline kỹ thuật: <a href="tel:19006868" className="text-brand font-bold">1900 6868 (Phím 2)</a>
             </p>
           </form>
         </motion.div>
       )}
 
       {/* ── FAQ Quick Accordion ── */}
-      <div className="card p-6 md:p-8 bg-surface-50 border border-surface-200 space-y-4">
-        <h3 className="font-bold text-base text-ink flex items-center gap-2">
+      <div className="card p-6 md:p-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+        <h3 className="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
           <ShieldAlert className="h-5 w-5 text-brand" /> Các Câu Hỏi Thường Gặp Về Bảo Hành
         </h3>
-        <div className="grid md:grid-cols-2 gap-4 text-xs text-ink-muted leading-relaxed">
-          <div className="p-3.5 bg-white rounded-xl border border-surface-100 space-y-1">
-            <p className="font-bold text-ink">Bảo hành mất bao lâu thời gian?</p>
+        <div className="grid md:grid-cols-2 gap-4 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+          <div className="p-3.5 bg-white dark:bg-slate-800/60 rounded-xl border border-slate-200/70 dark:border-slate-800 space-y-1">
+            <p className="font-bold text-slate-900 dark:text-white">Bảo hành mất bao lâu thời gian?</p>
             <p>Thông thường các lỗi linh kiện cơ bản xử lý trong 24 - 48 giờ. Nếu phải gửi hãng thẩm định chuyên sâu, thời gian từ 3 - 7 ngày làm việc.</p>
           </div>
-          <div className="p-3.5 bg-white rounded-xl border border-surface-100 space-y-1">
-            <p className="font-bold text-ink">Máy xách tay có được bảo hành không?</p>
+          <div className="p-3.5 bg-white dark:bg-slate-800/60 rounded-xl border border-slate-200/70 dark:border-slate-800 space-y-1">
+            <p className="font-bold text-slate-900 dark:text-white">Máy xách tay có được bảo hành không?</p>
             <p>LAPTOPAI chỉ kinh doanh sản phẩm phân phối chính hãng 100% đầy đủ hóa đơn VAT, được bảo hành tại tất cả TTBH ủy quyền tại Việt Nam.</p>
           </div>
-          <div className="p-3.5 bg-white rounded-xl border border-surface-100 space-y-1">
-            <p className="font-bold text-ink">Mất phiếu mua hàng có được bảo hành không?</p>
+          <div className="p-3.5 bg-white dark:bg-slate-800/60 rounded-xl border border-slate-200/70 dark:border-slate-800 space-y-1">
+            <p className="font-bold text-slate-900 dark:text-white">Mất phiếu mua hàng có được bảo hành không?</p>
             <p>Có. LAPTOPAI áp dụng bảo hành điện tử theo Số điện thoại và Số Serial Number (Service Tag) lưu trên hệ thống, không bắt buộc giữ hóa đơn giấy.</p>
           </div>
-          <div className="p-3.5 bg-white rounded-xl border border-surface-100 space-y-1">
-            <p className="font-bold text-ink">Tôi có được mượn máy khác dùng không?</p>
+          <div className="p-3.5 bg-white dark:bg-slate-800/60 rounded-xl border border-slate-200/70 dark:border-slate-800 space-y-1">
+            <p className="font-bold text-slate-900 dark:text-white">Tôi có được mượn máy khác dùng không?</p>
             <p>Có. Với cam kết Zero-Downtime, nếu sản phẩm cần gửi bảo hành hãng quá 7 ngày, LAPTOPAI cung cấp máy tương đương để bạn làm việc.</p>
           </div>
         </div>

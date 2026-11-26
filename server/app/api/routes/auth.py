@@ -1,8 +1,9 @@
+import time
 from datetime import datetime, timedelta, timezone
-from typing import Optional
+from typing import Dict, List, Optional
 
 import jwt
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, Field
 
@@ -56,14 +57,39 @@ def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(securit
 
 
 def serialize_user(user):
+    user_orders = sorted(
+        store.list_orders_for_user(user.id),
+        key=lambda o: o.id,
+        reverse=True,
+    )
+    latest_order = user_orders[0] if user_orders else None
+
+    phone = (getattr(user, "phone", "") or "").strip()
+    addresses = list(getattr(user, "addresses", []) or [])
+
+    if latest_order:
+        if not phone and getattr(latest_order, "phone", ""):
+            phone = latest_order.phone.strip()
+            user.phone = phone
+        if getattr(latest_order, "shipping_address", ""):
+            latest_addr = latest_order.shipping_address.strip()
+            if latest_addr and latest_addr not in addresses:
+                addresses.insert(0, latest_addr)
+                user.addresses = addresses
+
     return {
         "id": user.id,
         "email": user.email,
         "fullName": user.full_name,
         "role": user.role,
         "createdAt": user.created_at,
-        "points": getattr(user, 'points', 0),
-        "addresses": getattr(user, 'addresses', []),
+        "points": int(getattr(user, "points", 0) or 0),
+        "phone": phone,
+        "addresses": addresses,
+        "lastOrderPhone": latest_order.phone if latest_order else phone,
+        "lastOrderAddress": latest_order.shipping_address if latest_order else (addresses[0] if addresses else ""),
+        "lastPaymentMethod": latest_order.payment_method if latest_order else "bank",
+        "ordersCount": len(user_orders),
     }
 
 
@@ -73,11 +99,32 @@ def require_admin(current_user=Depends(get_current_user)):
     return current_user
 
 
+# Chống tấn công Brute-Force đăng nhập: Tối đa 5 lần thử sai liên tiếp trong 60 giây cho mỗi Email/IP
+_LOGIN_ATTEMPTS: Dict[str, List[float]] = {}
+_MAX_LOGIN_ATTEMPTS = 5
+_LOCKOUT_SECONDS = 60
+
+
 @router.post("/login")
-async def login(payload: LoginRequest):
+async def login(payload: LoginRequest, request: Request):
+    client_ip = request.client.host if request.client else "unknown"
+    attempt_key = f"{payload.email.strip().lower()}:{client_ip}"
+    now_ts = time.time()
+    recent_failures = [ts for ts in _LOGIN_ATTEMPTS.get(attempt_key, []) if now_ts - ts < _LOCKOUT_SECONDS]
+    if len(recent_failures) >= _MAX_LOGIN_ATTEMPTS:
+        wait_sec = max(1, int(_LOCKOUT_SECONDS - (now_ts - recent_failures[0])))
+        raise HTTPException(
+            status_code=429,
+            detail=f"Tài khoản tạm khóa bảo mật {wait_sec} giây do nhập sai mật khẩu quá {_MAX_LOGIN_ATTEMPTS} lần liên tiếp.",
+        )
+
     user = store.find_user_by_email(payload.email)
     if not user or not verify_password(payload.password, user.password):
+        recent_failures.append(now_ts)
+        _LOGIN_ATTEMPTS[attempt_key] = recent_failures
         raise HTTPException(status_code=400, detail="Email hoặc mật khẩu không đúng")
+
+    _LOGIN_ATTEMPTS.pop(attempt_key, None)
     token = create_token(user.id, user.role)
     return {"token": token, "user": serialize_user(user)}
 
@@ -102,7 +149,7 @@ async def me(current_user=Depends(get_current_user)):
 
 @router.put("/profile")
 async def update_profile(payload: UpdateProfileRequest, current_user=Depends(get_current_user)):
-    user = store.update_user(current_user.id, full_name=payload.fullName)
+    user = store.update_user_profile(current_user.id, full_name=payload.fullName, phone=payload.phone, address=payload.address)
     if not user:
         raise HTTPException(status_code=404, detail="Không tìm thấy người dùng")
     return serialize_user(user)
