@@ -18,7 +18,7 @@ const CATEGORY_META = {
 };
 
 export default function QuickViewModal({ product, onClose }) {
-  const { add } = useCart();
+  const { add, getLiveStock } = useCart();
   const nav = useNavigate();
   const { addToast } = useToast();
 
@@ -39,7 +39,8 @@ export default function QuickViewModal({ product, onClose }) {
 
   const meta = CATEGORY_META[product.category] || { label: 'Sản phẩm', img: laptopImg, color: 'from-slate-50 to-slate-100 dark:from-slate-800 dark:to-slate-850' };
   const imageUrl = product.imageUrls?.[0] || meta.img;
-  const inStock = (product.stock ?? 0) > 0;
+  const currentStock = getLiveStock ? getLiveStock(product) : Math.max(0, Number(product.stock ?? 0));
+  const inStock = currentStock > 0;
 
   const modalContent = (
     <AnimatePresence>
@@ -103,7 +104,7 @@ export default function QuickViewModal({ product, onClose }) {
                 )}
                 <span className={`inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full ${inStock ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300' : 'bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300'}`}>
                   {inStock ? (
-                    <><CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" /> Còn {product.stock} sản phẩm</>
+                    <><CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" /> Còn {currentStock} sản phẩm</>
                   ) : (
                     <><Package className="h-3.5 w-3.5" /> Hết hàng</>
                   )}
@@ -158,13 +159,13 @@ export default function QuickViewModal({ product, onClose }) {
                 onClick={() => { 
                   if (!inStock) return;
                   add(product, 1); 
-                  addToast(`Đã thêm "${product.name.slice(0, 25)}..." vào giỏ hàng`, 'success'); 
+                  addToast(`Đã thêm "${product.name.slice(0, 25)}..." vào giỏ hàng (Kho còn: ${Math.max(0, currentStock - 1)})`, 'success'); 
                   onClose(); 
                 }} 
                 disabled={!inStock}
                 className="btn btn-primary flex-1 py-3 justify-center shadow-md disabled:opacity-50"
               >
-                <ShoppingCart className="h-4 w-4"/> {inStock ? 'Thêm giỏ hàng' : 'Tạm hết hàng'}
+                <ShoppingCart className="h-4 w-4"/> {inStock ? 'Thêm giỏ hàng' : 'Hết hàng'}
               </button>
               <button 
                 onClick={() => { nav('/products/' + product.id); onClose(); }} 

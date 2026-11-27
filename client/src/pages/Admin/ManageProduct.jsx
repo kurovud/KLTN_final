@@ -18,41 +18,88 @@ import { fadeSlideUp, staggerContainer, EASE_PREMIUM } from '../../utils/motion.
 const PAGE_SIZE = 10
 
 const CATEGORIES = [
-  { value: '',         label: 'Tất cả' },
-  { value: 'laptop',   label: 'Laptop' },
-  { value: 'pc',       label: 'PC' },
-  { value: 'linhkien', label: 'Linh kiện' },
+  { value: '',          label: 'Tất cả' },
+  { value: 'laptop',    label: 'Laptop' },
+  { value: 'pc',        label: 'PC' },
+  { value: 'linhkien',  label: 'Linh kiện PC' },
+  { value: 'monitor',   label: 'Màn hình' },
+  { value: 'accessory', label: 'Gear & Phụ kiện' },
 ]
 
 const CATEGORY_OPTIONS = [
-  { value: 'laptop',   label: 'Laptop' },
-  { value: 'pc',       label: 'PC' },
-  { value: 'linhkien', label: 'Linh kiện' },
+  { value: 'laptop',    label: 'Laptop' },
+  { value: 'pc',        label: 'PC' },
+  { value: 'linhkien',  label: 'Linh kiện PC' },
+  { value: 'monitor',   label: 'Màn hình' },
+  { value: 'accessory', label: 'Gear & Phụ kiện' },
 ]
 
 const PRODUCT_TYPES = [
   { value: 'laptop',    label: 'Laptop' },
   { value: 'pc',        label: 'PC' },
-  { value: 'component', label: 'Linh kiện' },
+  { value: 'component', label: 'Linh kiện / Thiết bị' },
 ]
 
 function CategoryBadge({ category }) {
   const map = {
-    laptop:   'badge badge-brand',
-    linhkien: 'badge badge-neutral',
-    pc:       'badge badge-warning',
+    laptop:    'badge badge-brand',
+    linhkien:  'badge badge-neutral',
+    pc:        'badge badge-warning',
+    monitor:   'badge badge-brand',
+    accessory: 'badge badge-neutral',
   }
-  const labels = { laptop: 'Laptop', linhkien: 'Linh kiện', pc: 'PC' }
+  const labels = {
+    laptop: 'Laptop',
+    linhkien: 'Linh kiện PC',
+    pc: 'PC',
+    monitor: 'Màn hình',
+    accessory: 'Gear & Phụ kiện',
+  }
   return <span className={map[category] || 'badge badge-neutral'}>{labels[category] || category}</span>
 }
 
-function StockCell({ stock }) {
-  const low = Number(stock) <= 5
+function StockCell({ stock, onQuickChange }) {
+  const num = Math.max(0, Number(stock ?? 0))
+  const isOut = num <= 0
+  const isLow = num > 0 && num <= 5
   return (
-    <span className={`flex items-center gap-1.5 text-sm font-mono font-bold ${low ? 'text-amber-500' : 'text-slate-800 dark:text-slate-200'}`}>
-      {low && <AlertTriangle className="h-3.5 w-3.5 text-amber-500" />}
-      {stock ?? '—'}
-    </span>
+    <div className="flex items-center gap-2">
+      <div className="inline-flex items-center border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden bg-white dark:bg-slate-800">
+        <button
+          type="button"
+          disabled={isOut}
+          onClick={() => onQuickChange?.(Math.max(0, num - 1))}
+          className="px-2 py-0.5 text-xs font-bold text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-30"
+          title="Giảm 1 tồn kho"
+        >
+          -
+        </button>
+        <span className="px-2.5 py-0.5 text-xs font-mono font-bold text-slate-900 dark:text-white min-w-[32px] text-center">
+          {num}
+        </span>
+        <button
+          type="button"
+          onClick={() => onQuickChange?.(num + 1)}
+          className="px-2 py-0.5 text-xs font-bold text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700"
+          title="Tăng 1 tồn kho"
+        >
+          +
+        </button>
+      </div>
+      {isOut ? (
+        <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 dark:bg-rose-950/70 border border-rose-200 dark:border-rose-800 px-2.5 py-0.5 text-[11px] font-bold text-rose-600 dark:text-rose-400">
+          Hết hàng
+        </span>
+      ) : isLow ? (
+        <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 dark:bg-amber-950/70 border border-amber-200 dark:border-amber-800 px-2.5 py-0.5 text-[11px] font-bold text-amber-600 dark:text-amber-400">
+          <AlertTriangle className="h-3 w-3" /> Sắp hết
+        </span>
+      ) : (
+        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 px-2.5 py-0.5 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
+          Còn hàng
+        </span>
+      )}
+    </div>
   )
 }
 
@@ -366,7 +413,26 @@ export default function ManageProduct() {
   const handleModalSaved = () => {
     handleCloseModal()
     fetchProducts()
-    showToast('ok', editProduct ? 'Cập nhật sản phẩm thành công!' : 'Thêm sản phẩm thành công!')
+    window.dispatchEvent(new Event('productStockUpdated'))
+    showToast('ok', editProduct ? 'Cập nhật sản phẩm & đồng bộ tồn kho thành công!' : 'Thêm sản phẩm thành công!')
+  }
+
+  const handleQuickStockChange = async (product, nextStock) => {
+    const cleanStock = Math.max(0, Number(nextStock || 0))
+    setProducts(prev => prev.map(p => p.id === product.id ? { ...p, stock: cleanStock } : p))
+    try {
+      await updateAdminProduct(product.id, { stock: cleanStock })
+      window.dispatchEvent(new Event('productStockUpdated'))
+      showToast(
+        'ok',
+        cleanStock > 0
+          ? `Đã cập nhật tồn kho "${product.name.slice(0, 28)}" -> Còn hàng (${cleanStock})`
+          : `Đã cập nhật "${product.name.slice(0, 28)}" -> Hết hàng (0)`
+      )
+    } catch (e) {
+      fetchProducts()
+      showToast('err', e?.response?.data?.detail || 'Không thể cập nhật tồn kho')
+    }
   }
 
   const handleDelete = async () => {
@@ -513,7 +579,12 @@ export default function ManageProduct() {
                   </td>
                   <td><CategoryBadge category={product.category} /></td>
                   <td className="text-sm font-mono font-bold text-slate-900 dark:text-slate-100">{formatPrice(product.price)}</td>
-                  <td><StockCell stock={product.stock} /></td>
+                  <td>
+                    <StockCell
+                      stock={product.stock}
+                      onQuickChange={(nextVal) => handleQuickStockChange(product, nextVal)}
+                    />
+                  </td>
                   <td>
                     <div className="flex items-center gap-2">
                       <button

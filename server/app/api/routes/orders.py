@@ -14,6 +14,7 @@ from pydantic import Field
 class OrderItemRequest(BaseModel):
     productId: Any
     qty: int = Field(gt=0, le=1000)
+    reservedQty: int = Field(default=0, ge=0)
 
 
 class OrderRequest(BaseModel):
@@ -83,30 +84,36 @@ async def create_order(payload: OrderRequest, current_user=Depends(get_current_u
             raise HTTPException(status_code=400, detail='Mã giảm giá đã hết lượt sử dụng hoặc hết hạn')
     # Gộp các dòng trùng sản phẩm và phân giải ID linh hoạt (hỗ trợ int, string ID, SKU từ 3D Builder)
     merged: dict[int, int] = {}
+    merged_reserved: dict[int, int] = {}
     for item in payload.items:
         prod = store.get_product(item.productId)
         if not prod:
             raise HTTPException(status_code=400, detail=f"Sản phẩm ID '{item.productId}' không tồn tại hoặc đã ngừng kinh doanh")
-        merged[prod.id] = merged.get(prod.id, 0) + item.qty
+        merged[prod.id] = merged.get(prod.id, 0) + int(item.qty)
+        merged_reserved[prod.id] = merged_reserved.get(prod.id, 0) + int(getattr(item, "reservedQty", 0) or 0)
 
-    # Bước 1: kiểm tra toàn bộ trước khi trừ kho (tránh trừ kho dở dang)
+    # Bước 1: kiểm tra phần tồn kho chưa được giữ chỗ bởi giỏ hàng (tránh trừ kho 2 lần khi giỏ hàng đã trừ trực tiếp)
     for product_id, qty in merged.items():
         product = store.get_product(product_id)
         if not product:
             raise HTTPException(status_code=400, detail=f"Sản phẩm {product_id} không tồn tại")
-        if product.stock < qty:
-            raise HTTPException(status_code=400, detail=f"Sản phẩm '{product.name}' không đủ tồn kho")
+        already_reserved = min(qty, max(0, merged_reserved.get(product_id, 0)))
+        unreserved_need = max(0, qty - already_reserved)
+        if product.stock < unreserved_need:
+            raise HTTPException(status_code=400, detail=f"Sản phẩm '{product.name}' không đủ tồn kho (Còn {product.stock})")
 
-    if coupon:
+    if coupon and payload.couponCode:
         subtotal = sum(store.get_product(pid).price * qty for pid, qty in merged.items())
         if subtotal < coupon.min_order:
             raise HTTPException(status_code=400, detail=f"Đơn hàng tối thiểu {int(coupon.min_order):,}đ để dùng mã này")
 
-    # Bước 2: trừ kho và tạo dòng đơn hàng
+    # Bước 2: trừ phần tồn kho chưa giữ chỗ (nếu đặt trực tiếp không qua giỏ) và tạo dòng đơn hàng
     items = []
     for product_id, qty in merged.items():
         product = store.get_product(product_id)
-        product.stock -= qty
+        already_reserved = min(qty, max(0, merged_reserved.get(product_id, 0)))
+        unreserved_need = max(0, qty - already_reserved)
+        product.stock = max(0, int(product.stock) - unreserved_need)
         items.append(OrderItem(
             product_id=product_id,
             qty=qty,

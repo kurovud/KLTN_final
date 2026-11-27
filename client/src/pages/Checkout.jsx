@@ -305,12 +305,14 @@ export default function Checkout() {
           productId: typeof x.product.id === 'string' && /^\d+$/.test(x.product.id)
             ? parseInt(x.product.id, 10)
             : x.product.id,
-          qty: x.qty
+          qty: x.qty,
+          reservedQty: Number(x.reservedQty ?? x.qty ?? 0),
         }))
       }
 
       const order = await createOrder(payload)
-      clear()
+      clear({ skipRestore: true })
+      window.dispatchEvent(new Event('productStockUpdated'))
       localStorage.removeItem('laptopai_selected_gift')
 
       // Auto update profile in DB if user opted in

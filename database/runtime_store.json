@@ -29327,7 +29327,7 @@
       "sku": "1",
       "price": 10000,
       "category": "laptop",
-      "stock": 4,
+      "stock": 5,
       "description": "111111111",
       "product_type": "laptop",
       "component_type": null,
@@ -32693,6 +32693,33 @@
       "payment_status": "paid",
       "paid_amount": 10000,
       "paid_at": "2026-11-25T04:34:52.486392"
+    },
+    {
+      "id": 123,
+      "user_id": 1,
+      "phone": "0978325728",
+      "shipping_address": "số 158, đường 123, phố 567",
+      "items": [
+        {
+          "product_id": 901,
+          "qty": 1,
+          "product_name": "1",
+          "unit_price": 10000
+        }
+      ],
+      "status": "processing",
+      "total_price": 10000,
+      "payment_method": "bank",
+      "created_at": "2026-11-27T05:59:19.760197",
+      "note": "",
+      "coupon_code": "",
+      "discount_amount": 0,
+      "points_used": 0,
+      "points_earned": 0,
+      "payment_code": "DH000123",
+      "payment_status": "paid",
+      "paid_amount": 10000,
+      "paid_at": "2026-11-27T05:59:36.698244"
     }
   ],
   "reviews": [
@@ -34598,6 +34625,45 @@
       "resolved_at": "",
       "resolution_note": "",
       "created_at": "2026-11-25T04:34:52.486441"
+    },
+    {
+      "id": 29,
+      "sepay_id": 9101232,
+      "gateway": "MBBank",
+      "transaction_date": "2026-11-27 05:59:36",
+      "account_number": "Bảo mật cấp cao (SePay Vault)",
+      "sub_account": "Bảo mật định danh",
+      "transfer_type": "in",
+      "transfer_amount": 10000,
+      "accumulated": 0,
+      "code": "DH000123",
+      "content": "158534000123-THANHTOAN DH000123",
+      "reference_code": "158534000123",
+      "description": "BankAPINotify 158534000123-THANHTOAN DH000123",
+      "order_id": 123,
+      "payment_code": "DH000123",
+      "required_amount": 10000,
+      "received_amount": 10000,
+      "verification_status": "matched_paid",
+      "status_note": "Thanh toán đủ 100% (10,000đ / 10,000đ). Đơn hàng #123 đã chuyển sang PAID.",
+      "raw_payload": {
+        "id": 9101232,
+        "gateway": "MBBank",
+        "transactionDate": "2026-11-27 05:59:36",
+        "accountNumber": "Bảo mật cấp cao",
+        "subAccount": "Bảo mật cấp cao",
+        "transferType": "in",
+        "transferAmount": 10000,
+        "accumulated": "Bảo mật cấp cao",
+        "code": "DH000123",
+        "content": "158534000123-THANHTOAN DH000123",
+        "referenceCode": "158534000123",
+        "description": "BankAPINotify 158534000123-THANHTOAN DH000123"
+      },
+      "resolved_by": "",
+      "resolved_at": "",
+      "resolution_note": "",
+      "created_at": "2026-11-27T05:59:36.698263"
     }
   ],
   "payment_audit_logs": [
@@ -35252,6 +35318,45 @@
         "authMethod": "hmac_sha256_verified"
       },
       "created_at": "2026-11-25T04:34:52.486466"
+    },
+    {
+      "id": 49,
+      "event_type": "webhook_matched_paid",
+      "sepay_id": 9101232,
+      "order_id": 123,
+      "actor": "sepay_webhook",
+      "action": "process_order_payment",
+      "reason": "Thanh toán đủ 100% (10,000đ / 10,000đ). Đơn hàng #123 đã chuyển sang PAID.",
+      "metadata": {
+        "transferAmount": 10000.0,
+        "cumulativePaidAmount": 10000.0,
+        "requiredAmount": 10000.0,
+        "authMethod": "hmac_sha256_verified"
+      },
+      "created_at": "2026-11-27T05:59:36.698276"
+    },
+    {
+      "id": 50,
+      "event_type": "reconciliation_run",
+      "sepay_id": null,
+      "order_id": null,
+      "actor": "admin@techshop.vn",
+      "action": "run_payment_reconciliation",
+      "reason": "Đối soát hoàn tất: 29 giao dịch, 3 chưa rõ đơn, 4 lệch tiền.",
+      "metadata": {
+        "timestamp": "2026-11-27T06:00:40.586078",
+        "remoteApiConfigured": false,
+        "fetchedFromRemote": 0,
+        "newlyIngested": 0,
+        "remoteError": "",
+        "totalTransactions": 29,
+        "matchedPaidCount": 17,
+        "unmatchedOrderCount": 3,
+        "amountMismatchCount": 4,
+        "cancelledOrderReviewCount": 2,
+        "unsyncedOrderIds": []
+      },
+      "created_at": "2026-11-27T06:00:40.586092"
     }
   ],
   "subscribers": [
@@ -35260,6 +35365,12 @@
     "sub_test@techshop.vn"
   ],
   "notifications": [
+    {
+      "id": 23,
+      "user_id": 1,
+      "message": "Đơn hàng #123 (DH000123) đã được xác nhận thanh toán thành công 10,000đ qua SePay!",
+      "created_at": "2026-11-27T05:59:36.698244"
+    },
     {
       "id": 22,
       "user_id": 1,

@@ -110,7 +110,7 @@ export default function ProductList() {
   const [viewMode, setViewMode] = useState('grid')
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false)
 
-  const { add } = useCart()
+  const { add, getLiveStock } = useCart()
   const { addToast } = useToast()
 
   // Sync with URL query parameters
@@ -214,7 +214,7 @@ export default function ProductList() {
       const tf = THEME_FILTERS.find(t => t.key === selectedTheme)
       if (tf) copy = copy.filter(p => tf.keyword.test(p.name + ' ' + (p.description || '')))
     }
-    if (inStockOnly) copy = copy.filter(p => (p.stock ?? 0) > 0)
+    if (inStockOnly) copy = copy.filter(p => (getLiveStock ? getLiveStock(p) : (p.stock ?? 0)) > 0)
 
     if (sort === 'asc') copy.sort((a, b) => Number(a.price) - Number(b.price))
     else if (sort === 'desc') copy.sort((a, b) => Number(b.price) - Number(a.price))
@@ -687,7 +687,8 @@ export default function ProductList() {
                 <div className="space-y-4">
                   {paginated.map(p => {
                     const imageUrl = p.imageUrls?.[0] || p.image_urls?.[0] || '/vite.svg'
-                    const inStock = (p.stock ?? 0) > 0
+                    const currentStock = getLiveStock ? getLiveStock(p) : Math.max(0, Number(p.stock ?? 0))
+                    const inStock = currentStock > 0
 
                     return (
                       <div
@@ -712,22 +713,23 @@ export default function ProductList() {
                             <span className="text-base font-black font-mono text-slate-900 dark:text-white block">
                               {formatPrice(p.price)}
                             </span>
-                            <span className={`text-[10px] font-bold ${inStock ? 'text-emerald-600' : 'text-slate-400'}`}>
-                              {inStock ? 'Sẵn hàng tại kho' : 'Tạm hết hàng'}
+                            <span className={`text-[10px] font-bold ${inStock ? 'text-emerald-600' : 'text-rose-500'}`}>
+                              {inStock ? `Còn hàng (${currentStock})` : 'Hết hàng'}
                             </span>
                           </div>
 
                           <button
                             type="button"
                             onClick={() => {
+                              if (!inStock) return
                               add(p, 1)
-                              addToast(`Đã thêm ${p.name} vào giỏ hàng`, 'success')
+                              addToast(`Đã thêm ${p.name} vào giỏ hàng (Kho còn: ${Math.max(0, currentStock - 1)})`, 'success')
                             }}
                             disabled={!inStock}
-                            className="btn btn-primary btn-sm text-xs font-bold gap-1.5"
+                            className="btn btn-primary btn-sm text-xs font-bold gap-1.5 disabled:opacity-45"
                           >
                             <ShoppingCart className="h-3.5 w-3.5" />
-                            <span>Mua ngay</span>
+                            <span>{inStock ? 'Mua ngay' : 'Hết hàng'}</span>
                           </button>
                         </div>
                       </div>

@@ -47,9 +47,10 @@ export default function ProductCard({ p }) {
     ? 'PC Bộ'
     : (COMPONENT_LABELS[p.componentType || p.component_type] || meta.label)
 
-  const inStock = (p.stock ?? 0) > 0
+  const { add, getLiveStock } = useCart()
+  const currentStock = getLiveStock ? getLiveStock(p) : Math.max(0, Number(p.stock ?? 0))
+  const inStock = currentStock > 0
   const imageUrl = p.imageUrls?.[0] || p.image_urls?.[0] || p.image || meta.img
-  const { add } = useCart()
   const { toggle, has } = useWishlist()
   const { toggleCompare, compareItems } = useCompare()
   const { addToast } = useToast()
@@ -80,10 +81,23 @@ export default function ProductCard({ p }) {
   const handleAddToCart = (e) => {
     e.preventDefault()
     e.stopPropagation()
-    if (!inStock) return
-    add(p, 1)
+    if (!inStock) {
+      addToast('Sản phẩm đã hết hàng!', 'warning')
+      return
+    }
+    const ok = add(p, 1)
+    if (!ok) {
+      addToast('Sản phẩm đã hết hàng trong kho!', 'warning')
+      return
+    }
     setAdded(true)
-    addToast(`Đã thêm "${p.name.slice(0, 32)}${p.name.length > 32 ? '…' : ''}" vào giỏ hàng`, 'success')
+    const remaining = Math.max(0, currentStock - 1)
+    addToast(
+      remaining > 0
+        ? `Đã thêm "${p.name.slice(0, 28)}…" vào giỏ (Kho còn: ${remaining})`
+        : `Đã thêm sản phẩm cuối cùng "${p.name.slice(0, 24)}…" vào giỏ (Đã hết hàng)`,
+      'success'
+    )
     setTimeout(() => setAdded(false), 1800)
   }
 
@@ -135,8 +149,8 @@ export default function ProductCard({ p }) {
 
         {!inStock && (
           <div className="absolute inset-0 bg-white/75 dark:bg-slate-950/75 backdrop-blur-[2px] flex items-center justify-center z-10">
-            <span className="rounded-lg bg-slate-900 text-white dark:bg-slate-800 px-3 py-1.5 text-xs font-bold uppercase tracking-wider">
-              Tạm hết hàng
+            <span className="rounded-lg bg-rose-600 text-white px-3 py-1.5 text-xs font-bold uppercase tracking-wider shadow-md">
+              Hết hàng
             </span>
           </div>
         )}
@@ -240,15 +254,15 @@ export default function ProductCard({ p }) {
             )}
           </div>
 
-          <div className={`text-[11px] font-semibold flex items-center gap-1 ${inStock ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'}`}>
+          <div className={`text-[11px] font-semibold flex items-center gap-1 ${inStock ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500 font-bold'}`}>
             {inStock ? (
               <>
                 <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
-                <span>Sẵn hàng</span>
+                <span>Còn hàng ({currentStock})</span>
               </>
             ) : (
               <>
-                <Package className="h-3.5 w-3.5 shrink-0" />
+                <Package className="h-3.5 w-3.5 shrink-0 text-rose-500" />
                 <span>Hết hàng</span>
               </>
             )}
@@ -267,14 +281,16 @@ export default function ProductCard({ p }) {
             type="button"
             onClick={handleAddToCart}
             disabled={!inStock}
-            className={`flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-extrabold uppercase tracking-wide transition-all cursor-pointer disabled:opacity-40 ${
-              added
+            className={`flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-extrabold uppercase tracking-wide transition-all cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
+              !inStock
+                ? 'bg-slate-300 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
+                : added
                 ? 'bg-emerald-600 text-white'
                 : 'bg-brand hover:bg-brand-700 text-white shadow-xs'
             }`}
           >
             <ShoppingCart className="h-3.5 w-3.5" />
-            <span>{added ? 'Đã thêm ✓' : 'Thêm vào giỏ'}</span>
+            <span>{!inStock ? 'Hết hàng' : added ? 'Đã thêm ✓' : 'Thêm vào giỏ'}</span>
           </button>
         </div>
       </div>

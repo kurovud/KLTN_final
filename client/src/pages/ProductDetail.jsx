@@ -103,7 +103,7 @@ function StarRating({ value, onChange, size = 'md' }) {
 export default function ProductDetail() {
   const { id } = useParams()
   const nav = useNavigate()
-  const { add } = useCart()
+  const { add, getLiveStock } = useCart()
   const { user } = useAuth()
   const { addToast } = useToast()
   const { toggleCompare, compareItems } = useCompare()
@@ -177,22 +177,42 @@ export default function ProductDetail() {
       return true
     })
   )
-  const isLowStock = (p.stock ?? 0) <= 5 && (p.stock ?? 0) > 0
-  const inStock    = (p.stock ?? 0) > 0
+  const currentStock = getLiveStock ? getLiveStock(p) : Math.max(0, Number(p.stock ?? 0))
+  const isLowStock = currentStock <= 5 && currentStock > 0
+  const inStock    = currentStock > 0
   const imageUrls  = p.imageUrls || p.image_urls || []
   const heroImage  = mainImage || imageUrls[0] || meta.img
   const avgRating  = reviews.length ? (reviews.reduce((s, r) => s + r.rating, 0) / reviews.length).toFixed(1) : null
   const hasReviewed = user ? reviews.some(r => r.userId === user.id) : false
+  const effectiveQty = inStock ? Math.min(qty, currentStock) : 1
 
   const handleAdd = () => {
-    add(p, qty)
+    if (!inStock) {
+      addToast('Sản phẩm hiện đã hết hàng!', 'warning')
+      return
+    }
+    const addAmount = Math.min(effectiveQty, currentStock)
+    const ok = add(p, addAmount)
+    if (!ok) {
+      addToast('Sản phẩm đã hết hàng!', 'warning')
+      return
+    }
     setAdded(true)
-    addToast(`Đã thêm "${p.name.slice(0,30)}" vào giỏ hàng`, 'success')
+    setQty(1)
+    const remaining = Math.max(0, currentStock - addAmount)
+    addToast(
+      remaining > 0
+        ? `Đã thêm ${addAmount} × "${p.name.slice(0, 26)}" vào giỏ (Kho còn: ${remaining})`
+        : `Đã thêm sản phẩm cuối cùng vào giỏ (Đã hết hàng)`,
+      'success'
+    )
     setTimeout(() => setAdded(false), 2000)
   }
 
   const handleBuyNow = () => {
-    add(p, qty)
+    if (!inStock) return
+    const addAmount = Math.min(effectiveQty, currentStock)
+    add(p, addAmount)
     nav('/cart')
   }
 
@@ -275,10 +295,10 @@ export default function ProductDetail() {
             {p.sku && <span className="text-xs text-slate-400 dark:text-slate-500 font-mono">SKU: {p.sku}</span>}
             {inStock ? (
               <span className="flex items-center gap-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" /> Còn {p.stock} sản phẩm
+                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" /> Còn {currentStock} sản phẩm
               </span>
             ) : (
-              <span className="flex items-center gap-1 text-xs font-medium text-slate-400 dark:text-slate-500">
+              <span className="flex items-center gap-1 text-xs font-bold text-rose-500">
                 <Package className="h-3.5 w-3.5" /> Hết hàng
               </span>
             )}
@@ -309,11 +329,11 @@ export default function ProductDetail() {
             <div className="flex items-center gap-3">
               <span className="text-sm font-semibold text-slate-700 dark:text-slate-300">Số lượng:</span>
               <div className="flex items-center border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 rounded-xl overflow-hidden">
-                <button onClick={() => setQty(q => Math.max(1, q - 1))} className="px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">
+                <button disabled={!inStock || effectiveQty <= 1} onClick={() => setQty(q => Math.max(1, q - 1))} className="px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors disabled:opacity-40">
                   <Minus className="h-4 w-4" />
                 </button>
-                <span className="px-4 py-2 text-sm font-bold text-slate-900 dark:text-white min-w-[40px] text-center">{qty}</span>
-                <button onClick={() => setQty(q => Math.min(p.stock ?? 99, q + 1))} className="px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">
+                <span className="px-4 py-2 text-sm font-bold text-slate-900 dark:text-white min-w-[40px] text-center">{inStock ? effectiveQty : 0}</span>
+                <button disabled={!inStock || effectiveQty >= currentStock} onClick={() => setQty(q => Math.min(currentStock, q + 1))} className="px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors disabled:opacity-40">
                   <Plus className="h-4 w-4" />
                 </button>
               </div>
